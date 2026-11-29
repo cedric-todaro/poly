@@ -1,0 +1,924 @@
+\chapter{Suites arithmétiques et géométriques}
+
+\section{Suites arithmétiques}
+
+\subsection{Définition et terme général}
+
+\begin{defin}[Suite arithmétique]
+	Une suite $(u_n)$ est \textbf{arithmétique} s'il existe un nombre réel $r$ tel que, pour tout entier $n$ :
+	\[
+		u_{n+1} = u_n + r
+	\]
+
+	Le nombre $r$ est appelé la \textbf{raison} de la suite.
+	\begin{center}
+		\begin{tikzpicture}[xscale=1.3, yscale=0.9, >=Triangle]
+			\draw[thick] (0,0.2) rectangle (10,1);
+			\foreach \x in {1, 2, 3, 4, 5, 6, 7, 8, 9} { \draw[thick] (\x,0.2 ) -- (\x,1); }
+			\node at (0.5, 0.55) {$u_0$};
+			\node at (1.5, 0.55) {$u_1$};
+			\node at (2.5, 0.55) {$u_2$};
+			\node at (3.5, 0.55) {$u_3$};
+			\node at (4.5, 0.55) {$\dots$};
+			\node at (5.5, 0.55) {$\dots$};
+			\node at (6.5, 0.55) {$u_{(n-1)}$};
+			\node at (7.5, 0.55) {$u_{(n)}$};
+			\node at (8.5, 0.55) {$u_{(n+1)}$};
+			\node at (9.5, 0.55) {$\dots$};
+			\foreach \x in {0.5, 1.5, 2.5, 3.5, 5.5, 6.5, 7.5, 8.5} { \draw[->, very thick, blue!40!black] (\x, 1.2) to[out=70, in=130] node[midway, above=1pt] {$+r$} (\x+0.8, 1.2); }
+		\end{tikzpicture}
+	\end{center}
+\end{defin}
+
+\begin{rem}
+	\nline
+	\begin{itemize}
+		\item Dans une suite arithmétique, on passe d'un terme au suivant en \textbf{ajoutant toujours la quantité} $r$.
+		\item On a $u_{n+1} - u_n = r$ pour tout entier $n$ : \textbf{la différence entre deux termes consécutifs est constante}.
+		\item Les suites arithmétiques modélisent les évolutions à \textbf{accroissements constants}.
+	\end{itemize}
+\end{rem}
+
+\begin{ex}
+	La suite $\pa{u_n}$ définie par $\begin{cases} u_0 = 10\\u_{n+1} = u_n - 3 \end{cases}$ est arithmétique de raison $\pa{-3}$ et de premier terme $10$ :
+	\[
+		\def\arraystretch{1.3}
+		\begin{array}{|c|c|c|c|c|c|} \hline
+			\ccg n   & 0  & 1 & 2 & 3  & \cdots \\ \hline
+			\ccg u_n & 10 & 7 & 4 & -2 & \cdots \\ \hline
+		\end{array}
+	\]
+\end{ex}
+
+\begin{methode}[Reconnaître une suite arithmétique]
+	Pour montrer qu'une suite est arithmétique, on calcule $u_{n+1} - u_n$ et on vérifie que le résultat est une constante indépendante de $n$.
+
+	Pour montrer qu'elle ne l'est pas, un contre-exemple suffit.
+
+	Les suites $u_n = 3n + 1$ et $v_n = n^2$ sont-elles arithmétiques ?
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item On a :
+			      \[
+				      \begin{array}{rcll}
+					      u_{n+1} - u_n & = & 3(n + 1) + 1 - (3n + 1) &     \\
+					                    & = & 3n + 3 + 1 - 3n - 1     & = 3
+				      \end{array}
+			      \]
+
+			      La différence est constante, donc $(u_n)$ est arithmétique de raison $3$ et de premier terme $u_0 = 1$.
+			\item On a :
+			      \[
+				      v_1 - v_0 = 1^2 - 0^2 = 1\quad\text{et}\quad v_2 - v_1 = 2^2 - 1^2 = 3
+			      \]
+
+			      Les différences ne sont pas égales, donc $(v_n)$ n'est pas arithmétique.
+		\end{enumerate}
+	\end{correction}
+\end{methode}
+
+\newpage
+
+\begin{methode}[Déterminer la raison et le premier terme à partir de deux termes]
+	Soit $(u_n)$ une suite arithmétique telle que $u_3 = 11$ et $u_8 = 26$.
+
+	Déterminer sa raison $r$, son premier terme $u_0$, puis l'expression de $u_n$ en fonction de $n$.
+
+	\begin{correction}
+		\nline
+		\begin{itemize}
+			\item \textbf{Détermination de la raison $r$ :}
+
+			      La suite $(u_n)$ est arithmétique de raison $r$, donc on ajoute $r$ à chaque passage d'un terme au suivant. Pour passer de $u_3$ à $u_8$, on effectue $8 - 3 = 5$ ajouts de $r$ :
+			      \[
+				      u_8 = u_3 + \underbrace{r + r + r + r + r}_{5 \text{ fois}} = u_3 + 5r
+			      \]
+
+			      Comme $u_3 = 11$ et $u_8 = 26$, on a :
+			      \[
+				      26 = 11 + 5r \iff 5r = 15 \iff r = 3
+			      \]
+
+			      La raison de la suite est donc $r = 3$.
+
+			\item \textbf{Détermination du premier terme $u_0$ :}
+
+			      Comme chaque terme s'obtient en ajoutant $3$ au précédent, on recule d'un rang en retranchant $3$ :
+			      \[
+				      \begin{array}{rcl}
+					      u_2 & = & u_3 - 3 = 11 - 3 = 8 \\
+					      u_1 & = & u_2 - 3 = 8 - 3 = 5  \\
+					      u_0 & = & u_1 - 3 = 5 - 3 = 2
+				      \end{array}
+			      \]
+
+			      Le premier terme est donc $u_0 = 2$.
+
+			\item \textbf{Expression de $u_n$ en fonction de $n$ :}
+
+			      En partant de $u_0 = 2$ et en ajoutant $3$ à chaque étape :
+			      \[
+				      \begin{array}{rcl}
+					      u_0 & = & 2                              \\
+					      u_1 & = & 2 + 3                          \\
+					      u_2 & = & 2 + 3 + 3 = 2 + 2 \times 3     \\
+					      u_3 & = & 2 + 3 + 3 + 3 = 2 + 3 \times 3
+				      \end{array}
+			      \]
+
+			      Plus généralement, pour passer de $u_0$ à $u_n$, on ajoute $n$ fois la raison $3$, d'où :
+			      \[
+				      u_n = 2 + 3n
+			      \]
+		\end{itemize}
+	\end{correction}
+\end{methode}
+
+\subsection{Sens de variation et représentation graphique}
+
+\begin{propriete}[Variation d'une suite arithmétique]
+	Soit $(u_n)$ une suite arithmétique de raison $r$.
+	\begin{itemize}
+		\item Si $r > 0$, la suite est strictement croissante.
+		\item Si $r = 0$, la suite est constante.
+		\item Si $r < 0$, la suite est strictement décroissante.
+	\end{itemize}
+\end{propriete}
+
+\begin{demonstration}
+	Pour tout entier $n$, $\pa{u_{n+1} - u_n = r}$ : la différence de deux termes consécutifs a le signe de $r$.
+\end{demonstration}
+
+\newpage
+
+\begin{representation}
+	Les points $A_n\coordl{n}{u_n}$ de la représentation graphique d'une suite arithmétique sont \textbf{alignés} : ils appartiennent à la droite d'équation $y = rx + u_0$, de coefficient directeur $r$.
+
+	Une suite arithmétique est la version discrète d'une fonction affine.
+
+	\begin{center}
+		\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth, thick]
+			\draw[dashed, gris!50, thin] (-0.5,-0.5) grid (9.8,4.7);
+			\draw[->] (-0.5,0) -- (9.8,0) node[above] {$n$};
+			\draw[->] (0,-0.5) -- (0,4.7) node[right] {$u_n$};
+			\node[bleu, above right, fill=white] at (6.5,{4-0.5*6.5}) {$y = 4 - 0{,}5x$};
+			\foreach \xx in {1,...,9} {\draw (\xx,0.08) -- (\xx,-0.08) node[fill=white, below, font=\small] {$\xx$};}
+			\foreach \yy in {1,2,3,4} {\draw (0.08,\yy) -- (-0.08,\yy) node[fill=white, left, font=\small] {$\yy$};}
+			\draw[bleu, dashed, domain=-0.5:9.3, samples=2] plot (\x,{4-0.5*\x});
+			\foreach \nn in {0,...,9} { \fill[rouge] (\nn,{4-0.5*\nn}) circle (2.2pt); }
+		\end{tikzpicture}
+	\end{center}
+
+	La figure représente la suite arithmétique de premier terme $u_0 = 4$ et de raison $-0{,}5$ : $u_n = 4 - 0{,}5n$.
+\end{representation}
+
+\begin{propriete}[Terme général d'une suite arithmétique]
+	Soit $(u_n)$ une suite arithmétique de raison $r$.
+
+	Pour tout entier $n$ :
+	\[
+		u_n = u_0 + nr
+	\]
+	\begin{center}
+		\begin{tikzpicture}[xscale=1.3, yscale=0.9, >=Triangle]
+			\draw[thick] (0,0.2) rectangle (10,1);
+			\foreach \x in {1, 2, 3, 4, 5, 6, 7, 8, 9} { \draw[thick] (\x,0.2) -- (\x,1); }
+			\node at (0.5, 0.55) {$u_0$};
+			\node at (1.5, 0.55) {$u_1$};
+			\node at (2.5, 0.55) {$u_2$};
+			\node at (3.5, 0.55) {$u_3$};
+			\node at (4.5, 0.55) {$\dots$};
+			\node at (5.5, 0.55) {$\dots$};
+			\node at (6.5, 0.55) {$u_{(n-1)}$};
+			\node at (7.5, 0.55) {$u_{(n)}$};
+			\node at (8.5, 0.55) {$u_{(n+1)}$};
+			\node at (9.5, 0.55) {$\dots$};
+			\foreach \x in {0.5, 1.5, 2.5, 3.5, 5.5, 6.5, 7.5, 8.5} { \draw[->, very thick, blue!40!black] (\x, 1.2) to[out=70, in=130] node[midway, above=1pt] {$+r$} (\x+0.8, 1.2); }
+			\draw[->, very thick, blue!40!black] (0.4, 0.0) .. controls (0.4,-1.0) and (2.5,-1.0) .. node[midway, fill=white, inner sep=1pt, scale=0.9] {$+(2 \times r)$} (2.5, 0.0);
+			\draw[->, very thick, blue!40!black] (0.4, -0.1) .. controls (0.4,-2.0) and (3.5,-2.0) .. node[pos=0.6, fill=white, inner sep=1pt, scale=0.9] {$+(3 \times r)$} (3.5, 0.0);
+			\draw[->, very thick, blue!40!black] (0.4, -0.2) .. controls (0.4,-3.2) and (7.5,-3.2) .. node[midway, fill=white, inner sep=2pt] {$+(n \times r)$} (7.5, 0.0);
+		\end{tikzpicture}
+	\end{center}
+
+	Plus généralement, pour tous entiers $n$ et $p$ :
+	\[
+		u_n = u_p + (n - p)r
+	\]
+
+	En particulier, si le premier terme est $u_1$, alors : $\quad u_n = u_1 + (n - 1)r$
+\end{propriete}
+
+\begin{ex}
+	Soit $(u_n)$ la suite arithmétique définie sur $\mathbb{N}$ par : $\begin{cases} u_0 = 10 \\ u_{n+1} = u_n - 3 \end{cases}$
+
+	Son premier terme est $u_0 = 10$ et sa raison est $r = -3$.
+
+	D'après la formule du terme général, pour tout entier $n$ :
+	\[
+		\begin{array}{rcll}
+			u_n & = & u_0 + nr           &           \\
+			    & = & 10 + n \times (-3) & = 10 - 3n
+		\end{array}
+	\]
+
+	On peut alors calculer directement n'importe quel terme sans passer par les précédents :
+	\[
+		u_7  =  10 - 3 \times 7 \quad =  10 - 21 \quad = -11
+	\]
+\end{ex}
+
+\begin{demonstration}
+	Puisque la suite $(u_n)$ est arithmétique de raison $r$, on peut écrire pour tout entier $n \geq 1$ :
+	\[
+		\begin{array}{rcl}
+			u_1 - u_0     & =      & r \\
+			u_2 - u_1     & =      & r \\
+			u_3 - u_2     & =      & r \\
+			              & \vdots &   \\
+			u_n - u_{n-1} & =      & r
+		\end{array}
+	\]
+
+	En additionnant membre à membre ces $n$ égalités, les termes intermédiaires s'éliminent par télescopage :
+	\[
+		(u_1 - u_0) + (u_2 - u_1) + \dots + (u_n - u_{n-1}) = \underbrace{r + r + \dots + r}_{n \text{ termes}}
+	\]
+
+	On obtient ainsi :
+	\[
+		u_n - u_0 = nr, \quad \text{soit} \quad u_n = u_0 + nr
+	\]
+
+	Plus généralement, pour tous entiers $n$ et $p$, en appliquant le même raisonnement entre les rangs $p$ et $n$, on obtient :
+	\[
+		u_n = u_p + (n - p)r
+	\]
+
+	En particulier, pour $p = 1$, on a : $\quad u_n = u_1 + (n - 1)r$.
+\end{demonstration}
+
+\subsection{Somme de termes consécutifs}
+
+\begin{propriete}[Somme des premiers entiers]
+	Pour tout entier $n \geq 1$ :
+	\[
+		1 + 2 + 3 + \dots + n = \dfrac{n(n + 1)}{2}
+	\]
+
+\end{propriete}
+
+\begin{demonstration}
+	Soit $S = 1 + 2 + 3 + 4 + \dots + n$ (avec $n \geq 1$).
+
+	En écrivant la somme dans l'autre sens, $S = n + (n - 1) + \dots + 2 + 1$.
+
+	En additionnant terme à terme les deux égalités :
+	\[
+		\begin{array}{cccccccccccc}
+			S  & = & 1       & + & 2       & + & 3       & + & \dots & + & n       \\
+			S  & = & n       & + & (n - 1) & + & (n - 2) & + & \dots & + & 1       \\ \hline
+			2S & = & (n + 1) & + & (n + 1) & + & (n + 1) & + & \dots & + & (n + 1)
+		\end{array}
+	\]
+
+	Dans la dernière ligne, on additionne colonne par colonne : chaque somme vaut $n + 1$, et il y a $n$ termes.
+
+	On a donc :
+	\[
+		2S = n \times (n + 1)\quad\iff\quad S = \dfrac{n(n + 1)}{2}
+	\]
+\end{demonstration}
+
+\begin{ex}
+	\nline
+	\begin{wrapstuff}[r]
+		\begin{tikzpicture}[scale=0.6]
+			\foreach \ii in {1,...,5} {
+					\foreach \jj in {1,...,6} {
+							\ifnum\jj>\ii
+								\draw[bleu, thick] (\jj,-\ii) circle (0.2);
+							\else
+								\fill[rouge] (\jj,-\ii) circle (0.2);
+							\fi
+						}
+				}
+			\node[above] at (3.5,-0.5) {$n + 1 = 6$ colonnes};
+			\node[rotate=90, above] at (0.6,-3) {$n = 5$ lignes};
+		\end{tikzpicture}
+	\end{wrapstuff}
+
+	On souhaite calculer la somme des cinq premiers entiers non nuls :
+	\[
+		S = 1 + 2 + 3 + 4 + 5
+	\]
+
+	Les points rouges forment un escalier de $1 + 2 + 3 + 4 + 5$ points.
+
+	Les points bleus complètent un rectangle de $n = 5$ lignes et $n + 1 = 6$ colonnes, soit $5 \times 6 = 30$ points au total.
+
+	En appliquant la formule avec $n = 5$ :
+	\[
+		S = \dfrac{5 \times (5 + 1)}{2} \quad = \dfrac{5 \times 6}{2} \quad = 15
+	\]
+\end{ex}
+
+\begin{propriete}[Somme de termes d'une suite arithmétique]
+	Soit $(u_n)$ une suite arithmétique de raison $r$.
+
+	Pour tout entier $n$ :
+	\[
+		u_0 + u_1 + \dots + u_n = (n + 1) \times \dfrac{u_0 + u_n}{2}
+	\]
+
+	C'est le nombre de termes multiplié par la moyenne du premier et du dernier terme.
+\end{propriete}
+
+\begin{demonstration}
+	Notons $S = u_0 + u_1 + u_2 + \dots + u_n$ la somme des $\pa{n + 1}$ premiers termes de la suite.
+
+	Puisque la suite $(u_n)$ est arithmétique de raison $r$, on a $u_k = u_0 + kr$ pour tout entier $k$.
+
+	On peut donc réécrire chaque terme en fonction de $u_0$ et de $r$ :
+	\[
+		\begin{array}{ccccccccccccccc}
+			S & = & u_0 & + & \underbrace{(u_0 + r)}_{u_1} & + & \underbrace{(u_0 + 2r)}_{u_2} & + & \underbrace{(u_0 + 3r)}_{u_3} & + & \dots & + & \underbrace{(u_0 + nr)}_{u_n}
+		\end{array}
+	\]
+
+	En regroupant les $u_0$ ensemble d'une part, et les multiples de $r$ d'autre part :
+	\[
+		\begin{array}{rcccl}
+			S & = & \underbrace{u_0 + u_0 + u_0 + \dots + u_0}_{\pa{n + 1} \text{ termes égaux à } u_0} & + & \pa{r + 2r + 3r + \dots + nr}      \\
+			  & = & (n + 1)u_0                                                                          & + & r\times \pa{1 + 2 + 3 + \dots + n}
+		\end{array}
+	\]
+
+	Or, la somme des entiers de $1$ à $n$ vaut $\dfrac{n(n + 1)}{2}$. On obtient alors :
+	\[
+		\def\arraystretch{1.8}
+		\begin{array}{rclll}
+			S & = & (n + 1)u_0 + r\,\dfrac{n(n + 1)}{2} &                                                 &                                        \\
+			  & = & \dfrac{2(n + 1)u_0 + n(n + 1)r}{2}  &                                                 &                                        \\
+			  & = & \pa{n+1}\times\dfrac{2u_0 + nr}{2}  & =  \pa{n+1}\times\dfrac{u_0 + \pa{u_0 + nr}}{2} & = \pa{n + 1}\times\dfrac{u_0 + u_n}{2}
+		\end{array}
+	\]
+\end{demonstration}
+
+\begin{methode}[Calculer la somme des termes d'une suite arithmétique]
+	\nline
+	\begin{enumerate}
+		\item Calculer $S = 33 + 36 + 39 + \dots + 267$.
+		\item Soit $(u_n)$ arithmétique avec $u_3 = 11$ et $u_8 = 26$.
+
+		      Calculer $u_0 + u_1 + \dots + u_{20}$.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item Les termes sont ceux de la suite arithmétique de raison $3$ et de premier terme $33$.
+
+			      Le dernier terme est $267 = 33 + 3k$, soit $k = 78$ : il y a $79$ termes.
+
+			      Alors :
+			      \[
+				      S = 79 \times \dfrac{33 + 267}{2} = 79 \times 150 = 11\,850
+			      \]
+
+			\item On a vu, dons une précédente méthode, que $r = 3$ et $u_0 = 2$, donc $u_{20} = 2 + 3 \times 20 = 62$.
+
+			      La somme comporte $21$ termes :
+			      \[
+				      u_0 + \dots + u_{20} = 21 \times \dfrac{2 + 62}{2} = 21 \times 32 = 672
+			      \]
+
+		\end{enumerate}
+	\end{correction}
+\end{methode}
+
+\begin{ex}[Modéliser une évolution à accroissements constants]
+	Une plante mesure $12\,\text{cm}$ et grandit de $1{,}5\,\text{cm}$ chaque semaine.
+
+	Notons $h_n$ sa hauteur (en cm) au bout de $n$ semaines.
+
+	On a : $\begin{cases}h_0 = 12\\h_{n+1} = h_n + 1{,}5\end{cases}$ donc $(h_n)$ est arithmétique de raison $1{,}5\quad\iff\quad h_n = 12 + 1{,}5n$.
+
+	\ms
+
+	Au bout de $8$ semaines, $h_8 = 12 + 1{,}5\times 8 = 12 + 12 = 24\,\text{cm}$.
+\end{ex}
+
+\section{Suites géométriques}
+
+\subsection{Définition et terme général}
+
+\begin{defin}[Suite géométrique]
+	Une suite $(u_n)$ est \textbf{géométrique} s'il existe un nombre réel $q > 0$ tel que, pour tout entier $n$ :
+	\[
+		u_{n+1} = q \times u_n
+	\]
+
+	Le nombre $q$ est appelé la \textbf{raison} de la suite.
+
+	\begin{center}
+		\begin{tikzpicture}[xscale=1.3, yscale=0.9, >=Triangle]
+			\draw[thick] (0,0.2) rectangle (10,1);
+			\foreach \x in {1, 2, 3, 4, 5, 6, 7, 8, 9} { \draw[thick] (\x,0.2 ) -- (\x,1); }
+			\node at (0.5, 0.55) {$u_0$};
+			\node at (1.5, 0.55) {$u_1$};
+			\node at (2.5, 0.55) {$u_2$};
+			\node at (3.5, 0.55) {$u_3$};
+			\node at (4.5, 0.55) {$\dots$};
+			\node at (5.5, 0.55) {$\dots$};
+			\node at (6.5, 0.55) {$u_{(n-1)}$};
+			\node at (7.5, 0.55) {$u_{(n)}$};
+			\node at (8.5, 0.55) {$u_{(n+1)}$};
+			\node at (9.5, 0.55) {$\dots$};
+			\foreach \x in {0.5, 1.5, 2.5, 3.5, 5.5, 6.5, 7.5, 8.5} { \draw[->, very thick, blue!40!black] (\x, 1.2) to[out=70, in=130] node[midway, above=1pt] {$\times q$} (\x+0.8, 1.2); }
+		\end{tikzpicture}
+	\end{center}
+
+\end{defin}
+
+\begin{rem}
+	\nline
+	\begin{itemize}
+		\item Dans une suite géométrique, on passe d'un terme au suivant en \textbf{multipliant par la même quantité} $q$.
+		\item Les suites géométriques modélisent les évolutions à \textbf{taux constant}.
+
+		      Une évolution de $t\,\%$ à chaque période correspond à $q = 1 + \dfrac{t}{100}$.
+	\end{itemize}
+\end{rem}
+
+\begin{ex}
+	La suite $\pa{u_n}$ définie sur $\mathbb{N}$ par $\begin{cases} u_0 = 100 \\ u_{n+1} = 0{,}5\,u_n \end{cases}$ est géométrique de raison $0{,}5$ et de premier terme $100$ :
+	\[
+		\def\arraystretch{1.3}
+		\begin{array}{|c|c|c|c|c|c|c|} \hline
+			\ccg n   & 0   & 1  & 2  & 3      & 4      & \cdots \\ \hline
+			\ccg u_n & 100 & 50 & 25 & 12{,}5 & 6{,}25 & \cdots \\ \hline
+		\end{array}
+	\]
+\end{ex}
+
+\begin{methode}[Reconnaître une suite géométrique]
+	Pour montrer qu'une suite est géométrique (à termes non nuls), on vérifie que $\dfrac{u_{n+1}}{u_n}$ est une constante indépendante de $n$ (ou on écrit directement $u_{n+1} = q\,u_n$).
+
+	Pour montrer qu'elle ne l'est pas, un contre-exemple suffit.
+
+	Les suites $u_n = 3 \times 2^n$ et $v_n = n^2$ sont-elles géométriques ?
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item Pour tout entier $n$, on a :
+			      \[
+				      \begin{array}{rcll}
+					      u_{n+1} & = & 3 \times 2^{n+1}           &        \\
+					              & = & 2 \times \pa{3 \times 2^n} & = 2u_n
+				      \end{array}
+			      \]
+
+			      Le rapport est constant, donc $(u_n)$ est géométrique de raison $2$ et de premier terme $u_0 = 3$.
+			\item On a :
+			      \[
+				      \dfrac{v_1}{v_0}\text{ n'est pas défini car }v_0 = 0,\quad\text{et}\quad \dfrac{v_2}{v_1} = \dfrac{4}{1} = 4,\quad \dfrac{v_3}{v_2} = \dfrac{9}{4}
+			      \]
+
+			      Les rapports ne sont pas égaux (et $v_1 - v_0 = 1 \neq 3 = v_2 - v_1$), donc $(v_n)$ n'est pas géométrique.
+		\end{enumerate}
+	\end{correction}
+\end{methode}
+
+\newpage
+
+\begin{methode}[Déterminer la raison et le premier terme à partir de deux termes]
+	Soit $(u_n)$ une suite géométrique de raison $q > 0$ telle que $u_2 = 12$ et $u_5 = 96$.
+
+	Déterminer sa raison $q$, son premier terme $u_0$, puis l'expression de $u_n$ en fonction de $n$.
+
+	\begin{correction}
+		\nline
+		\begin{itemize}
+			\item \textbf{Détermination de la raison $q$ :}
+
+			      La suite $(u_n)$ est géométrique de raison $q$, donc on multiplie par $q$ à chaque passage d'un terme au suivant. Pour passer de $u_2$ à $u_5$, on effectue $5 - 2 = 3$ multiplications par $q$ :
+			      \[
+				      u_5 = u_2 \times \underbrace{q \times q \times q}_{3 \text{ fois}} = u_2 \times q^3
+			      \]
+
+			      Comme $u_2 = 12$ et $u_5 = 96$, on a :
+			      \[
+				      96 = 12\,q^3 \eqv q^3 = 8 \eqv q = 2 \quad (\text{car } q > 0)
+			      \]
+
+			      La raison de la suite est donc $q = 2$.
+
+			\item \textbf{Détermination du premier terme $u_0$ :}
+
+			      Comme chaque terme s'obtient en multipliant le précédent par $2$, on recule d'un rang en divisant par $2$ :
+			      \[
+				      \begin{array}{rcl}
+					      u_1 & = & \dfrac{u_2}{2} = \dfrac{12}{2} = 6 \\
+					      u_0 & = & \dfrac{u_1}{2} = \dfrac{6}{2} = 3
+				      \end{array}
+			      \]
+
+			      Le premier terme est donc $u_0 = 3$.
+
+			\item \textbf{Expression de $u_n$ en fonction de $n$ :}
+
+			      En partant de $u_0 = 3$ et en multipliant par $2$ à chaque étape :
+			      \[
+				      \begin{array}{rcl}
+					      u_0 & = & 3                                           \\
+					      u_1 & = & 3 \times 2                                  \\
+					      u_2 & = & 3 \times 2 \times 2 = 3 \times 2^2          \\
+					      u_3 & = & 3 \times 2 \times 2 \times 2 = 3 \times 2^3
+				      \end{array}
+			      \]
+
+			      Plus généralement, pour passer de $u_0$ à $u_n$, on multiplie $n$ fois par la raison $2$, d'où :
+			      \[
+				      u_n = 3 \times 2^n
+			      \]
+		\end{itemize}
+	\end{correction}
+\end{methode}
+
+\subsection{Sens de variation et représentation graphique}
+
+\begin{propriete}[Variation d'une suite géométrique]
+	Soit $(u_n)$ une suite géométrique de raison $q > 0$ et de premier terme $u_0$.
+
+	Si $q = 1$, la suite est constante.
+
+	Sinon, son sens de variation dépend de $q$ et du signe de $u_0$ :
+	\begin{center}
+		\rnc{\arraystretch}{1.5}
+		\begin{tabular}{|c|c|c|c|c|} \hline
+			\ccg                    & \multicolumn{2}{c|}{\ccg $u_0 > 0$} & \multicolumn{2}{c|}{\ccg $u_0 < 0$}                              \\ \hline
+			\ccg \textbf{Raison}    & $0 < q < 1$                         & $q > 1$                             & $0 < q < 1$ & $q > 1$      \\ \hline
+			\ccg \textbf{Variation} & décroissante                        & croissante                          & croissante  & décroissante \\ \hline
+		\end{tabular}
+	\end{center}
+\end{propriete}
+
+\newpage
+
+\begin{demonstration}
+	Pour tout entier $n$, on part de $u_{n+1} = q\,u_n$ :
+	\[
+		u_{n+1} - u_n = q\,u_n - u_n = u_n(q - 1)
+	\]
+
+	Comme $q > 0$ et que l'on passe de $u_0$ à $u_n$ en multipliant par des puissances successives de $q > 0$, $u_n$ a le même signe que $u_0$. La différence $\pa{u_{n+1} - u_n}$ a donc le signe de $u_0(q - 1)$ :
+	\begin{itemize}
+		\item si $q = 1$, $\pa{u_{n+1} - u_n} = 0$ : la suite est constante ;
+		\item si $u_0 > 0$,
+		      \begin{itemize}
+			      \item $\pa{u_{n+1} - u_{n}}<0$ pour $0 < q < 1$ (suite décroissante) ;
+			      \item $\pa{u_{n+1} - u_{n}}>0$ pour $q > 1$ (suite croissante) ;
+		      \end{itemize}
+		\item si $u_0 < 0$,
+		      \begin{itemize}
+			      \item $\pa{u_{n+1} - u_{n}}>0$ pour $0 < q < 1$ (suite croissante) ;
+			      \item $\pa{u_{n+1} - u_{n}}<0$ pour $q > 1$ (suite décroissante) ;
+		      \end{itemize}
+	\end{itemize}
+\end{demonstration}
+
+\begin{representation}
+	Les points $A_n\coordl{n}{u_n}$ de la représentation graphique d'une suite géométrique ne sont, en général, \textbf{pas alignés} : la suite est la version discrète d'une fonction exponentielle.
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick]
+			\begin{scope}[x=0.6cm, y=2cm]
+				\draw[->] (-0.3,0) -- (5.8,0) node[above] {$n$};
+				\draw[->] (0,-0.1) -- (0,1.4) node[right] {$u_n$};
+				\foreach \nn in {0,...,5} { \fill[bleu] (\nn,{0.5^\nn}) circle (2.5pt); }
+				\node[font=\small] at (3,1.7) {$u_0 > 0$ et $0 < q < 1$ : décroissante};
+			\end{scope}
+			\begin{scope}[xshift=6cm, x=0.6cm, y=0.4cm]
+				\draw[->] (-0.3,0) -- (5.8,0) node[above] {$n$};
+				\draw[->] (0,-0.5) -- (0,7.0) node[right] {$u_n$};
+				\foreach \nn in {0,...,5} { \fill[rouge] (\nn,{1.45^\nn}) circle (2.5pt); }
+				\node[font=\small] at (3,8.5) {$u_0 > 0$ et $q > 1$ : croissante};
+			\end{scope}
+			\begin{scope}[yshift=-1.2cm, x=0.6cm, y=2cm]
+				\draw[->] (-0.3,0) -- (5.8,0) node[above] {$n$};
+				\draw[->]  (0,-1.4) -- (0,0.2) node[right] {$u_n$};
+				\foreach \nn in {0,...,5} { \fill[vert] (\nn,{-0.5^\nn}) circle (2.5pt); }
+				\node[font=\small] at (3,-1.6) {$u_0 < 0$ et $0 < q < 1$ : croissante};
+			\end{scope}
+			\begin{scope}[xshift=6cm, yshift=-1.2cm, x=0.6cm, y=0.4cm]
+				\draw[->] (-0.3,0) -- (5.8,0) node[above] {$n$};
+				\draw[->] (0,-7.0) -- (0,1) node[right] {$u_n$};
+				\foreach \nn in {0,...,5} { \fill[orange] (\nn,{-1.45^\nn}) circle (2.5pt); }
+				\node[font=\small] at (3,-8) {$u_0 < 0$ et $q > 1$ : décroissante};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+\end{representation}
+
+\begin{attention}
+	Lorsque $q < 0$ (avec $u_0 \neq 0$), les termes changent de signe à chaque rang : la suite n'est \textbf{ni croissante ni décroissante}.
+
+	Par exemple, pour la suite géométrique $\pa{u_n}$définie sur $\mathbb{N}$ par : $\begin{cases} u_0 = 2 \\ u_{n+1} = -2u_n \end{cases}$
+
+	On calcule les premiers termes de proche en proche :
+	\[
+		\begin{array}{rclcl}
+			u_0 & = & 2              &   &     \\
+			u_1 & = & -2 \times 2    & = & -4  \\
+			u_2 & = & -2 \times (-4) & = & 8   \\
+			u_3 & = & -2 \times 8    & = & -16 \\
+			u_4 & = & \ldots         &   &
+		\end{array}
+	\]
+
+	On a $\pa{u_1 - u_0}= -4 - 2 = -6 < 0$, puis $\pa{u_2 - u_1} = 8 - (-4) = 12 > 0\quad\rarr\quad$ la suite n'est donc ni croissante ni décroissante.
+\end{attention}
+
+\begin{propriete}[Terme général d'une suite géométrique]
+	Soit $(u_n)$ une suite géométrique de raison $q$.
+
+	Pour tout entier $n$ :
+	\[
+		u_n = u_0 \times q^n
+	\]
+	\begin{center}
+		\begin{tikzpicture}[xscale=1.3, yscale=0.9, >=Triangle]
+			\draw[thick] (0,0.2) rectangle (10,1);
+			\foreach \x in {1, 2, 3, 4, 5, 6, 7, 8, 9} { \draw[thick] (\x,0.2) -- (\x,1); }
+			\node at (0.5, 0.55) {$u_0$};
+			\node at (1.5, 0.55) {$u_1$};
+			\node at (2.5, 0.55) {$u_2$};
+			\node at (3.5, 0.55) {$u_3$};
+			\node at (4.5, 0.55) {$\dots$};
+			\node at (5.5, 0.55) {$\dots$};
+			\node at (6.5, 0.55) {$u_{(n-1)}$};
+			\node at (7.5, 0.55) {$u_{(n)}$};
+			\node at (8.5, 0.55) {$u_{(n+1)}$};
+			\node at (9.5, 0.55) {$\dots$};
+			\foreach \x in {0.5, 1.5, 2.5, 3.5, 5.5, 6.5, 7.5, 8.5} { \draw[->, very thick, blue!40!black] (\x, 1.2) to[out=70, in=130] node[midway, above=1pt] {$\times q$} (\x+0.8, 1.2); }
+			\draw[->, very thick, blue!40!black] (0.4, 0.0) .. controls (0.4,-1.0) and (2.5,-1.0) .. node[midway, fill=white, inner sep=1pt, scale=0.9] {$\times q^2$} (2.5, 0.0);
+			\draw[->, very thick, blue!40!black] (0.4, -0.1) .. controls (0.4,-2.0) and (3.5,-2.0) .. node[pos=0.6, fill=white, inner sep=1pt, scale=0.9] {$\times q^3$} (3.5, 0.0);
+			\draw[->, very thick, blue!40!black] (0.4, -0.2) .. controls (0.4,-3.2) and (7.5,-3.2) .. node[midway, fill=white, inner sep=2pt] {$\times q^n$} (7.5, 0.0);
+		\end{tikzpicture}
+	\end{center}
+
+	Plus généralement, pour tous entiers $n$ et $p$ avec $q \neq 0$ :
+	\[
+		u_n = u_p \times q^{n-p}
+	\]
+
+	En particulier, si le premier terme est $u_1$, alors : $\quad u_n = u_1 \times q^{n-1}$
+\end{propriete}
+% TODO : ici
+\begin{ex}
+	Soit $(u_n)$ la suite géométrique définie sur $\mathbb{N}$ par : $\begin{cases} u_0 = 100 \\ u_{n+1} = 0{,}25\,u_n \end{cases}$
+
+	\ms
+
+	Son premier terme est $u_0 = 100$ et sa raison est $q = 0{,}25$.
+
+	D'après la formule du terme général, pour tout entier $n$ :
+	\[
+		u_n = u_0 \times q^n = 100 \times 0{,}25^n
+	\]
+
+	On peut alors calculer directement n'importe quel terme sans passer par les précédents :
+	\[
+		u_7 = 100 \times 0{,}25^7 \approx 0{,}0061
+	\]
+\end{ex}
+
+\begin{demonstration}
+	Puisque la suite $(u_n)$ est géométrique de raison $q$, on peut écrire pour tout entier $n \geq 1$ :
+	\[
+		\begin{array}{rcl}
+			u_1 & =      & u_0 \times q     \\
+			u_2 & =      & u_1 \times q     \\
+			u_3 & =      & u_2 \times q     \\
+			    & \vdots &                  \\
+			u_n & =      & u_{n-1} \times q
+		\end{array}
+	\]
+
+	En remplaçant de proche en proche chaque terme par son expression en fonction du précédent :
+	\[
+		u_n = u_{n-1} \times q = u_{n-2} \times q^2 = \dots = u_0 \times \underbrace{q \times q \times \dots \times q}_{n \text{ facteurs}} = u_0 \times q^n
+	\]
+
+	Plus généralement, pour tous entiers $n \geq p$ (et pour tout $n, p$ si $q \neq 0$), en partant de $u_p$ et en effectuant $\pa{n - p}$ multiplications par $q$, on obtient :
+	\[
+		u_n = u_p \times q^{n-p}
+	\]
+
+	En particulier, pour $p = 1$, on a : $\quad u_n = u_1 \times q^{n-1}$.
+\end{demonstration}
+
+\subsection{Somme de termes consécutifs}
+
+\begin{propriete}[Somme des puissances d'un réel]
+	Soit $q$ un réel différent de $1$ et $n$ un entier naturel.
+
+	Alors :
+	\[
+		1 + q + q^2 + \dots + q^n = \dfrac{1 - q^{n+1}}{1 - q}
+	\]
+\end{propriete}
+
+\begin{demonstration}
+	Soit $S = 1 + q + q^2 + \dots + q^n$.
+
+	En multipliant chaque terme de $S$ par $q$, on obtient :
+	\[
+		qS = q + q^2 + \dots + q^n + q^{n+1}
+	\]
+
+	En soustrayant membre à membre les deux égalités, les termes intermédiaires s'éliminent :
+	\[
+		\begin{array}{ccccccccccccccc}
+			S      & = & 1 & + & q & + & q^2 & + & \dots & + & q^n &   &         \\
+			qS     & = &   &   & q & + & q^2 & + & \dots & + & q^n & + & q^{n+1} \\ \hline
+			S - qS & = & 1 &   &   &   &     &   &       &   &     & - & q^{n+1}
+		\end{array}
+	\]
+
+	On a donc :
+	\[
+		S - qS = (1 - q)S = 1 - q^{n+1} \eqv S = \dfrac{1 - q^{n+1}}{1 - q}
+	\]
+\end{demonstration}
+
+\begin{rem}
+	C'est la somme des $\pa{n + 1}$ premiers termes d'une suite géométrique de premier terme $1$ et de raison $q$.
+
+	Plus généralement, pour une suite géométrique $(u_n)$ de raison $q \neq 1$ :
+	\[
+		u_0 + u_1 + \dots + u_n = u_0\,\dfrac{1 - q^{n+1}}{1 - q}
+	\]
+\end{rem}
+
+\begin{methode}[Calculer la somme des termes d'une suite géométrique]
+	\nline
+	\begin{enumerate}
+		\item Calculer $S = 1 + 3 + 3^2 + \dots + 3^{13}$.
+		\item Soit $(u_n)$ géométrique de raison $q = 2$ et de premier terme $u_0 = 1$.
+
+		      Calculer $u_0 + u_1 + \dots + u_{10}$.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item Les termes sont ceux de la suite géométrique de premier terme $1$ et de raison $3$, de l'indice $0$ à l'indice $13$ : il y a $14$ termes.
+
+			      En appliquant la formule avec $q = 3$ et $n = 13$ :
+			      \[
+				      \begin{array}{rcl}
+					      S & = & \dfrac{1 - 3^{14}}{1 - 3} = \dfrac{3^{14} - 1}{2} \\[1.4ex]
+					        & = & \dfrac{\np{4782969} - 1}{2} = \np{2391484}
+				      \end{array}
+			      \]
+
+			\item La somme comporte $11$ termes (de $u_0$ à $u_{10}$). Avec $u_0 = 1$, $q = 2$ et $n = 10$ :
+			      \[
+				      u_0 + u_1 + \dots + u_{10} = 1 \times \dfrac{1 - 2^{11}}{1 - 2} = 2^{11} - 1 = \np{2047}
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{methode}
+
+\newpage
+
+\begin{ex}[Modéliser une évolution à taux constant]
+	Une population de $3\,000$ bactéries augmente de $50\,\%$ chaque heure.
+
+	Notons $v_n$ le nombre de bactéries au bout de $n$ heures.
+
+	Augmenter de $50\,\%$ revient à multiplier par $1 + \dfrac{50}{100} = 1{,}5$.
+
+	On a donc :
+	\[
+		\begin{cases}v_0 = 3\,000 \\ v_{n+1} = 1{,}5\,v_n\end{cases}
+		\quad \text{donc } (v_n) \text{ est géométrique de raison } 1{,}5
+		\quad \iff \quad v_n = 3\,000 \times 1{,}5^n
+	\]
+
+	\ms
+
+	Au bout de $5$ heures :
+	\[
+		v_5 = 3\,000 \times 1{,}5^5 = 3\,000 \times 7{,}59375 = 22\,781{,}25 \quad (\text{soit } \approx 22\,781 \text{ bactéries})
+	\]
+\end{ex}
+
+\section{Comportement à l'infini : première approche}
+
+\begin{propriete}[Limites des suites arithmétiques et géométriques (admises)]
+	\nline
+	\begin{itemize}
+		\item Une suite arithmétique de raison $r > 0$ a pour limite $+\infty$ ; si $r < 0$, elle a pour limite $-\infty$.
+		\item Une suite géométrique de raison $q > 1$ et de premier terme $u_0 > 0$ a pour limite $+\infty$.
+		\item Une suite géométrique de raison $0 < q < 1$ a pour limite $0$.
+	\end{itemize}
+\end{propriete}
+
+\begin{rem}
+	Ces résultats sont admis en première : on les conjecture en calculant de nombreux termes.
+	\begin{itemize}
+		\item Pour $u_n = 2n$, les termes valent $0$, $2$, $4$, $6$, \dots et deviennent arbitrairement grands (limite $+\infty$).
+		\item Pour $v_n = 0{,}5^n$, les termes valent $1$, $0{,}5$, $0{,}25$, $0{,}125$, \dots et se rapprochent de $0$ (limite $0$).
+	\end{itemize}
+\end{rem}
+
+\begin{ex}[Une suite ni arithmétique ni géométrique]
+	Soit la suite définie sur $\mathbb{N}$ par :
+	\[
+		\begin{cases}
+			u_0 = 100 \\
+			u_{n+1} = 0{,}9\,u_n + 20 \quad \text{pour tout entier } n \in \mathbb{N}
+		\end{cases}
+	\]
+
+	On calcule $u_1 = 110$, $u_2 = 119$, $u_3 = 127{,}1$, \dots, et $u_{29} \approx 195{,}3$.
+
+	La suite n'est ni arithmétique ($u_2 - u_1 \neq u_1 - u_0$) ni géométrique ; on conjecture que ses termes se rapprochent de $200$ sans l'atteindre.
+
+	Le programme suivant détermine le plus petit rang $n$ tel que $u_n \geq s$ :
+
+	\begin{lstlisting}
+def seuil(s):
+    n = 0
+    u = 100
+    while u < s:
+        u = 0.9 * u + 20
+        n = n + 1
+    return n
+\end{lstlisting}
+
+	\begin{lstlisting}
+>>> seuil(199)
+44
+>>> seuil(199.9)
+66
+\end{lstlisting}
+
+	L'appel \texttt{seuil(199)} renvoie $44$ : le rang nécessaire pour s'approcher de $200$ augmente quand l'écart à $200$ diminue.
+\end{ex}
+
+\section{Algorithmique}
+
+\begin{ex}[Rang à partir duquel un capital double]
+	Un capital de $1\,000\,\text{\euro}$ est placé à $3\,\%$ par an.
+
+	Le programme suivant détermine le nombre d'années nécessaires pour que le capital dépasse $2\,000\,\text{\euro}$ :
+
+	\begin{lstlisting}
+def annees_pour_doubler():
+    n = 0
+    c = 1000
+    while c <= 2000:
+        c = c * 1.03
+        n = n + 1
+    return n
+
+print(annees_pour_doubler())
+\end{lstlisting}
+
+	L'appel renvoie $24$ : on a $1\,000 \times 1{,}03^{23} \approx 1\,973{,}59$ et $1\,000 \times 1{,}03^{24} \approx 2\,032{,}79$.
+\end{ex}
+
+\begin{ex}[Calculer une somme de puissances]
+	La fonction suivante calcule $1 + q + q^2 + \dots + q^n$ en ajoutant les termes un par un :
+
+	\begin{lstlisting}
+def somme_geometrique(q, n):
+    s = 0
+    terme = 1
+    for k in range(n + 1):
+        s = s + terme
+        terme = terme * q
+    return s
+
+print(somme_geometrique(3, 13))
+\end{lstlisting}
+
+	L'appel affiche $2\,391\,484$, ce qui confirme la valeur $\dfrac{3^{14} - 1}{2}$ obtenue avec la formule.
+\end{ex}
+
+\begin{erreur}
+	\nline
+	\begin{itemize}
+		\item Se tromper sur le nombre de termes : de $u_0$ à $u_n$, il y en a $n + 1$ ;
+		\item Confondre la raison arithmétique (on \textbf{ajoute}) et la raison géométrique (on \textbf{multiplie}) ; pour une hausse de $3\,\%$, $q = 1{,}03$ et non $0{,}03$ ;
+		\item Conclure à une limite à partir de quelques termes seulement ;
+		\item Relier les points du nuage représentant une suite.
+	\end{itemize}
+\end{erreur}
+
