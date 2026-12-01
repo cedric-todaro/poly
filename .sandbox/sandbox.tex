@@ -5,5 +5,561 @@
 \date{\today}
 \begin{document}
 \tableofcontents
-\lipsum
+
+\chapter{Loi de Bernoulli et loi binomiale}
+
+\section{Répétition d'expériences identiques et indépendantes}
+
+\begin{defin}[Expériences identiques et indépendantes]
+	Plusieurs expériences aléatoires sont \textbf{identiques et indépendantes} lorsque :
+	\begin{itemize}
+		\item elles ont les mêmes issues ;
+		\item chaque issue a la même probabilité d'une expérience à l'autre ;
+		\item le résultat de l'une n'influence pas le résultat des autres.
+	\end{itemize}
+\end{defin}
+
+\begin{ex}
+	\nline
+	\begin{itemize}
+		\item On lance plusieurs fois de suite un dé et on note le résultat à chaque fois : on répète la même expérience et un lancer n'influence pas les autres.
+		\item Une urne contient $2$ boules blanches et $3$ boules noires. On tire une boule au hasard \textbf{et on la remet} dans l'urne, puis on répète cette expérience $10$ fois : les tirages sont identiques et indépendants.
+	\end{itemize}
+\end{ex}
+
+\begin{propriete}[Probabilité d'une suite de résultats (admise)]
+	On considère une expérience aléatoire à deux issues $A$ et $B$, de probabilités $\p{A}$ et $\p{B}$, que l'on répète deux fois de façon identique et indépendante. Alors :
+	\begin{itemize}
+		\item la probabilité d'obtenir $A$ puis $B$ est $\p{A} \times \p{B}$ ;
+		\item la probabilité d'obtenir $B$ puis $A$ est $\p{B} \times \p{A}$ ;
+		\item la probabilité d'obtenir deux fois $A$ est $\p{A}^2$ et celle d'obtenir deux fois $B$ est $\p{B}^2$.
+	\end{itemize}
+	Pour un nombre quelconque de répétitions, la probabilité d'une suite de résultats est le \textbf{produit} des probabilités de chaque résultat.
+\end{propriete}
+
+\begin{methode}[Représenter une répétition d'expériences identiques et indépendantes par un arbre]
+	Une urne contient $3$ boules blanches et $2$ boules rouges. On tire au hasard une boule, on la remet, puis on répète l'expérience une seconde fois.
+	\begin{enumerate}
+		\item Représenter les issues dans un arbre.
+		\item Déterminer la probabilité d'obtenir deux boules blanches ; une boule blanche et une boule rouge ; au moins une boule blanche.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item On note $A$ l'issue \og on tire une boule blanche \fg{} et $B$ l'issue \og on tire une boule rouge \fg{}. Alors $\p{A} = \dfrac{3}{5} = 0{,}6$ et $\p{B} = \dfrac{2}{5} = 0{,}4$ à chaque tirage.
+
+			      \begin{center}
+				      \begin{tikzpicture}[scale=1.1, >=Stealth, thick]
+					      \node (root) at (0,0) {};
+					      \node (A1) at (2.5,1.2) {$A$};
+					      \node (B1) at (2.5,-1.2) {$B$};
+					      \node (AA) at (5.5,1.8) {$A$};
+					      \node (AB) at (5.5,0.6) {$B$};
+					      \node (BA) at (5.5,-0.6) {$A$};
+					      \node (BB) at (5.5,-1.8) {$B$};
+
+					      \draw[->] (root) -- (A1) node[midway, above left] {$0{,}6$};
+					      \draw[->] (root) -- (B1) node[midway, below left] {$0{,}4$};
+					      \draw[->] (A1) -- (AA) node[midway, above] {$0{,}6$};
+					      \draw[->] (A1) -- (AB) node[midway, below] {$0{,}4$};
+					      \draw[->] (B1) -- (BA) node[midway, above] {$0{,}6$};
+					      \draw[->] (B1) -- (BB) node[midway, below] {$0{,}4$};
+
+					      \node[right] at (5.8,1.8) {$\Rarr (A\,;\,A) : 0{,}6 \times 0{,}6 = 0{,}36$};
+					      \node[right] at (5.8,0.6) {$\Rarr (A\,;\,B) : 0{,}6 \times 0{,}4 = 0{,}24$};
+					      \node[right] at (5.8,-0.6) {$\Rarr (B\,;\,A) : 0{,}4 \times 0{,}6 = 0{,}24$};
+					      \node[right] at (5.8,-1.8) {$\Rarr (B\,;\,B) : 0{,}4 \times 0{,}4 = 0{,}16$};
+				      \end{tikzpicture}
+			      \end{center}
+
+			\item \begin{itemize}
+				      \item Deux boules blanches : issue $(A\,;\,A)$, de probabilité $0{,}36$.
+				      \item Une blanche et une rouge : issues $(A\,;\,B)$ et $(B\,;\,A)$, de probabilité $0{,}24 + 0{,}24 = 0{,}48$.
+				      \item Au moins une blanche : issues $(A\,;\,A)$, $(A\,;\,B)$ et $(B\,;\,A)$, de probabilité $0{,}36 + 0{,}24 + 0{,}24 = 0{,}84$ (ou $1 - 0{,}16 = 0{,}84$ par l'événement contraire).
+			      \end{itemize}
+		\end{enumerate}
+	\end{correction}
+\end{methode}
+
+\begin{rem}
+	Le principe reste le même lorsque l'expérience a plus de deux issues ou lorsqu'on la répète plus de deux fois. Par exemple, on lance $4$ fois un dé à six faces et on considère les issues $A$ : \og nombre pair \fg{}, $B$ : \og obtenir $1$ \fg{} et $C$ : \og obtenir $3$ ou $5$ \fg{}. La probabilité d'obtenir la suite $(A\,;\,B\,;\,A\,;\,C)$ est :
+	\[
+		\dfrac{1}{2} \times \dfrac{1}{6} \times \dfrac{1}{2} \times \dfrac{1}{3} = \dfrac{1}{72}
+	\]
+\end{rem}
+
+\section{Épreuve de Bernoulli et loi de Bernoulli}
+
+\begin{defin}[Épreuve de Bernoulli]
+	Une \textbf{épreuve de Bernoulli} est une expérience aléatoire à \textbf{deux issues} que l'on nomme \textbf{succès} (noté $S$) et \textbf{échec} (noté $\bar{S}$).
+\end{defin}
+
+\begin{ex}
+	\nline
+	\begin{itemize}
+		\item Pile ou face : on peut choisir comme succès \og obtenir pile \fg{} et comme échec \og obtenir face \fg{}.
+		\item On lance un dé : on peut choisir comme succès \og obtenir un six \fg{} et comme échec \og ne pas obtenir un six \fg{}.
+		\item On choisit un produit au hasard dans une production et on regarde s'il présente un défaut.
+	\end{itemize}
+\end{ex}
+
+\begin{defin}[Loi de Bernoulli]
+	Une épreuve de Bernoulli est caractérisée par la probabilité $p$ du succès, avec $0 \leq p \leq 1$ ; la probabilité de l'échec est alors $1 - p$. Le nombre $p$ est appelé le \textbf{paramètre} de l'épreuve.
+
+	Soit $X$ la variable aléatoire qui prend la valeur $1$ en cas de succès et la valeur $0$ en cas d'échec. On dit que $X$ suit la \textbf{loi de Bernoulli} de paramètre $p$, dont la loi de probabilité est :
+	\begin{center}
+		\rnc{\arraystretch}{1.4}
+		\begin{tabular}{|c|c|c|} \hline
+			$x_i$         & $0$   & $1$ \\ \hline
+			$\p{X = x_i}$ & $1-p$ & $p$ \\ \hline
+		\end{tabular}
+	\end{center}
+\end{defin}
+
+\begin{ex}
+	Pour le lancer d'une pièce équilibrée, avec pour succès \og obtenir pile \fg{}, $p = \dfrac{1}{2}$. Pour le lancer d'un dé avec pour succès \og obtenir un six \fg{}, $p = \dfrac{1}{6}$.
+\end{ex}
+
+\begin{propriete}[Espérance et variance d'une loi de Bernoulli]
+	Si $X$ suit la loi de Bernoulli de paramètre $p$, alors :
+	\[
+		E(X) = p \qquad \text{et} \qquad V(X) = p(1 - p)
+	\]
+\end{propriete}
+
+\begin{demonstration}
+	Par définition, $E(X) = 0 \times (1 - p) + 1 \times p = p$. De plus, $E\pa{X^2} = 0^2 \times (1 - p) + 1^2 \times p = p$. D'après la formule de König-Huygens :
+	\[
+		V(X) = E\pa{X^2} - \pa{E(X)}^2 = p - p^2 = p(1 - p)
+	\]
+\end{demonstration}
+
+\section{Schéma de Bernoulli et loi binomiale}
+
+\begin{defin}[Schéma de Bernoulli]
+	Un \textbf{schéma de Bernoulli} de paramètres $n$ et $p$ est la répétition de $n$ épreuves de Bernoulli \textbf{identiques et indépendantes}, de paramètre $p$.
+\end{defin}
+
+\begin{ex}
+	La répétition de $10$ lancers d'une pièce équilibrée est un schéma de Bernoulli de paramètres $n = 10$ et $p = \dfrac{1}{2}$.
+\end{ex}
+
+\begin{defin}[Loi binomiale]
+	On réalise un schéma de Bernoulli de paramètres $n$ et $p$. Soit $X$ la variable aléatoire qui donne le \textbf{nombre de succès} obtenus. La loi de probabilité de $X$ est appelée \textbf{loi binomiale} de paramètres $n$ et $p$, et l'on note $X \sim \mathcal{B}(n\,;\,p)$.
+\end{defin}
+
+\begin{rem}
+	La variable $X$ prend les valeurs entières $0$, $1$, \dots, $n$. Pour $n = 1$, on retrouve la loi de Bernoulli de paramètre $p$.
+\end{rem}
+
+\begin{center}
+	\begin{tikzpicture}[scale=0.9, >=Stealth, thick]
+		\node (root) at (0,0) {};
+		\node (S1) at (2.5,2.5) {$S$};
+		\node (E1) at (2.5,-2.5) {$\bar{S}$};
+		\node (S1S2) at (5,3.75) {$S$};
+		\node (S1E2) at (5,1.25) {$\bar{S}$};
+		\node (E1S2) at (5,-1.25) {$S$};
+		\node (E1E2) at (5,-3.75) {$\bar{S}$};
+		\node (SSS) at (7.5,4.375) {$S$};
+		\node (SSE) at (7.5,3.125) {$\bar{S}$};
+		\node (SES) at (7.5,1.875) {$S$};
+		\node (SEE) at (7.5,0.625) {$\bar{S}$};
+		\node (ESS) at (7.5,-0.625) {$S$};
+		\node (ESE) at (7.5,-1.875) {$\bar{S}$};
+		\node (EES) at (7.5,-3.125) {$S$};
+		\node (EEE) at (7.5,-4.375) {$\bar{S}$};
+
+		\draw[->] (root) -- (S1) node[midway, above left] {$p$};
+		\draw[->] (root) -- (E1) node[midway, below left] {$1-p$};
+		\draw[->] (S1) -- (S1S2) node[midway, above left] {$p$};
+		\draw[->] (S1) -- (S1E2) node[midway, below left] {$1-p$};
+		\draw[->] (E1) -- (E1S2) node[midway, above left] {$p$};
+		\draw[->] (E1) -- (E1E2) node[midway, below left] {$1-p$};
+		\draw[->] (S1S2) -- (SSS) node[midway, above] {$p$};
+		\draw[->] (S1S2) -- (SSE) node[midway, below] {$1-p$};
+		\draw[->] (S1E2) -- (SES) node[midway, above] {$p$};
+		\draw[->] (S1E2) -- (SEE) node[midway, below] {$1-p$};
+		\draw[->] (E1S2) -- (ESS) node[midway, above] {$p$};
+		\draw[->] (E1S2) -- (ESE) node[midway, below] {$1-p$};
+		\draw[->] (E1E2) -- (EES) node[midway, above] {$p$};
+		\draw[->] (E1E2) -- (EEE) node[midway, below] {$1-p$};
+
+		\node[right] at (7.8,4.375) {$\Rarr X = 3$ \quad $p^3$};
+		\node[right] at (7.8,3.125) {$\Rarr X = 2$ \quad $p^2(1-p)$};
+		\node[right] at (7.8,1.875) {$\Rarr X = 2$ \quad $p^2(1-p)$};
+		\node[right] at (7.8,0.625) {$\Rarr X = 1$ \quad $p(1-p)^2$};
+		\node[right] at (7.8,-0.625) {$\Rarr X = 2$ \quad $p^2(1-p)$};
+		\node[right] at (7.8,-1.875) {$\Rarr X = 1$ \quad $p(1-p)^2$};
+		\node[right] at (7.8,-3.125) {$\Rarr X = 1$ \quad $p(1-p)^2$};
+		\node[right] at (7.8,-4.375) {$\Rarr X = 0$ \quad $(1-p)^3$};
+	\end{tikzpicture}
+\end{center}
+
+\begin{ex}
+	Dans l'arbre précédent ($n = 3$), $X$ désigne le nombre de succès.
+	\begin{itemize}
+		\item $X = 3$ correspond à un seul chemin $(S\,;\,S\,;\,S)$ : $\p{X = 3} = p^3$.
+		\item $X = 2$ correspond aux trois chemins $(S\,;\,S\,;\,\bar{S})$, $(S\,;\,\bar{S}\,;\,S)$ et $(\bar{S}\,;\,S\,;\,S)$, de même probabilité $p^2(1 - p)$ : $\p{X = 2} = 3p^2(1 - p)$.
+	\end{itemize}
+\end{ex}
+
+\begin{methode}[Reconnaître une loi binomiale]
+	Pour montrer qu'une variable aléatoire $X$ suit une loi binomiale, on vérifie que $X$ compte le nombre de succès dans la répétition d'épreuves de Bernoulli \textbf{identiques et indépendantes}, puis on donne $n$ et $p$.
+
+	Une urne contient $5$ boules gagnantes et $7$ boules perdantes. On tire au hasard $4$ fois de suite une boule, que l'on remet après chaque tirage. Soit $X$ le nombre de boules gagnantes obtenues. Montrer que $X$ suit une loi binomiale. Qu'en serait-il sans remise ?
+
+	\begin{correction}
+		\nline
+		On répète $4$ fois, de façon identique et indépendante (grâce à la remise), une expérience à deux issues : boule gagnante (succès) ou boule perdante (échec). La probabilité du succès à chaque tirage est $p = \dfrac{5}{12}$. La variable $X$ compte le nombre de succès : elle suit la loi binomiale $\mathcal{B}\pa{4\,;\,\dfrac{5}{12}}$.
+
+		Sans remise, la composition de l'urne change à chaque tirage : la probabilité d'obtenir une boule gagnante dépend des tirages précédents, les épreuves ne sont pas indépendantes et $X$ ne suit pas une loi binomiale.
+	\end{correction}
+\end{methode}
+
+\section{Coefficients binomiaux}
+
+\begin{defin}[Coefficient binomial]
+	On considère un schéma de Bernoulli à $n$ épreuves et un entier $k$ tel que $0 \leq k \leq n$. Le \textbf{coefficient binomial} $\binom{n}{k}$ (qui se lit \og $k$ parmi $n$ \fg{}) est le nombre de chemins de l'arbre représentant le schéma qui conduisent à exactement $k$ succès.
+\end{defin}
+
+\begin{ex}
+	Dans l'arbre à $3$ épreuves, trois chemins conduisent à $2$ succès : $(S\,;\,S\,;\,\bar{S})$, $(S\,;\,\bar{S}\,;\,S)$ et $(\bar{S}\,;\,S\,;\,S)$. Donc $\binom{3}{2} = 3$.
+\end{ex}
+
+\begin{propriete}[Valeurs particulières]
+	Pour tout entier naturel $n \geq 1$ :
+	\[
+		\binom{n}{0} = 1 \qquad \binom{n}{n} = 1 \qquad \binom{n}{1} = n
+	\]
+\end{propriete}
+
+\begin{demonstration}
+	Un seul chemin conduit à $0$ succès : $(\bar{S}\,;\,\bar{S}\,;\,\dots\,;\,\bar{S})$. Un seul chemin conduit à $n$ succès : $(S\,;\,S\,;\,\dots\,;\,S)$. Enfin, un chemin conduisant à exactement $1$ succès est déterminé par le rang de l'épreuve où le succès a lieu, qui peut être l'un des $n$ rangs possibles : il y en a donc $n$.
+\end{demonstration}
+
+\begin{propriete}[Symétrie]
+	Pour tous entiers $n$ et $k$ tels que $0 \leq k \leq n$ :
+	\[
+		\binom{n}{n - k} = \binom{n}{k}
+	\]
+\end{propriete}
+
+\begin{demonstration}
+	Un chemin comportant $n - k$ succès comporte $k$ échecs. En échangeant succès et échecs, on met en correspondance les chemins à $n - k$ succès et les chemins à $k$ succès : il y en a donc autant.
+\end{demonstration}
+
+\begin{propriete}[Relation du triangle de Pascal]
+	Pour tous entiers $n$ et $k$ tels que $0 \leq k < n$ :
+	\[
+		\binom{n}{k} + \binom{n}{k + 1} = \binom{n + 1}{k + 1}
+	\]
+\end{propriete}
+
+\begin{demonstration}
+	Considérons les chemins de l'arbre à $n + 1$ épreuves qui comportent $k + 1$ succès : il y en a $\binom{n + 1}{k + 1}$. On les sépare en deux familles disjointes selon la première épreuve.
+	\begin{itemize}
+		\item Si la première épreuve est un succès, il reste $k$ succès à placer parmi les $n$ épreuves suivantes : il y a $\binom{n}{k}$ chemins.
+		\item Si la première épreuve est un échec, il reste $k + 1$ succès à placer parmi les $n$ épreuves suivantes : il y a $\binom{n}{k + 1}$ chemins.
+	\end{itemize}
+	Les deux familles étant disjointes, $\binom{n + 1}{k + 1} = \binom{n}{k} + \binom{n}{k + 1}$.
+\end{demonstration}
+
+\begin{rem}[Le triangle de Pascal]
+	La relation précédente permet de construire de proche en proche les coefficients binomiaux : chaque nombre est la somme des deux nombres situés juste au-dessus de lui. On utilise aussi les valeurs $\binom{n}{0} = \binom{n}{n} = 1$ sur les bords. La ligne de numéro $n$ contient les nombres $\binom{n}{0}$, $\binom{n}{1}$, \dots, $\binom{n}{n}$.
+
+	\begin{center}
+		\begin{tikzpicture}[x=1.1cm, y=0.8cm]
+			\foreach \nn in {0,...,6} {
+					\node[left, font=\small] at (-4.2,{-\nn*0.8}) {$n = \nn$};
+				}
+			\node at (0,0) {$1$};
+			\foreach \kk/\vv in {0/1,1/1} {\node at ({(\kk-0.5)*1.1},-0.8) {$\vv$};}
+			\foreach \kk/\vv in {0/1,1/2,2/1} {\node at ({(\kk-1)*1.1},-1.6) {$\vv$};}
+			\foreach \kk/\vv in {0/1,1/3,2/3,3/1} {\node at ({(\kk-1.5)*1.1},-2.4) {$\vv$};}
+			\foreach \kk/\vv in {0/1,1/4,2/6,3/4,4/1} {\node at ({(\kk-2)*1.1},-3.2) {$\vv$};}
+			\foreach \kk/\vv in {0/1,1/5,2/10,3/10,4/5,5/1} {\node at ({(\kk-2.5)*1.1},-4.0) {$\vv$};}
+			\foreach \kk/\vv in {0/1,1/6,2/15,3/20,4/15,5/6,6/1} {\node at ({(\kk-3)*1.1},-4.8) {$\vv$};}
+			\draw[rouge, thick] (-0.605,-2.4) circle (0.3);
+			\draw[rouge, thick] (0.605,-2.4) circle (0.3);
+			\draw[vert, thick] (0,-3.2) circle (0.3);
+		\end{tikzpicture}
+	\end{center}
+
+	Les nombres entourés en rouge ($3$ et $3$) donnent le nombre entouré en vert : $\binom{3}{1} + \binom{3}{2} = \binom{4}{2} = 6$.
+\end{rem}
+
+\begin{methode}[Calculer des coefficients binomiaux]
+	Calculer $\binom{25}{24}$ et $\binom{4}{2}$.
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item Par symétrie, $\binom{25}{24} = \binom{25}{25 - 24} = \binom{25}{1} = 25$.
+			\item D'après la relation de Pascal, $\binom{4}{2} = \binom{3}{1} + \binom{3}{2} = 3 + 3 = 6$.
+		\end{enumerate}
+		On peut vérifier ces résultats à la calculatrice (fonction \og combinaison \fg{} ou \og nCr \fg{}), avec un tableur (fonction \texttt{COMBIN}) ou avec Python : \texttt{comb(25, 24)} renvoie $25$ après \texttt{from math import comb}.
+	\end{correction}
+\end{methode}
+
+\section{Expression de la loi binomiale}
+
+\begin{propriete}[Loi de probabilité d'une loi binomiale]
+	Soit $X$ une variable aléatoire qui suit la loi binomiale $\mathcal{B}(n\,;\,p)$. Pour tout entier $k$ tel que $0 \leq k \leq n$ :
+	\[
+		\p{X = k} = \binom{n}{k}\,p^k\,(1 - p)^{n - k}
+	\]
+\end{propriete}
+
+\begin{demonstration}
+	Un chemin de l'arbre comportant $k$ succès (de probabilité $p$) comporte $n - k$ échecs (de probabilité $1 - p$) : par la règle du produit, sa probabilité est $p^k(1 - p)^{n - k}$. Le nombre de chemins conduisant à $k$ succès est $\binom{n}{k}$. En additionnant les probabilités de ces chemins, on obtient $\p{X = k} = \binom{n}{k}\,p^k(1 - p)^{n - k}$.
+\end{demonstration}
+
+\begin{methode}[Déterminer la loi de probabilité d'une variable binomiale]
+	Reprenons l'urne de $5$ boules gagnantes et $7$ boules perdantes, avec $4$ tirages avec remise et $X \sim \mathcal{B}\pa{4\,;\,\dfrac{5}{12}}$.
+	\begin{enumerate}
+		\item Déterminer la loi de probabilité de $X$.
+		\item Calculer la probabilité d'obtenir exactement $3$ boules gagnantes.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item Pour tout entier $k$ de $0$ à $4$ :
+			      \[
+				      \p{X = k} = \binom{4}{k}\pfrac{5}{12}^k\pfrac{7}{12}^{4 - k} = \binom{4}{k} \times \dfrac{5^k \times 7^{4 - k}}{12^4}
+			      \]
+			      Avec $\binom{4}{0} = 1$, $\binom{4}{1} = 4$, $\binom{4}{2} = 6$, $\binom{4}{3} = 4$, $\binom{4}{4} = 1$ et $12^4 = 20\,736$ :
+			      \begin{center}
+				      \rnc{\arraystretch}{1.6}
+				      \begin{tabular}{|c|c|c|c|c|c|} \hline
+					      $k$              & $0$                       & $1$                       & $2$                       & $3$                       & $4$                    \\ \hline
+					      $\p{X = k}$      & $\dfrac{2\,401}{20\,736}$ & $\dfrac{6\,860}{20\,736}$ & $\dfrac{7\,350}{20\,736}$ & $\dfrac{3\,500}{20\,736}$ & $\dfrac{625}{20\,736}$ \\ \hline
+					      valeur approchée & $0{,}116$                 & $0{,}331$                 & $0{,}355$                 & $0{,}169$                 & $0{,}030$              \\ \hline
+				      \end{tabular}
+			      \end{center}
+			      On vérifie que la somme vaut $\dfrac{2\,401 + 6\,860 + 7\,350 + 3\,500 + 625}{20\,736} = \dfrac{20\,736}{20\,736} = 1$.
+			\item $\p{X = 3} = 4 \times \pfrac{5}{12}^3 \times \dfrac{7}{12} = 4 \times \dfrac{125}{1\,728} \times \dfrac{7}{12} = \dfrac{3\,500}{20\,736} = \dfrac{875}{5\,184} \approx 0{,}17$.
+		\end{enumerate}
+	\end{correction}
+\end{methode}
+
+\begin{ex}[La pièce truquée]
+	On lance $3$ fois une pièce truquée telle que la probabilité d'obtenir pile soit $0{,}3$. Soit $X$ le nombre de piles obtenus : $X \sim \mathcal{B}(3\,;\,0{,}3)$. Alors :
+	\[
+		\p{X = 0} = 0{,}7^3 = 0{,}343, \quad \p{X = 1} = 3 \times 0{,}3 \times 0{,}7^2 = 0{,}441, \quad \p{X = 2} = 3 \times 0{,}3^2 \times 0{,}7 = 0{,}189, \quad \p{X = 3} = 0{,}3^3 = 0{,}027
+	\]
+	\begin{center}
+		\rnc{\arraystretch}{1.4}
+		\begin{tabular}{|c|c|c|c|c|} \hline
+			$k$         & $0$       & $1$       & $2$       & $3$       \\ \hline
+			$\p{X = k}$ & $0{,}343$ & $0{,}441$ & $0{,}189$ & $0{,}027$ \\ \hline
+		\end{tabular}
+	\end{center}
+	La somme des probabilités vaut bien $1$.
+\end{ex}
+
+\begin{center}
+	\begin{tikzpicture}[>=Stealth, thick]
+		% B(3 ; 0,3)
+		\begin{scope}[x=1.2cm, y=6cm]
+			\draw[->] (-0.6,0) -- (3.8,0) node[right] {$k$};
+			\draw[->] (-0.6,0) -- (-0.6,0.52) node[above] {$\p{X = k}$};
+			\foreach \kk/\vv in {0/0.343, 1/0.441, 2/0.189, 3/0.027} {
+					\fill[bleu!50] ({\kk-0.3},0) rectangle ({\kk+0.3},\vv);
+					\draw[bleu] ({\kk-0.3},0) rectangle ({\kk+0.3},\vv);
+					\node[below, font=\small] at (\kk,0) {$\kk$};
+				}
+			\foreach \yy/\yl in {0.1/{0{,}1}, 0.2/{0{,}2}, 0.3/{0{,}3}, 0.4/{0{,}4}} {
+			\draw (-0.65,\yy) -- (-0.55,\yy) node[left, font=\small] at (-0.7,\yy) {$\yl$};
+			}
+			\node[below, font=\small] at (1.5,-0.07) {$\mathcal{B}(3\,;\,0{,}3)$};
+		\end{scope}
+		% B(10 ; 0,3)
+		\begin{scope}[xshift=8cm, x=0.65cm, y=10cm]
+			\draw[->] (-0.8,0) -- (11.2,0) node[right] {$k$};
+			\draw[->] (-0.8,0) -- (-0.8,0.31) node[above] {$\p{X = k}$};
+			\foreach \kk/\vv in {0/0.0282, 1/0.1211, 2/0.2335, 3/0.2668, 4/0.2001, 5/0.1029, 6/0.0368, 7/0.0090, 8/0.0014, 9/0.0001, 10/0.00001} {
+					\fill[rouge!50] ({\kk-0.35},0) rectangle ({\kk+0.35},\vv);
+					\draw[rouge] ({\kk-0.35},0) rectangle ({\kk+0.35},\vv);
+					\node[below, font=\small] at (\kk,0) {$\kk$};
+				}
+			\foreach \yy/\yl in {0.1/{0{,}1}, 0.2/{0{,}2}, 0.3/{0{,}3}} {
+			\draw (-0.9,\yy) -- (-0.7,\yy) node[left, font=\small] at (-1.0,\yy) {$\yl$};
+			}
+			\node[below, font=\small] at (5,-0.045) {$\mathcal{B}(10\,;\,0{,}3)$};
+		\end{scope}
+	\end{tikzpicture}
+\end{center}
+
+\begin{methode}[Calculer des probabilités avec une loi binomiale]
+	On lance $10$ fois de suite une pièce truquée qui amène pile avec une probabilité $0{,}3$. Soit $X \sim \mathcal{B}(10\,;\,0{,}3)$ le nombre de piles obtenus. Calculer la probabilité d'obtenir :
+	\begin{enumerate}
+		\item exactement $8$ piles ;
+		\item au plus $7$ piles ;
+		\item au moins $6$ piles ;
+		\item entre $3$ et $7$ piles.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item $\p{X = 8} = \binom{10}{8} \times 0{,}3^8 \times 0{,}7^2 = 45 \times 0{,}3^8 \times 0{,}7^2 \approx 0{,}0014$.
+			\item L'événement \og au plus $7$ piles \fg{} est $\brac{X \leq 7}$ et $\p{X \leq 7} = \p{X = 0} + \p{X = 1} + \dots + \p{X = 7} \approx 0{,}998$ (calculatrice ou programme).
+			\item $X$ ne prenant que des valeurs entières, l'événement contraire de $\brac{X \geq 6}$ est $\brac{X \leq 5}$ : $\p{X \geq 6} = 1 - \p{X \leq 5} \approx 1 - 0{,}953 = 0{,}047$.
+			\item $\p{3 \leq X \leq 7} = \p{X \leq 7} - \p{X \leq 2} \approx 0{,}616$.
+		\end{enumerate}
+	\end{correction}
+\end{methode}
+
+\begin{methode}[Utiliser l'événement contraire pour \og au moins un succès \fg{}]
+	Un institut envoie un questionnaire à $n$ personnes choisies au hasard. Chaque personne répond avec une probabilité $0{,}35$, indépendamment des autres. Soit $X$ le nombre de réponses reçues.
+	\begin{enumerate}
+		\item Quelle est la loi de $X$ ? Calculer la probabilité qu'aucune personne ne réponde, puis qu'au moins une réponde, pour $n = 6$.
+		\item Combien faut-il envoyer de questionnaires pour que la probabilité d'obtenir au moins une réponse dépasse $0{,}99$ ?
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item $X \sim \mathcal{B}(n\,;\,0{,}35)$. Pour $n = 6$ : $\p{X = 0} = \binom{6}{0} \times 0{,}35^0 \times 0{,}65^6 = 0{,}65^6 \approx 0{,}0754$, puis $\p{X \geq 1} = 1 - \p{X = 0} \approx 0{,}9246$.
+			\item Pour tout entier $n$, $\p{X \geq 1} = 1 - 0{,}65^n$. On cherche le plus petit entier $n$ tel que $1 - 0{,}65^n > 0{,}99$, c'est-à-dire $0{,}65^n < 0{,}01$. Comme $0{,}65^{10} \approx 0{,}0135$ et $0{,}65^{11} \approx 0{,}0088$, il faut envoyer au moins $11$ questionnaires.
+		\end{enumerate}
+	\end{correction}
+\end{methode}
+
+\section{Espérance, variance et écart-type}
+
+\begin{propriete}[Espérance, variance et écart-type d'une loi binomiale (admises)]
+	Soit $X$ une variable aléatoire qui suit la loi binomiale $\mathcal{B}(n\,;\,p)$. Alors :
+	\[
+		E(X) = np \qquad V(X) = np(1 - p) \qquad \sigma(X) = \sqrt{np(1 - p)}
+	\]
+\end{propriete}
+
+\begin{rem}
+	Pour $n = 1$, on retrouve les résultats sur la loi de Bernoulli : $E(X) = p$ et $V(X) = p(1 - p)$. L'espérance $np$ est le nombre moyen de succès que l'on peut espérer obtenir en répétant un grand nombre de fois le schéma de Bernoulli.
+\end{rem}
+
+\begin{ex}[Retrouver les formules sur un exemple]
+	Pour la pièce truquée de l'exemple précédent, $X \sim \mathcal{B}(3\,;\,0{,}3)$. Avec la loi de probabilité :
+	\[
+		E(X) = 0 \times 0{,}343 + 1 \times 0{,}441 + 2 \times 0{,}189 + 3 \times 0{,}027 = 0{,}9 = 3 \times 0{,}3
+	\]
+	\[
+		E\pa{X^2} = 0{,}441 + 4 \times 0{,}189 + 9 \times 0{,}027 = 1{,}44 \quad \text{donc} \quad V(X) = 1{,}44 - 0{,}9^2 = 0{,}63 = 3 \times 0{,}3 \times 0{,}7
+	\]
+	On retrouve bien $E(X) = np$ et $V(X) = np(1 - p)$.
+\end{ex}
+
+\begin{methode}[Calculer l'espérance, la variance et l'écart-type]
+	\begin{enumerate}
+		\item On lance $5$ fois un dé à six faces. Le succès est d'obtenir $5$ ou $6$ et $X$ désigne le nombre de succès. Calculer $E(X)$, $V(X)$ et $\sigma(X)$.
+		\item Un archer touche la cible avec une probabilité $0{,}8$ à chaque tir, indépendamment des tirs précédents. Il tire $4$ flèches ; $Y$ est le nombre de tirs réussis. Déterminer la loi de $Y$, la probabilité qu'il manque au moins une fois, puis $E(Y)$ et $V(Y)$.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item $X \sim \mathcal{B}\pa{5\,;\,\dfrac{1}{3}}$, donc :
+			      \[
+				      E(X) = 5 \times \dfrac{1}{3} = \dfrac{5}{3} \approx 1{,}7 \qquad V(X) = 5 \times \dfrac{1}{3} \times \dfrac{2}{3} = \dfrac{10}{9} \qquad \sigma(X) = \dfrac{\sqrt{10}}{3} \approx 1{,}05
+			      \]
+			      On peut espérer obtenir en moyenne environ $1{,}7$ fois un $5$ ou un $6$ en $5$ lancers.
+			\item $Y \sim \mathcal{B}(4\,;\,0{,}8)$. On calcule $\p{Y = k} = \binom{4}{k} \times 0{,}8^k \times 0{,}2^{4-k}$ :
+			      \begin{center}
+				      \rnc{\arraystretch}{1.4}
+				      \begin{tabular}{|c|c|c|c|c|c|} \hline
+					      $k$         & $0$        & $1$        & $2$        & $3$        & $4$        \\ \hline
+					      $\p{Y = k}$ & $0{,}0016$ & $0{,}0256$ & $0{,}1536$ & $0{,}4096$ & $0{,}4096$ \\ \hline
+				      \end{tabular}
+			      \end{center}
+			      \og Manquer au moins une fois \fg{} est l'événement contraire de $\brac{Y = 4}$ : sa probabilité est $1 - 0{,}4096 = 0{,}5904$. Enfin $E(Y) = 4 \times 0{,}8 = 3{,}2$ et $V(Y) = 4 \times 0{,}8 \times 0{,}2 = 0{,}64$.
+		\end{enumerate}
+	\end{correction}
+\end{methode}
+
+\section{Algorithmique et simulation}
+
+\begin{ex}[Calculer des probabilités d'une loi binomiale avec Python]
+	Le module \texttt{math} fournit la fonction \texttt{comb(n, k)} qui calcule le coefficient binomial $\binom{n}{k}$. Les fonctions suivantes calculent $\p{X = k}$ et $\p{X \leq k}$ pour $X \sim \mathcal{B}(n\,;\,p)$ :
+
+	\begin{lstlisting}
+from math import comb
+
+def loi_binomiale(n, p, k):
+    return comb(n, k) * p ** k * (1 - p) ** (n - k)
+
+def proba_au_plus(n, p, k):
+    s = 0
+    for j in range(k + 1):
+        s = s + loi_binomiale(n, p, j)
+    return s
+\end{lstlisting}
+
+	Pour $X \sim \mathcal{B}(10\,;\,0{,}3)$ : \texttt{loi\_binomiale(10, 0.3, 8)} renvoie environ $0{,}0014$, \texttt{proba\_au\_plus(10, 0.3, 7)} environ $0{,}998$, \texttt{1 - proba\_au\_plus(10, 0.3, 5)} environ $0{,}047$ et \texttt{proba\_au\_plus(10, 0.3, 7) - proba\_au\_plus(10, 0.3, 2)} environ $0{,}616$.
+\end{ex}
+
+\begin{ex}[Déterminer un seuil]
+	On cherche le plus petit entier $k$ tel que $\p{X \leq k} \geq 0{,}7$ pour $X \sim \mathcal{B}(10\,;\,0{,}3)$ :
+
+	\begin{lstlisting}
+def plus_petit_k(n, p, seuil):
+    k = 0
+    while proba_au_plus(n, p, k) < seuil:
+        k = k + 1
+    return k
+
+print(plus_petit_k(10, 0.3, 0.7))
+\end{lstlisting}
+
+	Le programme affiche $4$ : on a $\p{X \leq 3} \approx 0{,}65 < 0{,}7$ et $\p{X \leq 4} \approx 0{,}85 \geq 0{,}7$.
+
+	De même, pour le nombre minimal de questionnaires à envoyer afin d'obtenir au moins une réponse avec une probabilité supérieure à $0{,}99$ :
+
+	\begin{lstlisting}
+def nombre_minimal():
+    n = 1
+    while 1 - 0.65 ** n <= 0.99:
+        n = n + 1
+    return n
+\end{lstlisting}
+
+	L'appel \texttt{nombre\_minimal()} renvoie $11$.
+\end{ex}
+
+\begin{ex}[Simuler un schéma de Bernoulli]
+	La fonction suivante simule un schéma de Bernoulli de paramètres $n$ et $p$ et renvoie le nombre de succès. La fonction \texttt{moyenne\_succes} répète la simulation $N$ fois et renvoie la moyenne des nombres de succès obtenus.
+
+	\begin{lstlisting}
+from random import random
+
+def nombre_de_succes(n, p):
+    s = 0
+    for i in range(n):
+        if random() < p:
+            s = s + 1
+    return s
+
+def moyenne_succes(N, n, p):
+    total = 0
+    for k in range(N):
+        total = total + nombre_de_succes(n, p)
+    return total / N
+\end{lstlisting}
+
+	En exécutant \texttt{moyenne\_succes(100000, 3, 0.3)}, on obtient une valeur proche de l'espérance théorique $E(X) = 3 \times 0{,}3 = 0{,}9$.
+\end{ex}
+
+\begin{erreur}
+	À éviter :
+	\begin{itemize}
+		\item appliquer la loi binomiale sans vérifier que les épreuves sont identiques et indépendantes (un tirage sans remise ne convient pas) ;
+		\item oublier le coefficient binomial $\binom{n}{k}$ : plusieurs chemins conduisent à $k$ succès ;
+		\item confondre $\p{X = k}$, $\p{X \leq k}$ et $\p{X \geq k}$ ; pour \og au moins $6$ succès \fg{}, on a $\p{X \geq 6} = 1 - \p{X \leq 5}$ et non $1 - \p{X \leq 6}$ ;
+		\item oublier l'événement contraire pour \og au moins un succès \fg{} : $\p{X \geq 1} = 1 - (1 - p)^n$ ;
+		\item écrire $E(X) = np(1 - p)$ : l'espérance vaut $np$, et $np(1 - p)$ est la variance.
+	\end{itemize}
+\end{erreur}
 \end{document}
