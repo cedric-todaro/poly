@@ -64,7 +64,7 @@
 \rnc{\qedsymbol}{}
 \nc{\nline}{\leavevmode\vspace{-\baselineskip}}
 % ----------------------------------------------------------------------------------------------------
-\RequirePackage{tabularx}
+\RequirePackage{tabularx,tabularray}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}b{#1}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}b{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}b{#1}}
@@ -116,6 +116,7 @@
 \nc{\dy}{\mathrm{d}y}
 \nc{\dz}{\mathrm{d}z}
 \nc{\dt}{\mathrm{d}t}
+\nc{\e}{\mathrm{e}}
 \nc{\pd}{\partial}
 \nc{\pdx}[1]{\frac{\pd #1}{\pd x}}
 \nc{\pdy}[1]{\frac{\pd #1}{\pd y}}
