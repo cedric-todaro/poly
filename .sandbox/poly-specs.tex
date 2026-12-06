@@ -42,6 +42,10 @@ Ce document illustre l'utilisation de toutes les fonctionnalités, macros, coule
 	Soit $n \in \N$. Si $n$ est pair, $n=2k$ donc $n(n+1) = 2k(2k+1)$. Si $n$ est impair, $n=2k+1$ donc $n(n+1) = (2k+1)(2k+2) = 2(2k+1)(k+1)$. Dans les deux cas, le produit est un multiple de 2.
 \end{demo}
 
+\begin{preuve}
+	Soit $x \in \R$. Alors $x^2 \geqslant 0$, donc $x^2 + 1 \geqslant 1 > 0$.
+\end{preuve}
+
 \begin{ex}
 	Considérons la fonction $f: x \mapsto x^2 + 1$ définie sur $\R$.
 \end{ex}
@@ -49,6 +53,18 @@ Ce document illustre l'utilisation de toutes les fonctionnalités, macros, coule
 \begin{rmq}
 	Cette propriété s'étend facilement aux espaces de dimension infinie.
 \end{rmq}
+
+\begin{representation}
+	La courbe représentative de la fonction carré est une parabole de sommet l'origine du repère.
+\end{representation}
+
+\begin{correction}
+	On a $\dint_{0}^{1} x^2 \dx = \bra{\dfrac{x^3}{3}}_{0}^{1} = \dfrac{1}{3}$.
+\end{correction}
+
+\begin{notation}
+	On note $\Cf$ la courbe représentative de la fonction $f$ dans un repère du plan.
+\end{notation}
 
 \begin{attention}
 	Ne pas confondre la dérivée d'une composée avec le produit des dérivées.
@@ -107,6 +123,7 @@ Ce document illustre l'utilisation de toutes les fonctionnalités, macros, coule
 	\item Intégrale : $\dint_{a}^{b} f(x) \dx$, $\dy$, $\dz$, $\dt$.
 	\item Dérivées partielles : $\pd$, $\pdx{f}$, $\pdy{f}$, $\pdz{f}$, $\pdt{f}$.
 	\item Formules centrées via macro : \cmath{\lim\limits_{x \to +\infty} \dfrac{e^x}{x} = +\infty}
+	\item Exponenetielle : $\e^{x}$
 \end{itemize}
 
 \subsection{Intervalles, probabilités et mise en forme}
@@ -129,22 +146,65 @@ Ce document illustre l'utilisation de toutes les fonctionnalités, macros, coule
 \end{center}
 
 \newpage
+\subsection{Tableau récapitulatif simple avec en-tête et bordures nettes}
+\begin{center}
+	\begin{tblr}{ colspec = {l c c}, hlines, vlines, row{1} = {bg=bleu!15, font=\bfseries}, column{1} = {font=\bfseries} }
+		Notation             & Valeur / Définition                 & Sens de variation                \\
+		$\e^x$               & $\exp(x)$ avec $\e \approx 2{,}718$ & Strictement croissant sur $\R$   \\
+		$\e^{kt}$ ($k > 0$)  & Croissance continue                 & Strictement croissant sur $\R$   \\
+		$\e^{-kt}$ ($k > 0$) & Décroissance / atténuation          & Strictement décroissant sur $\R$ \\
+	\end{tblr}
+\end{center}
+
+\subsection{Tableau à colonnes à largeur fixe et alignement vertical centré}
+\begin{center}
+	\begin{tblr}{ colspec = {Q[l, 4.5cm, m] X[l, m]}, hlines, row{1} = {bg=grisLeger, font=\bfseries}, rowsep = 6pt }
+		Règle ou piège            & Illustration sur $\R$                                   \\
+		Produit d'exponentielles  & $\e^{2x} \times \e^{-x+3} = \e^{2x - x + 3} = \e^{x+3}$ \\
+		Puissance d'exponentielle & $\pa{\e^{3x}}^2 = \e^{6x}$                              \\
+		Erreur classique          & $\e^{a+b} \neq \e^a + \e^b$ et $\e^{2x} \neq 2\e^x$     \\
+	\end{tblr}
+\end{center}
+
+\subsection{Tableau de valeurs avec cellules fusionnées}
+\begin{center}
+	\begin{tblr}{ colspec = {l c c c c}, hlines, vlines, column{1} = {bg=grisLeger, font=\bfseries}, row{1} = {bg=bleu!15, font=\bfseries} }
+		$n$                                                                                                                                        & $10$      & $100$     & $1\,000$  & $10\,000$      \\
+		$\pa{1 + \dfrac{1}{n}}^n$                                                                                                                  & $2{,}594$ & $2{,}705$ & $2{,}717$ & $2{,}718\,146$ \\
+		\SetCell[c=5]{l, bg=vert!10} Plus $n$ est grand (pas $h = \dfrac{1}{n}$ petit), plus l'approximation se rapproche de $\e \approx 2{,}718$. &           &           &           &                \\
+	\end{tblr}
+\end{center}
+
+\subsection{Tableau avec thème personnalisé}
+\NewTblrTheme{polytheme}{
+	\DefTblrTemplate{head}{default}{}
+	\DefTblrTemplate{foot}{default}{}
+	\SetTblrStyle{firsthead}{font=\bfseries, fg=gris}
+	\SetTblrInner{ hlines = {0.6pt, gris!60}, vlines = {0.6pt, gris!60}, row{1} = {bg=bleu!12, font=\bfseries}, rowsep = 4pt }
+}
+\begin{center}
+	\begin{tblr}[theme=polytheme]{ colspec = {c l} }
+		$x$ & $\e^x$ \\
+		$0$ & $1$    \\
+		$1$ & $\e$   \\
+	\end{tblr}
+\end{center}
 
 \subsection{Palette de couleurs disponibles}
 \begin{multicols}{4}
 	\begin{itemize}
-		\item \textcolor{bleu}{bleu}
-		\item \textcolor{rouge}{rouge}
-		\item \textcolor{vert}{vert}
-		\item \textcolor{violet}{violet}
-		\item \textcolor{orange}{orange}
-		\item \textcolor{indigo}{indigo}
-		\item \textcolor{bordeaux}{bordeaux}
-		\item \textcolor{prune}{prune}
-		\item \textcolor{ocre}{ocre}
-		\item \textcolor{gris}{gris}
-		\item \textcolor{magenta}{magenta}
-		\item \textcolor{turquoise}{turquoise}.
+		\item \textcolor{bleu}{bleu} \hfill{\color{bleu}\rule{1.2em}{0.8em}}
+		\item \textcolor{rouge}{rouge} \hfill{\color{rouge}\rule{1.2em}{0.8em}}
+		\item \textcolor{vert}{vert} \hfill{\color{vert}\rule{1.2em}{0.8em}}
+		\item \textcolor{violet}{violet} \hfill{\color{violet}\rule{1.2em}{0.8em}}
+		\item \textcolor{orange}{orange} \hfill{\color{orange}\rule{1.2em}{0.8em}}
+		\item \textcolor{indigo}{indigo} \hfill{\color{indigo}\rule{1.2em}{0.8em}}
+		\item \textcolor{bordeaux}{bordeaux} \hfill{\color{bordeaux}\rule{1.2em}{0.8em}}
+		\item \textcolor{prune}{prune} \hfill{\color{prune}\rule{1.2em}{0.8em}}
+		\item \textcolor{ocre}{ocre} \hfill{\color{ocre}\rule{1.2em}{0.8em}}
+		\item \textcolor{gris}{gris} \hfill{\color{gris}\rule{1.2em}{0.8em}}
+		\item \textcolor{magenta}{magenta} \hfill{\color{magenta}\rule{1.2em}{0.8em}}
+		\item \textcolor{turquoise}{turquoise} \hfill{\color{turquoise}\rule{1.2em}{0.8em}}
 	\end{itemize}
 \end{multicols}
 
