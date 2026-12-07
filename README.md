@@ -1,4 +1,4 @@
-# ```poly.cls```
+# `poly.cls`
 
 ## 2nde
 
@@ -14,6 +14,10 @@
 
 ## 1 Spé
 
-- [ ] Cours
+- [x] Cours
 - [ ] Exos
 
+## 1 Tc
+
+- [ ] Cours
+- [ ] Exos
