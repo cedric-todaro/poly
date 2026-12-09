@@ -360,7 +360,7 @@ print(v)
 		      \]
 
 		      \begin{center}
-			      \begin{tikzpicture}[scale=0.5]
+			      \begin{tikzpicture}[scale=0.4]
 				      \begin{scope}[shift={(2,2)}]
 					      \draw[bleu, fill=bleu!30] (0,0) rectangle ++(1,1);
 					      \node[below] at (0.5,-2.4) {$u_0 = 1$};
@@ -385,17 +385,29 @@ print(v)
 	\]
 
 	Si le premier terme est $u_1$, alors pour tout entier $n \geq 1$, on a $u_n = u_1 + (n - 1) \times r$.
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U0) at (0,0) {$u_0$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U1) at (2.4,0) {$u_1$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U2) at (4.8,0) {$u_2$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U3) at (7.2,0) {$u_3$};
+			\node (Dots) at (9.3,0) {$\dots$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (Un) at (11.4,0) {$u_n$};
+			\draw[->, thick, vert] (U0.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (U1.north);
+			\draw[->, thick, vert] (U1.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (U2.north);
+			\draw[->, thick, vert] (U2.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (U3.north);
+			\draw[->, thick, vert] (U3.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (Dots.north);
+			\draw[->, thick, vert] (Dots.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (Un.north);
+			\draw[->, thick, rouge] (U0.south) to[out=-20, in=-160] node[above=-0.5mm, fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$+1\times r$} (U1.south);
+			\draw[->, thick, rouge] (U0.south) to[out=-28, in=-152] node[fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$+2\times r$} (U2.south);
+			\draw[->, thick, rouge] (U0.south) to[out=-35, in=-145] node[fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$+3\times r$} (U3.south);
+			\draw[->, thick, orange] (U0.south) to[out=-40, in=-140] node[ fill=white, font=\small\bfseries] {$+n\times r$} (Un.south);
+		\end{tikzpicture}
+	\end{center}
+
+	Pour passer de $u_0$ à $u_n$, on effectue $n$ étapes et, à chaque étape, on ajoute $r$ : on a donc ajouté $n \times r$.
 \end{prop}
-
-% TODO : j'en suis là
-
-% TODO : ajoute le diagramme du dessus mais avec les fleche au dessous qui font ajoute 1 fois r 2 fois r 4 fois r ... et n fois r
-
-\begin{rem}
-	Pour passer de $u_0$ à $u_n$, on effectue $n$ étapes et, à chaque étape, on ajoute $r$ : on a donc ajouté $n$ fois $r$, soit $n \times r$.
-
-	Par exemple $u_3 = u_0 + r + r + r = u_0 + 3r$.
-\end{rem}
 
 \begin{ex}
 	\nline
@@ -409,6 +421,8 @@ print(v)
 	\end{itemize}
 \end{ex}
 
+% TODO : ICI
+
 \subsection{Sens de variation et représentation graphique}
 
 \begin{prop}[Variation d'une suite arithmétique]
@@ -418,18 +432,20 @@ print(v)
 		\item si $r < 0$, la suite $(u_n)$ est \textbf{décroissante} ;
 		\item si $r = 0$, la suite $(u_n)$ est \textbf{constante}.
 	\end{itemize}
-	De plus, dans un repère, les points $\coordl{n}{u_n}$ d'une suite arithmétique sont \textbf{alignés} (ils appartiennent à la droite d'équation $y = u_0 + r\,x$).
+
+	De plus, dans un repère, les points $\coordl{n}{u_n}$ d'une suite arithmétique sont \textbf{alignés}.
 
 	On parle de \textbf{croissance linéaire}.
 \end{prop}
 
 \begin{demo}
-	Pour tout entier naturel $n$, on a $u_{n+1} - u_n = (u_n + r) - u_n = r$.
+	Pour tout entier naturel $n$, on a $\pa{u_{n+1} - u_n} = (u_n + r) - u_n = r$.
 
-	Le signe de la différence $u_{n+1} - u_n$ est donc directement celui de la raison $r$.
+	Le signe de la différence $\pa{u_{n+1} - u_n}$ est donc directement celui de la raison $r$.
 \end{demo}
 
 \begin{ex}
+	% Illustration
 	Pour la suite arithmétique de premier terme $u_0 = 10$ et de raison $r = -3$, on a $u_n = 10 - 3n$ : les termes sont $10$ ; $7$ ; $4$ ; $1$ ; $-2$ ; $-5$ ; \dots{} La suite est décroissante, et les points sont alignés sur une droite qui descend.
 \end{ex}
 
