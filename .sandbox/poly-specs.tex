@@ -38,6 +38,10 @@ Ce document illustre l'utilisation de toutes les fonctionnalités, macros, coule
 	Montrer que pour tout $n \in \N$, $n(n+1)$ est un nombre pair.
 \end{exo}
 
+\begin{exo}
+	Montrer que pour tout $n \in \N$, $n(n+1)$ est un nombre pair.
+\end{exo}
+
 \begin{demo}
 	Soit $n \in \N$. Si $n$ est pair, $n=2k$ donc $n(n+1) = 2k(2k+1)$. Si $n$ est impair, $n=2k+1$ donc $n(n+1) = (2k+1)(2k+2) = 2(2k+1)(k+1)$. Dans les deux cas, le produit est un multiple de 2.
 \end{demo}
@@ -66,29 +70,31 @@ Ce document illustre l'utilisation de toutes les fonctionnalités, macros, coule
 	On note $\Cf$ la courbe représentative de la fonction $f$ dans un repère du plan.
 \end{notation}
 
-\begin{attention}
-	Ne pas confondre la dérivée d'une composée avec le produit des dérivées.
-\end{attention}
+\begin{multicols}{2}
+	\begin{attention}
+		Ne pas confondre la dérivée d'une composée avec le produit des dérivées.
+	\end{attention}
 
-\begin{piege}
-	L'implication $f'(x) = 0 \Rarr f(x)$ admet un extremum local n'est pas toujours vraie (ex: $x \mapsto x^3$ en 0).
-\end{piege}
+	\begin{piege}
+		L'implication $f'(x) = 0 \Rarr f(x)$ admet un extremum local n'est pas toujours vraie (ex: $x \mapsto x^3$ en 0).
+	\end{piege}
 
-\begin{ideerecue}
-	« Une suite bornée est toujours convergente. » C'est faux, exemple : $u_n = (-1)^n$.
-\end{ideerecue}
+	\begin{ideerecue}
+		« Une suite bornée est toujours convergente. » C'est faux, exemple : $u_n = (-1)^n$.
+	\end{ideerecue}
 
-\begin{erreur}
-	Écrire $\sqrt{a+b} = \sqrt{a} + \sqrt{b}$ est une erreur très fréquente !
-\end{erreur}
+	\begin{erreur}
+		Écrire $\sqrt{a+b} = \sqrt{a} + \sqrt{b}$ est une erreur très fréquente !
+	\end{erreur}
 
-\begin{fauxami}
-	Attention à la confusion entre continuité et dérivabilité.
-\end{fauxami}
+	\begin{fauxami}
+		Attention à la confusion entre continuité et dérivabilité.
+	\end{fauxami}
 
-\begin{miseengarde}
-	Assurez-vous que le dénominateur ne s'annule pas avant de diviser.
-\end{miseengarde}
+	\begin{miseengarde}
+		Assurez-vous que le dénominateur ne s'annule pas avant de diviser.
+	\end{miseengarde}
+\end{multicols}
 
 \section{Macros mathématiques et ensembles}
 
@@ -145,7 +151,6 @@ Ce document illustre l'utilisation de toutes les fonctionnalités, macros, coule
 	\end{tabular}
 \end{center}
 
-\newpage
 \subsection{Tableau récapitulatif simple avec en-tête et bordures nettes}
 \begin{center}
 	\begin{tblr}{ colspec = {l c c}, hlines, vlines, row{1} = {bg=bleu!15, font=\bfseries}, column{1} = {font=\bfseries} }
@@ -207,6 +212,8 @@ Ce document illustre l'utilisation de toutes les fonctionnalités, macros, coule
 		\item \textcolor{turquoise}{turquoise} \hfill{\color{turquoise}\rule{1.2em}{0.8em}}
 	\end{itemize}
 \end{multicols}
+
+\newpage
 
 \section{Listes, colonnes et mise en page}
 
