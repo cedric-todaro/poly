@@ -421,8 +421,6 @@ print(v)
 	\end{itemize}
 \end{ex}
 
-% TODO : ICI
-
 \subsection{Sens de variation et représentation graphique}
 
 \begin{prop}[Variation d'une suite arithmétique]
@@ -445,9 +443,50 @@ print(v)
 \end{demo}
 
 \begin{ex}
-	% Illustration
-	Pour la suite arithmétique de premier terme $u_0 = 10$ et de raison $r = -3$, on a $u_n = 10 - 3n$ : les termes sont $10$ ; $7$ ; $4$ ; $1$ ; $-2$ ; $-5$ ; \dots{} La suite est décroissante, et les points sont alignés sur une droite qui descend.
+	Soit $(u_n)$ la suite arithmétique de premier terme $u_0 = 10$ et de raison $r = -3$.
+
+	Elle est définie par récurrence pour tout entier naturel $n$ par :
+	\[
+		\pa{u_n} : \left\{ \begin{array}{l} u_0 = 10 \\ u_{n+1} = u_n - 3 \end{array} \right.
+	\]
+
+	On a :
+	\[
+		\begin{array}{rcclcll}
+			u_0 & = & 10      &   &        &   &    \\
+			u_1 & = & u_0 - 3 & = & 10 - 3 & = & 7  \\
+			u_2 & = & u_1 - 3 & = & 7 - 3  & = & 4  \\
+			u_3 & = & u_2 - 3 & = & 4 - 3  & = & 1  \\
+			u_4 & = & u_3 - 3 & = & 1 - 3  & = & -2 \\
+			u_5 & = & u_4 - 3 & = & -2 - 3 & = & -5
+		\end{array}
+	\]
+
+	Comme la raison $r = -3$ est négative ($r < 0$), la suite $(u_n)$ est décroissante et les points $\coordl{n}{u_n}$ sont alignés sur une droite qui \og descend \fg{}.
+
+	\begin{center}
+		\begin{tikzpicture}[x=15mm, y=4mm, >=Stealth]
+			\draw[very thin, gray!30] (0,-5.5) grid[xstep=1, ystep=1] (5.5,10.5);
+			\draw[->, thick] (0,0) -- (5.5,0) node[above] {$n$};
+			\draw[->, thick] (0,-5.5) -- (0,11.5) node[left] {$u_n$};
+			\foreach \x in {1,2,3,4,5} { \draw (\x,0.2) -- (\x,-0.2) node[below, font=\footnotesize] {$\x$}; }
+			\foreach \y in {-4,-2,...,10} { \draw (0.06,\y) -- (-0.06,\y) node[left, font=\footnotesize] {$\y$}; }
+			\draw[dashed, bleu!55, thick] (0,10) -- (5,-5);
+			\foreach \n in {0,1,2,3,4} {
+					\pgfmathsetmacro{\ycur}{10 - 3*\n}
+					\pgfmathsetmacro{\ynext}{10 - 3*(\n+1)}
+					\draw[->, vert, thin] (\n,\ycur) -- (\n+1,\ycur) node[midway, above, font=\scriptsize] {$+1$};
+					\draw[->, rouge, thin] (\n+1,\ycur) -- (\n+1,\ynext) node[midway, right, font=\scriptsize] {$-3$};
+				}
+			\foreach \n in {0,1,2,3,4,5} {
+					\pgfmathsetmacro{\val}{10 - 3*\n}
+					\fill[bleu] (\n,\val) circle (1.5pt);
+				}
+		\end{tikzpicture}
+	\end{center}
 \end{ex}
+
+% TODO : -------------------------------------------------------------------------------------------------------------
 
 \section{Suites géométriques : la croissance exponentielle}
 
