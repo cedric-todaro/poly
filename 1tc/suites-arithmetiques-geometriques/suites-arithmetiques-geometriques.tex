@@ -1,0 +1,697 @@
+\chapter{Suites arithmétiques et géométriques}
+
+\section{Suites arithmétiques : la croissance linéaire}
+
+\subsection{Définition et forme explicite}
+
+\begin{defin}[Suite arithmétique]
+	Une suite $(u_n)$ est dite \textbf{arithmétique} lorsqu'on passe d'un terme au suivant en ajoutant toujours le même nombre réel $r$, appelé la \textbf{raison} de la suite.
+
+	Pour tout entier naturel $n$ :
+	\[
+		u_{n+1} = u_n + r
+	\]
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U0) at (0,0) {$u_0$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U1) at (2.8,0) {$u_1$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U2) at (5.6,0) {$u_2$};
+			\node (Dots) at (8.0,0) {$\dots$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (Un) at (10.4,0) {$u_n$};
+			\draw[->, thick, vert] (U0.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (U1.north);
+			\draw[->, thick, vert] (U1.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (U2.north);
+			\draw[->, thick, vert] (U2.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (Dots.north);
+			\draw[->, thick, vert] (Dots.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (Un.north);
+		\end{tikzpicture}
+	\end{center}
+\end{defin}
+
+\begin{ex}
+	\nline
+	\begin{itemize}
+		\item Un capital initial de $\np{1000}\eur$ auquel on ajoute $40\eur$ d'intérêts chaque année est modélisé par une suite arithmétique de premier terme $u_0 = \np{1000}$ et de raison $r = 40$ :
+		      \[
+			      \pa{u_n}:\begin{cases} u_0=\np{1000} \\ u_{n+1} = u_n + 40 \end{cases}
+		      \]
+
+		\item On dispose d'un forfait de $50\text{ Go}$ d'internet mobile et on consomme $3\text{ Go}$ par jour.
+
+		      Le volume de données restant après $n$ jours est modélisé par une suite arithmétique de premier terme $u_0 = 50$ et de raison $r = -3$ :
+		      \[
+			      \pa{u_n}:\begin{cases} u_0=50 \\ u_{n+1} = u_n - 3 \end{cases}
+		      \]
+
+		\item On construit un motif en croix avec des carrés : $1$ carré au départ ($u_0 = 1$), puis on ajoute $1$ carré au bout de chacune des $4$ branches à chaque étape ($u_1 = 5$, $u_2 = 9$, $u_3 = 13$).
+
+		      Il s'agit d'une suite arithmétique de premier terme $u_0 = 1$ et de raison $r = 4$.
+		      \[
+			      \pa{u_n}:\begin{cases} u_0=1 \\ u_{n+1} = u_n + 4 \end{cases}
+		      \]
+
+		      \begin{center}
+			      \begin{tikzpicture}[scale=0.5]
+				      \begin{scope}[shift={(2,2)}]
+					      \draw[bleu, fill=bleu!30] (0,0) rectangle ++(1,1);
+					      \node[below] at (0.5,-2.4) {$u_0 = 1$};
+				      \end{scope}
+				      \begin{scope}[shift={(7,2)}]
+					      \foreach \cx/\cy in {0/0, 1/0, -1/0, 0/1, 0/-1} { \draw[bleu, fill=bleu!30] (\cx,\cy) rectangle ++(1,1); }
+					      \node[below] at (0.5,-2.4) {$u_1 = 5$};
+				      \end{scope}
+				      \begin{scope}[shift={(13,2)}]
+					      \foreach \cx/\cy in {0/0, 1/0, -1/0, 0/1, 0/-1, 2/0, -2/0, 0/2, 0/-2} { \draw[bleu, fill=bleu!30] (\cx,\cy) rectangle ++(1,1); }
+					      \node[below] at (0.5,-2.4) {$u_2 = 9$};
+				      \end{scope}
+			      \end{tikzpicture}
+		      \end{center}
+	\end{itemize}
+\end{ex}
+
+\newpage
+
+\begin{prop}[Terme général d'une suite arithmétique]
+	Si $(u_n)$ est une suite arithmétique de premier terme $u_0$ et de raison $r$, alors pour tout entier naturel $n$ :
+	\[
+		u_n = u_0 + n \times r
+	\]
+
+	Si le premier terme est $u_1$, alors pour tout entier $n \geq 1$, on a $u_n = u_1 + (n - 1) \times r$.
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U0) at (0,0) {$u_0$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U1) at (2.4,0) {$u_1$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U2) at (4.8,0) {$u_2$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U3) at (7.2,0) {$u_3$};
+			\node (Dots) at (9.3,0) {$\dots$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (Un) at (11.4,0) {$u_n$};
+			\draw[->, thick, vert] (U0.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (U1.north);
+			\draw[->, thick, vert] (U1.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (U2.north);
+			\draw[->, thick, vert] (U2.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (U3.north);
+			\draw[->, thick, vert] (U3.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (Dots.north);
+			\draw[->, thick, vert] (Dots.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (Un.north);
+			\draw[->, thick, rouge] (U0.south) to[out=-20, in=-160] node[above=-0.5mm, fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$+1\times r$} (U1.south);
+			\draw[->, thick, rouge] (U0.south) to[out=-28, in=-152] node[fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$+2\times r$} (U2.south);
+			\draw[->, thick, rouge] (U0.south) to[out=-35, in=-145] node[fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$+3\times r$} (U3.south);
+			\draw[->, thick, orange] (U0.south) to[out=-40, in=-140] node[ fill=white, font=\small\bfseries] {$+n\times r$} (Un.south);
+		\end{tikzpicture}
+	\end{center}
+
+	Pour passer de $u_0$ à $u_n$, on effectue $n$ étapes et, à chaque étape, on ajoute $r$ : on a donc ajouté $n \times r$.
+\end{prop}
+
+\begin{ex}
+	\nline
+	\begin{itemize}
+		\item Pour le placement vu dans l'exemple précédent ($u_0 = \np{1000}$ et $r = 40$), la forme explicite est
+		      \[
+			      u_n = \np{1000} + 40n
+		      \]
+
+		      Au bout de $20$ ans, le capital vaut $u_{20} = \np{1000} + 40 \times 20 = \np{1800}\eur$.
+		\item Pour le forfait internet mobile ($u_0 = 50$ et $r = -3$), on a :
+		      \[
+			      u_n = 50 - 3n
+		      \]
+
+		      Au bout de $12$ jours, il reste $u_{12} = 50 - 3 \times 12 = 14\text{ Go}$.
+		\item Pour le motif en croix ($u_0 = 1$ et $r = 4$), on a
+		      \[
+			      u_n = 1 + 4n
+		      \]
+
+		      À l'étape $10$, il faut $u_{10} = 1 + 4 \times 10 = 41$ carrés.
+	\end{itemize}
+\end{ex}
+
+\subsection{Sens de variation et représentation graphique}
+
+\begin{prop}[Variation d'une suite arithmétique]
+	Soit $(u_n)$ une suite arithmétique de raison $r$ :
+	\begin{itemize}
+		\item si $r > 0$, la suite $(u_n)$ est \textbf{croissante} ;
+		\item si $r < 0$, la suite $(u_n)$ est \textbf{décroissante} ;
+		\item si $r = 0$, la suite $(u_n)$ est \textbf{constante}.
+	\end{itemize}
+
+	De plus, dans un repère, les points $\coordl{n}{u_n}$ d'une suite arithmétique sont \textbf{alignés}.
+
+	On parle de \textbf{croissance linéaire}.
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			% Cas 1 : r > 0 (croissante)
+			\begin{scope}[x=8mm, y=4mm]
+				\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=1] (4.3,6.3);
+				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
+				\draw[->, thick] (0,0) -- (0,6.8) node[left, font=\scriptsize] {$u_n$};
+				\draw[dashed, vert!65, thick] (0,1) -- (4,5);
+				\foreach \n in {0,1,2,3,4} {
+						\fill[vert] (\n, {1 + \n}) circle (1.5pt);
+					}
+				\node[below, font=\footnotesize] at (2.15,-0.5) {$r > 0$ : \textbf{croissante}};
+			\end{scope}
+
+			% Cas 2 : r < 0 (décroissante)
+			\begin{scope}[shift={(5.4,0)}, x=8mm, y=4mm]
+				\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=1] (4.3,6.3);
+				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
+				\draw[->, thick] (0,0) -- (0,6.8) node[left, font=\scriptsize] {$u_n$};
+				\draw[dashed, rouge!55, thick] (0,5) -- (4,1);
+				\foreach \n in {0,1,2,3,4} {
+						\fill[rouge] (\n, {5 - \n}) circle (1.5pt);
+					}
+				\node[below, font=\footnotesize] at (2.15,-0.5) {$r < 0$ : \textbf{décroissante}};
+			\end{scope}
+
+			% Cas 3 : r = 0 (constante)
+			\begin{scope}[shift={(10.8,0)}, x=8mm, y=4mm]
+				\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=1] (4.3,6.3);
+				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
+				\draw[->, thick] (0,0) -- (0,6.8) node[left, font=\scriptsize] {$u_n$};
+				\draw[dashed, bleu!55, thick] (0,3) -- (4,3);
+				\foreach \n in {0,1,2,3,4} {
+						\fill[bleu] (\n, 3) circle (1.5pt);
+					}
+				\node[below, font=\footnotesize] at (2.15,-0.5) {$r = 0$ : \textbf{constante}};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+\end{prop}
+
+\begin{demo}
+	Pour tout entier naturel $n$, on a $\pa{u_{n+1} - u_n} = (u_n + r) - u_n = r$.
+
+	Le signe de la différence $\pa{u_{n+1} - u_n}$ est donc directement celui de la raison $r$.
+\end{demo}
+
+\begin{ex}
+	Soit $(u_n)$ la suite arithmétique de premier terme $u_0 = 10$ et de raison $r = -3$.
+
+	Elle est définie par récurrence pour tout entier naturel $n$ par :
+	\[
+		\pa{u_n} : \left\{ \begin{array}{l} u_0 = 10 \\ u_{n+1} = u_n - 3 \end{array} \right.
+	\]
+
+	On a :
+	\[
+		\begin{array}{rcclcll}
+			u_0 & = & 10      &   &        &   &    \\
+			u_1 & = & u_0 - 3 & = & 10 - 3 & = & 7  \\
+			u_2 & = & u_1 - 3 & = & 7 - 3  & = & 4  \\
+			u_3 & = & u_2 - 3 & = & 4 - 3  & = & 1  \\
+			u_4 & = & u_3 - 3 & = & 1 - 3  & = & -2 \\
+			u_5 & = & u_4 - 3 & = & -2 - 3 & = & -5
+		\end{array}
+	\]
+
+	Comme la raison $r = -3$ est négative ($r < 0$), la suite $(u_n)$ est décroissante et les points $\coordl{n}{u_n}$ sont alignés sur une droite qui \og descend \fg{}.
+
+	\begin{center}
+		\begin{tikzpicture}[x=15mm, y=4mm, >=Stealth]
+			\draw[very thin, gray!30] (0,-5.5) grid[xstep=1, ystep=1] (5.5,10.5);
+			\draw[->, thick] (0,0) -- (5.5,0) node[above] {$n$};
+			\draw[->, thick] (0,-5.5) -- (0,11.5) node[left] {$u_n$};
+			\foreach \x in {1,2,3,4,5} { \draw (\x,0.2) -- (\x,-0.2) node[below, font=\footnotesize] {$\x$}; }
+			\foreach \y in {-4,-2,...,10} { \draw (0.06,\y) -- (-0.06,\y) node[left, font=\footnotesize] {$\y$}; }
+			\draw[dashed, bleu!55, thick] (0,10) -- (5,-5);
+			\foreach \n in {0,1,2,3,4} {
+					\pgfmathsetmacro{\ycur}{10 - 3*\n}
+					\pgfmathsetmacro{\ynext}{10 - 3*(\n+1)}
+					\draw[->, vert, thin] (\n,\ycur) -- (\n+1,\ycur) node[midway, above, font=\scriptsize] {$+1$};
+					\draw[->, rouge, thin] (\n+1,\ycur) -- (\n+1,\ynext) node[midway, right, font=\scriptsize] {$-3$};
+				}
+			\foreach \n in {0,1,2,3,4,5} {
+					\pgfmathsetmacro{\val}{10 - 3*\n}
+					\fill[bleu] (\n,\val) circle (1.5pt);
+				}
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+% TODO : -------------------------------------------------------------------------------------------------------------
+
+\section{Suites géométriques : la croissance exponentielle}
+
+\subsection{Définition et forme explicite}
+
+\begin{defin}[Suite géométrique]
+	Une suite $(v_n)$ est dite \textbf{géométrique} lorsqu'on passe d'un terme au suivant en multipliant toujours par le même nombre réel $q$, appelé la \textbf{raison} de la suite.
+
+	Pour tout entier naturel $n$ :
+	\[
+		v_{n+1} = v_n \times q
+	\]
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V0) at (0,0) {$v_0$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V1) at (2.8,0) {$v_1$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V2) at (5.6,0) {$v_2$};
+			\node (Dots) at (8.0,0) {$\dots$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (Vn) at (10.4,0) {$v_n$};
+			\draw[->, thick, vert] (V0.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (V1.north);
+			\draw[->, thick, vert] (V1.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (V2.north);
+			\draw[->, thick, vert] (V2.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (Dots.north);
+			\draw[->, thick, vert] (Dots.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (Vn.north);
+		\end{tikzpicture}
+	\end{center}
+\end{defin}
+
+\newpage
+
+\begin{ex}
+	\nline
+	\begin{itemize}
+		\item Un capital initial de $\np{1000}\eur$ qui augmente de $3\,\%$ chaque année (offre B) est modélisé par une suite géométrique de premier terme $v_0 = \np{1000}$ et de raison $q = 1 + \dfrac{3}{100} = 1{,}03$ :
+		      \[
+			      \pa{v_n}:\begin{cases} v_0=\np{1000} \\ v_{n+1} = v_n \times 1{,}03 \end{cases}
+		      \]
+
+		\item Une voiture achetée $\np{15000}\eur$ perd $15\,\%$ de sa valeur chaque année.
+
+		      Sa valeur au bout de $n$ années est modélisée par une suite géométrique de premier terme $v_0 = \np{15000}$ et de raison $q = 1 - \dfrac{15}{100} = 0{,}85$ :
+		      \[
+			      \pa{v_n}:\begin{cases} v_0=\np{15000} \\ v_{n+1} = v_n \times 0{,}85 \end{cases}
+		      \]
+
+		\item On plie une feuille de papier en deux plusieurs fois de suite : $1$ épaisseur au départ ($v_0 = 1$), puis le nombre d'épaisseurs double à chaque pliage ($v_1 = 2$, $v_2 = 4$, $v_3 = 8$).
+
+		      Il s'agit d'une suite géométrique de premier terme $v_0 = 1$ et de raison $q = 2$ :
+		      \[
+			      \pa{v_n}:\begin{cases} v_0=1 \\ v_{n+1} = v_n \times 2 \end{cases}
+		      \]
+
+		      \begin{center}
+			      \begin{tikzpicture}[scale=0.55]
+				      \begin{scope}[shift={(0,0)}]
+					      \draw[bleu, fill=bleu!30] (0,0) rectangle (2.2,0.35);
+					      \node[below] at (1.1,-0.3) {$v_0 = 1$};
+				      \end{scope}
+				      \begin{scope}[shift={(4.2,0)}]
+					      \foreach \k in {0,1} { \draw[bleu, fill=bleu!30] (0,0.35*\k) rectangle (2.2,0.35*\k+0.35); }
+					      \node[below] at (1.1,-0.3) {$v_1 = 2$};
+				      \end{scope}
+				      \begin{scope}[shift={(8.4,0)}]
+					      \foreach \k in {0,1,2,3} { \draw[bleu, fill=bleu!30] (0,0.35*\k) rectangle (2.2,0.35*\k+0.35); }
+					      \node[below] at (1.1,-0.3) {$v_2 = 4$};
+				      \end{scope}
+				      \begin{scope}[shift={(12.6,0)}]
+					      \foreach \k in {0,1,...,7} { \draw[bleu, fill=bleu!30] (0,0.35*\k) rectangle (2.2,0.35*\k+0.35); }
+					      \node[below] at (1.1,-0.3) {$v_3 = 8$};
+				      \end{scope}
+			      \end{tikzpicture}
+		      \end{center}
+	\end{itemize}
+\end{ex}
+
+\begin{prop}[Terme général d'une suite géométrique]
+	Si $(v_n)$ est une suite géométrique de premier terme $v_0$ et de raison $q$, alors pour tout entier naturel $n$ :
+	\[
+		v_n = v_0 \times q^n
+	\]
+
+	Si le premier terme est $v_1$, alors pour tout entier $n \geq 1$, on a $v_n = v_1 \times q^{n-1}$.
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V0) at (0,0) {$v_0$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V1) at (2.4,0) {$v_1$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V2) at (4.8,0) {$v_2$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V3) at (7.2,0) {$v_3$};
+			\node (Dots) at (9.3,0) {$\dots$};
+			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (Vn) at (11.4,0) {$v_n$};
+			\draw[->, thick, vert] (V0.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (V1.north);
+			\draw[->, thick, vert] (V1.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (V2.north);
+			\draw[->, thick, vert] (V2.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (V3.north);
+			\draw[->, thick, vert] (V3.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (Dots.north);
+			\draw[->, thick, vert] (Dots.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (Vn.north);
+			\draw[->, thick, rouge] (V0.south) to[out=-20, in=-160] node[above=-0.5mm, fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$\times q^1$} (V1.south);
+			\draw[->, thick, rouge] (V0.south) to[out=-28, in=-152] node[fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$\times q^2$} (V2.south);
+			\draw[->, thick, rouge] (V0.south) to[out=-35, in=-145] node[fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$\times q^3$} (V3.south);
+			\draw[->, thick, orange] (V0.south) to[out=-40, in=-140] node[fill=white, font=\small\bfseries] {$\times q^n$} (Vn.south);
+		\end{tikzpicture}
+	\end{center}
+
+	Pour passer de $v_0$ à $v_n$, on effectue $n$ étapes et, à chaque étape, on multiplie par $q$ : on a donc multiplié par :
+	\[
+		\underbrace{q \times q \times \dots \times q}_{n \text{ facteurs}} = q^n
+	\]
+\end{prop}
+
+\newpage
+
+\begin{ex}
+	\nline
+	\begin{itemize}
+		\item Pour le placement vu dans l'exemple précédent ($v_0 = \np{1000}$ et $q = 1{,}03$), la forme explicite est :
+		      \[
+			      v_n = \np{1000} \times 1{,}03^n
+		      \]
+
+		      Au bout de $20$ ans, le capital vaut $v_{20} = \np{1000} \times 1{,}03^{20} \approx 1\,806{,}11\eur$.
+		\item Pour la voiture ($v_0 = \np{15000}$ et $q = 0{,}85$), on a :
+		      \[
+			      v_n = \np{15000} \times 0{,}85^n
+		      \]
+
+		      Au bout de $5$ ans, elle ne vaut plus que $v_5 = \np{15000} \times 0{,}85^5 \approx 6\,655{,}58\eur$.
+		\item Pour le pliage de la feuille ($v_0 = 1$ et $q = 2$), on a :
+		      \[
+			      v_n = 1 \times 2^n = 2^n
+		      \]
+
+		      Au bout de $10$ pliages, on obtient $v_{10} = 2^{10} = \np{1024}$ épaisseurs.
+	\end{itemize}
+\end{ex}
+
+\subsection{Sens de variation et représentation graphique}
+
+\begin{prop}[Variation d'une suite géométrique]
+	Soit $(v_n)$ une suite géométrique à \textbf{termes strictement positifs} ($v_0 > 0$ et $q > 0$) de raison $q$ :
+	\begin{itemize}
+		\item si $q > 1$, la suite $(v_n)$ est \textbf{croissante} ;
+		\item si $0 < q < 1$, la suite $(v_n)$ est \textbf{décroissante} ;
+		\item si $q = 1$, la suite $(v_n)$ est \textbf{constante}.
+	\end{itemize}
+
+	De plus, dans un repère, les points $\coordl{n}{v_n}$ d'une suite géométrique ne sont \textbf{pas alignés} : ils suivent une courbe qui s'incurve de plus en plus vite ou se rapproche de $0$.
+
+	On parle de \textbf{croissance (ou décroissance) exponentielle}.
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			% Cas 1 : q > 1 (croissante)
+			\begin{scope}[x=8mm, y=2.2mm]
+				\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=3] (4.3,12.5);
+				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
+				\draw[->, thick] (0,0) -- (0,13.5) node[left, font=\scriptsize] {$v_n$};
+				\draw[dashed, vert!65, thick, domain=0:4.05, samples=40] plot (\x, {0.75 * 2^\x});
+				\foreach \n in {0,1,2,3,4} {
+						\fill[vert] (\n, {0.75 * 2^\n}) circle (1.5pt);
+					}
+				\node[below, font=\footnotesize] at (2.15,-0.8) {$q > 1$ : \textbf{croissante}};
+			\end{scope}
+
+			% Cas 2 : 0 < q < 1 (décroissante)
+			\begin{scope}[shift={(5.4,0)}, x=8mm, y=2.2mm]
+				\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=3] (4.3,12.5);
+				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
+				\draw[->, thick] (0,0) -- (0,13.5) node[left, font=\scriptsize] {$v_n$};
+				\draw[dashed, rouge!55, thick, domain=0:4.1, samples=40] plot (\x, {11 * (0.5)^\x});
+				\foreach \n in {0,1,2,3,4} {
+						\fill[rouge] (\n, {11 * (0.5)^\n}) circle (1.5pt);
+					}
+				\node[below, font=\footnotesize] at (2.15,-0.8) {$0 < q < 1$ : \textbf{décroissante}};
+			\end{scope}
+
+			% Cas 3 : q = 1 (constante)
+			\begin{scope}[shift={(10.8,0)}, x=8mm, y=2.2mm]
+				\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=3] (4.3,12.5);
+				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
+				\draw[->, thick] (0,0) -- (0,13.5) node[left, font=\scriptsize] {$v_n$};
+				\draw[dashed, bleu!55, thick] (0,6) -- (4,6);
+				\foreach \n in {0,1,2,3,4} {
+						\fill[bleu] (\n, 6) circle (1.5pt);
+					}
+				\node[below, font=\footnotesize] at (2.15,-0.8) {$q = 1$ : \textbf{constante}};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+\end{prop}
+
+\begin{demo}
+	Pour tout entier naturel $n$, on a $\pa{v_{n+1} - v_n} = v_n \times q - v_n = v_n(q - 1)$.
+
+	Comme $v_n > 0$, le signe de la différence $\pa{v_{n+1} - v_n}$ est donc le même que celui de $(q - 1)$, c'est-à-dire positif si $q > 1$ et négatif si $0 < q < 1$.
+\end{demo}
+
+\begin{ex}
+	Soit $(v_n)$ la suite géométrique de premier terme $v_0 = 16$ et de raison $q = 0{,}5$ (ou $\dfrac{1}{2}$).
+
+	Elle est définie par récurrence pour tout entier naturel $n$ par :
+	\[
+		\pa{v_n} : \begin{cases}v_0 = 16 \\ v_{n+1} = v_n \times 0{,}5 \end{cases}
+	\]
+
+	On a :
+	\[
+		\begin{array}{rcclcll}
+			v_0 & = & 16               &   &                 &   &       \\
+			v_1 & = & v_0 \times 0{,}5 & = & 16 \times 0{,}5 & = & 8     \\
+			v_2 & = & v_1 \times 0{,}5 & = & 8 \times 0{,}5  & = & 4     \\
+			v_3 & = & v_2 \times 0{,}5 & = & 4 \times 0{,}5  & = & 2     \\
+			v_4 & = & v_3 \times 0{,}5 & = & 2 \times 0{,}5  & = & 1     \\
+			v_5 & = & v_4 \times 0{,}5 & = & 1 \times 0{,}5  & = & 0{,}5
+		\end{array}
+	\]
+
+	Comme $v_0 > 0$ et que la raison $q = 0{,}5$ vérifie $0 < q < 1$, la suite $(v_n)$ est décroissante et les points $\coordl{n}{v_n}$ ne sont pas alignés : ils se rapprochent de plus en plus de l'axe des abscisses sans jamais l'atteindre.
+
+	\begin{center}
+		\begin{tikzpicture}[x=15mm, y=3.5mm, >=Stealth]
+			\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=2] (5.5,17);
+			\draw[->, thick] (0,0) -- (5.5,0) node[above] {$n$};
+			\draw[->, thick] (0,0) -- (0,17.5) node[left] {$v_n$};
+			\foreach \x in {1,2,3,4,5} { \draw (\x,0.3) -- (\x,-0.3) node[below, font=\footnotesize] {$\x$}; }
+			\foreach \y in {2,4,...,16} { \draw (0.06,\y) -- (-0.06,\y) node[left, font=\footnotesize] {$\y$}; }
+			\draw[dashed, bleu!55, thick, domain=0:5.2, samples=60] plot (\x, {16 * (0.5)^\x});
+			\foreach \n in {0,1,2,3,4} {
+					\pgfmathsetmacro{\ycur}{16 * (0.5)^\n}
+					\pgfmathsetmacro{\ynext}{16 * (0.5)^(\n+1)}
+					\draw[->, vert, thin] (\n,\ycur) -- (\n+1,\ycur) node[midway, above, font=\scriptsize] {$+1$};
+					\draw[->, rouge, thin] (\n+1,\ycur) -- (\n+1,\ynext) node[midway, right, font=\scriptsize] {$\times 0{,}5$};
+				}
+			\foreach \n in {0,1,2,3,4,5} {
+					\pgfmathsetmacro{\val}{16 * (0.5)^\n}
+					\fill[bleu] (\n,\val) circle (1.5pt);
+				}
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{rem}[Cas où le premier terme $v_0$ est négatif]
+	Si $v_0 < 0$ (avec $q > 0$), tous les termes de la suite sont négatifs et \textbf{les variations s'inversent} car multiplier par un nombre négatif change le sens des inégalités :
+	\begin{itemize}
+		\item si $q > 1$, la suite $(v_n)$ est \textbf{décroissante} (elle s'éloigne de $0$ vers $-\infty$) ;
+		\item si $0 < q < 1$, la suite $(v_n)$ est \textbf{croissante} (elle se rapproche de $0$ en montant).
+	\end{itemize}
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			% Cas 1 : v0 = -1 et q = 2 (décroissante)
+			\begin{scope}[x=9mm, y=2.2mm]
+				\draw[very thin, gray!30] (0,-17) grid[xstep=1, ystep=4] (4.4,1);
+				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
+				\draw[->, thick] (0,-17.5) -- (0,2) node[left, font=\scriptsize] {$v_n$};
+				\draw[dashed, rouge!55, thick, domain=0:4.1, samples=50] plot (\x, {-1 * 2^\x});
+				\foreach \n in {0,1,2,3,4} {
+						\fill[rouge] (\n, {-1 * 2^\n}) circle (1.5pt);
+					}
+				\node[below, font=\footnotesize] at (2.2,-18.5) {$v_0 = -1$ et $q = 2$ ($q > 1$) : \textbf{décroissante}};
+			\end{scope}
+
+			% Cas 2 : v0 = -16 et q = 0,5 (croissante)
+			\begin{scope}[shift={(6.8,0)}, x=9mm, y=2.2mm]
+				\draw[very thin, gray!30] (0,-17) grid[xstep=1, ystep=4] (4.4,1);
+				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
+				\draw[->, thick] (0,-17.5) -- (0,2) node[left, font=\scriptsize] {$v_n$};
+				\draw[dashed, vert!65, thick, domain=0:4.2, samples=50] plot (\x, {-16 * (0.5)^\x});
+				\foreach \n in {0,1,2,3,4} {
+						\fill[vert] (\n, {-16 * (0.5)^\n}) circle (1.5pt);
+					}
+				\node[below, font=\footnotesize] at (2.2,-18.5) {$v_0 = -16$ et $q = 0{,}5$ ($0 < q < 1$) : \textbf{croissante}};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+\end{rem}
+
+\newpage
+
+% TODO : -------------------------------------------------------------------------------------------------------------
+
+\section{Méthodes : reconnaître une suite et résoudre un problème de seuil}
+
+\subsection{Reconnaître la nature d'une suite}
+
+\begin{meth}
+	\textbf{Déterminer si une suite est arithmétique ou géométrique}
+	\begin{itemize}
+		\item \textbf{À partir d'un énoncé :}
+		      \begin{itemize}
+			      \item on ajoute ou on retranche toujours la \textbf{même quantité} (par ex. $+40\eur$ par an) $\Rarr$ suite \textbf{arithmétique} ;
+			      \item on applique toujours le \textbf{même pourcentage} (par ex. $+3\,\%$ par an) $\Rarr$ suite \textbf{géométrique}.
+		      \end{itemize}
+		\item \textbf{À partir d'une liste de termes :}
+		      \begin{itemize}
+			      \item on calcule les différences $\pa{u_1 - u_0}$, $\pa{u_2 - u_1}$, $\pa{u_3 - u_2}$\dots{}
+
+			            Si elles sont toutes égales à un même nombre $r$, la suite peut être arithmétique de raison $r$ ;
+			      \item sinon, on calcule les quotients $\dfrac{u_1}{u_0}$, $\dfrac{u_2}{u_1}$, $\dfrac{u_3}{u_2}$\dots{}
+
+			            S'ils sont tous égaux à un même nombre $q$, la suite peut être géométrique de raison $q$.
+		      \end{itemize}
+	\end{itemize}
+\end{meth}
+
+\begin{ex}
+	\nline
+	\begin{itemize}
+		\item Pour la liste $3$ ; $6$ ; $9$ ; $12$ : les différences valent toutes $\pa{6 - 3} = 3$, $\pa{9 - 6} = 3$ et $\pa{12 - 9} = 3$.
+
+		      C'est une progression arithmétique de raison $3$.
+		\item Pour la liste $3$ ; $6$ ; $12$ ; $24$ : les différences ne sont pas égales ($3$, $6$, $12$),
+
+		      Par contre, les quotients valent tous $\dfrac{6}{3} = \dfrac{12}{6} = \dfrac{24}{12} = 2$.
+
+		      C'est une progression géométrique de raison $2$.
+		\item Pour la liste $1$ ; $4$ ; $9$ ; $16$ : ni les différences ($3$, $5$, $7$), ni les quotients ($4$, $2{,}25$, environ $1{,}78$) ne sont constants.
+
+		      La suite n'est ni arithmétique, ni géométrique.
+	\end{itemize}
+\end{ex}
+
+\begin{ex}[Retrouver la raison]
+	\nline
+	\begin{itemize}
+		\item Une suite arithmétique a pour premiers termes $u_0 = 5$ et $u_1 = 12$.
+
+		      Sa raison est $r = \pa{u_1 - u_0} = 7$ et $u_n = 5 + 7n$.
+		\item Une suite géométrique a pour premiers termes $v_0 = 200$ et $v_1 = 250$.
+
+		      Sa raison est $q = \dfrac{v_1}{v_0} = 1{,}25$ (soit une hausse de $25\,\%$ à chaque étape) et $v_n = 200 \times 1{,}25^n$.
+	\end{itemize}
+\end{ex}
+
+\subsection{Résoudre un problème de seuil}
+
+\begin{defin}[Problème de seuil]
+	Un \textbf{problème de seuil} consiste à déterminer à partir de quel rang entier $n$ les termes d'une suite dépassent (ou passent en dessous d') une valeur donnée.
+\end{defin}
+
+\begin{meth}
+	\textbf{Trois outils pour résoudre un problème de seuil}
+	\begin{enumerate}
+		\item \textbf{Par le calcul (pour une suite arithmétique) :}
+
+		      On résout une inéquation du premier degré.
+
+		      Par exemple, pour savoir à partir de quelle étape le motif en croix ($u_n = 1 + 4n$) compte au moins $101$ carrés :
+		      \[
+			      1 + 4n \geq 101 \iff 4n \geq 100 \iff n \geq 25
+		      \]
+
+		      Le seuil est atteint à partir de l'étape $25$.
+		\item \textbf{Par lecture graphique ou tableau de valeurs :}
+
+		      On trace la droite horizontale correspondant au seuil et on repère le premier rang entier $n$ dont le point se situe au-dessus (ou en dessous) de cette droite, ou on fait défiler les termes à la calculatrice ou au tableur.
+
+		\item \textbf{À l'aide d'un algorithme en Python (boucle \texttt{while}) :}
+
+		      On répète le calcul du terme suivant \emph{tant que} le seuil n'est pas franchi.
+	\end{enumerate}
+\end{meth}
+
+\begin{ex}
+	On cherche au bout de combien d'années un capital initial de $\np{1000}\eur$ placé à $3\,\%$ par an dépasse $\np{2000}\eur$.
+
+	La suite $(v_n)$ qui modélise cette situation est une suite géométrique de premier terme $v_0 = \np{1000}$ et de raison $q = 1 + \dfrac{3}{100} = 1{,}03$.
+
+	Elle est définie pour tout entier naturel $n$ par :
+	\[
+		\pa{v_n} : \left\{ \begin{array}{l} v_0 = \np{1000} \\ v_{n+1} = v_n \times 1{,}03 \end{array} \right. \quad \text{ou sous forme explicite par :} \quad v_n = \np{1000} \times 1{,}03^n
+	\]
+
+	On cherche donc le plus petit entier naturel $n$ tel que $v_n > \np{2000}$.
+
+	\begin{itemize}
+		\item \textbf{Par lecture d'un tableau de valeurs (calculatrice ou tableur) :}
+
+		      On affiche les valeurs de $v_n = \np{1000} \times 1{,}03^n$ autour du seuil $\np{2000}$ :
+		      \[
+			      \def\arraystretch{1.4}
+			      \begin{array}{|c|c|c|c|c|} \hline
+				      \ccg n   & 21          & 22          & 23          & 24          \\ \hline
+				      \ccg v_n & 1\,860{,}29 & 1\,916{,}10 & 1\,973{,}59 & 2\,032{,}79 \\ \hline
+			      \end{array}
+		      \]
+
+		      On lit que $v_{23} \approx 1\,973{,}59 \leq \np{2000}$ et $v_{24} \approx 2\,032{,}79 > \np{2000}$ : le seuil est atteint pour $n = 24$.
+
+		\item \textbf{Par lecture graphique :}
+
+		      On trace le nuage de points $\coordl{n}{v_n}$ ainsi que la droite horizontale d'équation $y = \np{2000}$.
+
+		      On repère l'abscisse du premier point situé strictement au-dessus de cette droite : c'est le point d'abscisse $n = 24$.
+
+		      \begin{center}
+			      \begin{tikzpicture}[x=3.5mm, y=2.1mm, >=Stealth]
+				      % Grille
+				      \draw[very thin, gray!30] (0,0) grid[xstep=5, ystep=5] (28,24);
+
+				      % Axes
+				      \draw[->, thick] (0,0) -- (28.5,0) node[right, font=\small] {$n$};
+				      \draw[->, thick] (0,0) -- (0,24.8) node[above, font=\small] {$v_n$};
+
+				      % Graduations
+				      \foreach \x in {5,10,15,20} { \draw (\x,0.4) -- (\x,-0.4) node[below, font=\small] {$\x$}; }
+				      \draw (25,0.4) -- (25,-0.4);
+				      \draw (0.4,10) -- (-0.4,10) node[left, font=\small] {$\np{1000}$};
+				      \draw (0.4,20) -- (-0.4,20) node[left, font=\small] {$\np{2000}$};
+
+				      % Droite seuil y = 2000
+				      \draw[rouge, thick, dashed] (0,20) -- (28,20) node[right, font=\small\bfseries] {Seuil $\np{2000}$};
+
+				      % Nuage de points (n ; v_n / 100)
+				      \foreach \n in {0,1,...,27} {
+						      \pgfmathsetmacro{\val}{10 * (1.03)^\n}
+						      \fill[bleu] (\n,\val) circle (1.2pt);
+					      }
+
+				      % Mise en évidence du point n = 24
+				      \pgfmathsetmacro{\vvingtquatre}{10 * (1.03)^24}
+				      \fill[vert] (24,\vvingtquatre) circle (2.2pt);
+				      \draw[vert, thick, dotted] (24,\vvingtquatre) -- (24,0) node[below, font=\small\bfseries, yshift=-2pt, fill=white] {$24$};
+			      \end{tikzpicture}
+		      \end{center}
+
+		\item \textbf{À l'aide d'un algorithme en Python :}
+		      \begin{lstlisting}
+n = 0
+v = 1000
+while v <= 2000:
+    v = 1.03 * v
+    n = n + 1
+print(n)
+\end{lstlisting}
+		      Tant que $v \leq \np{2000}$, la boucle calcule le capital de l'année suivante et augmente $n$ de $1$. Elle s'arrête dès que $v > \np{2000}$ et affiche $n = 24$.
+	\end{itemize}
+
+	\textbf{Conclusion :} Le capital dépasse $\np{2000}\eur$ au bout de $24$ ans.
+\end{ex}
+
+\begin{piege}
+	Dans un problème de seuil, il ne faut pas s'arrêter au dernier rang situé sous le seuil, mais bien donner le \textbf{premier rang qui le dépasse} (ou qui passe en dessous dans le cas d'une suite décroissante).
+\end{piege}
+
+\section{Récapitulatif}
+
+\begin{center}
+	\begin{tblr}{
+			colspec = {Q[l, 3.5cm, m] X[l, m] X[l, m]},
+			hlines,
+			vlines,
+			row{1} = {bg=bleu!15, font=\bfseries, c},
+			column{1} = {bg=grisLeger, font=\bfseries},
+			rowsep = 6pt
+		}
+		                                       & Suite arithmétique                                   & Suite géométrique                                                    \\
+		On passe d'un terme au suivant en\dots & \textbf{ajoutant} toujours $r$ : $u_{n+1} = u_n + r$ & \textbf{multipliant} toujours par $q > 0$ : $u_{n+1} = q \times u_n$ \\
+		Évolution                              & Même quantité à chaque étape                         & Même pourcentage à chaque étape ($q = 1 + t$)                        \\
+		Terme général                          & $u_n = u_0 + n \times r$                             & $u_n = u_0 \times q^n$                                               \\
+		Variation                              & $r > 0$ : croissante ; $r < 0$ : décroissante        & $u_0 > 0$ : $q > 1$ croissante ; $0 < q < 1$ décroissante            \\
+		Graphique                              & Points alignés (croissance linéaire)                 & Points non alignés (croissance exponentielle)                        \\
+	\end{tblr}
+\end{center}
+

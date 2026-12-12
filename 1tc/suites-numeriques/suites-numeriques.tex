@@ -1,0 +1,308 @@
+\chapter{Généralités sur les suites numériques}
+
+\section{Définition et vocabulaire}
+
+\begin{ex}
+	Léa dispose de $\np{1000}\eur$ à placer. Sa banque lui propose deux offres :
+	\begin{itemize}
+		\item \textbf{Offre A :} on lui verse $40\eur$ d'intérêts chaque année (toujours le même montant).
+		\item \textbf{Offre B :} son capital augmente de $3\,\%$ chaque année (les intérêts rapportent à leur tour des intérêts).
+	\end{itemize}
+	Pour comparer ces deux offres, on suit l'évolution du capital année après année : on obtient pour chacune une liste de nombres, c'est-à-dire une \textbf{suite numérique}.
+\end{ex}
+
+\begin{defin}[Suite numérique]
+	Une \textbf{suite numérique} $u$ est une liste ordonnée de nombres : à chaque entier naturel $n$ (appelé le \textbf{rang}), elle associe un nombre réel noté $u_n$, appelé le \textbf{terme de rang $n$}.
+	\begin{itemize}
+		\item Le terme $u_{n+1}$ est le terme qui \textbf{suit} $u_n$, et $u_{n-1}$ celui qui le \textbf{précède}.
+		\item Le premier terme est le plus souvent $u_0$ (le rang $0$ correspond à l'état de départ), parfois $u_1$.
+	\end{itemize}
+\end{defin}
+
+\begin{notation}
+	La suite est notée $(u_n)$, avec des parenthèses.
+
+	Il ne faut pas confondre $(u_n)$, qui désigne \textbf{toute la liste}, et $u_n$, qui est un \textbf{nombre} : le terme de rang $n$.
+\end{notation}
+
+\begin{rem}
+	Si la suite commence à $u_0$, alors $u_3$ est le \textbf{quatrième} terme de la liste ($u_0$, $u_1$, $u_2$, $u_3$).
+
+	De $u_0$ à $u_n$, il y a donc $n + 1$ termes, et non $n$.
+\end{rem}
+
+\section{Deux façons de définir une suite}
+
+\begin{defin}[Forme explicite et relation de récurrence]
+	Une suite numérique peut être définie de deux manières :
+	\begin{itemize}
+		\item \textbf{Par une forme explicite :} on donne une formule qui permet de calculer directement n'importe quel terme $u_n$ à partir de son rang $n$ (comme un ascenseur qui mène directement à l'étage voulu).
+		\item \textbf{Par une relation de récurrence :} on donne le premier terme et une règle qui permet de calculer un terme à partir du précédent, c'est-à-dire $u_{n+1}$ en fonction de $u_n$ (comme un escalier que l'on monte marche après marche).
+	\end{itemize}
+\end{defin}
+
+\begin{ex}[Forme explicite]
+	Voici comment on peut imaginer que cela fonctionne pour la suite définie par $u_n = 3n + 2$ :
+	\begin{center}
+		\begin{tikzpicture}[scale=0.85, >=Stealth,
+				box/.style={draw, thick, rounded corners=3pt, minimum width=1.6cm, minimum height=1cm, align=center, fill=white},
+				arrow/.style={->, thick, blue!60!black}]
+			\node[anchor=east] at (-1, 0.5) {Rang $n$ :};
+			\node[anchor=east] at (-1, -1.5) {Valeur $u_n$ :};
+			\foreach \n/\val in {0/2, 1/5, 2/8, 3/11, 4/14} {
+					\node[box] (n\n) at (\n*2, 0.5) {$n = \n$};
+					\node[box, fill=gray!15] (u\n) at (\n*2, -1.5) {$u_{\n} = \val$};
+					\draw[arrow] (n\n) -- node[right, font=\footnotesize, text=blue!75!black] {$\times 3 + 2$} (u\n);
+				}
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\newpage
+
+\begin{ex}[Relation de récurrence]
+	Voici comment on peut imaginer que cela fonctionne pour une suite récurrente (par ex. $u_{n+1} = 3 \times u_{n}$) :
+
+	\begin{center}
+		\begin{tikzpicture}[scale=0.85, >=Stealth, box/.style={draw, thick, rounded corners=3pt, minimum width=1.4cm, minimum height=0.9cm, align=center, fill=gray!15}]
+			\node[box] (u0) at (0, 0) {$u_{\pa{0}}$};
+			\node[box] (u1) at (2.2, 0) {$u_{\pa{1}}$};
+			\node[box] (u2) at (4.4, 0) {$u_{\pa{2}}$};
+			\node[box] (u3) at (6.6, 0) {$u_{\pa{3}}$};
+			\node at (8.1, 0) {$\dots$};
+			\node[box] (un1) at (9.6, 0) {$u_{\pa{n-1}}$};
+			\node[box] (un) at (11.8, 0) {$u_{\pa{n}}$};
+			\node[box] (unplus1) at (14.0, 0) {$u_{\pa{n+1}}$};
+			\draw[->, thick, blue!80!black] (u0.south) to[out=-45, in=-135] node[below, font=\small, text=blue!80!black] {$\times 3$} (u1.south);
+			\draw[->, thick, blue!80!black] (u1.south) to[out=-45, in=-135] node[below, font=\small, text=blue!80!black] {$\times 3$} (u2.south);
+			\draw[->, thick, blue!80!black] (u2.south) to[out=-45, in=-135] node[below, font=\small, text=blue!80!black] {$\times 3$} (u3.south);
+			\draw[->, thick, blue!80!black] (un1.south) to[out=-45, in=-135] node[below, font=\small, text=blue!80!black] {$\times 3$} (un.south);
+			\draw[->, thick, blue!80!black] (un.south) to[out=-45, in=-135] node[below, font=\small, text=blue!80!black] {$\times 3$} (unplus1.south);
+		\end{tikzpicture}
+	\end{center}
+
+	\begin{itemize}
+		\item Les flèches représentent la \textbf{relation de récurrence} : elles indiquent comment passer d'un terme au suivant en appliquant l'opération (ici, multiplier par $3$).
+		\item Sur ce schéma, la valeur du premier terme $u_0$ n'est pas précisée. Si l'on fixe une valeur pour $u_0$ (par exemple $u_0 = 5$), alors on peut calculer de proche en proche tous les termes de la suite.
+	\end{itemize}
+\end{ex}
+
+\begin{meth}
+	\textbf{Calculer des termes d'une suite}
+	\begin{itemize}
+		\item \textbf{Avec une forme explicite :} on remplace simplement $n$ par le rang souhaité.
+
+		      Pour l'offre A, le capital (en euros) au bout de $n$ années est $u_n = \np{1000} + 40n$ :
+		      \[
+			      \begin{array}{rcl}
+				      u_0    & =      & \np{1000} + 40 \times 0 = \np{1000}  \\
+				      u_1    & =      & \np{1000} + 40 \times 1 = \np{1040}  \\
+				      u_2    & =      & \np{1000} + 40 \times 2 = \np{1080}  \\
+				             & \vdots &                                      \\
+				      u_{10} & =      & \np{1000} + 40 \times 10 = \np{1400}
+			      \end{array}
+		      \]
+		\item \textbf{Avec une relation de récurrence :} on calcule les termes de proche en proche.
+
+		      Pour l'offre B, augmenter de $3\,\%$ revient à multiplier par $1{,}03$.
+
+		      Le capital est défini par $v_0 = \np{1000}$ et $v_{n+1} = 1{,}03 \times v_n$ :
+		      \[
+			      \begin{array}{rcl}
+				      v_0 & =      & \np{1000}                                                 \\
+				      v_1 & =      & 1{,}03 \times v_0 = 1{,}03 \times \np{1000} = \np{1030}   \\
+				      v_2 & =      & 1{,}03 \times v_1 = 1{,}03 \times \np{1030} = 1\,060{,}90 \\
+				          & \vdots &
+			      \end{array}
+		      \]
+	\end{itemize}
+\end{meth}
+
+\begin{rem}
+	Avec une relation de récurrence, il n'est pas possible de calculer directement un terme de rang élevé : pour obtenir $v_{20}$, il faut connaître $v_{19}$, donc $v_{18}$, etc.
+
+	On utilise alors la calculatrice, un tableur ou un programme Python.
+\end{rem}
+
+\begin{ex}[Calculer $v_{20}$ avec un tableur ou avec Python]
+	\nline
+	\begin{itemize}
+		\item \textbf{Tableur :} on place les rangs $0$, $1$, $2$, \dots{} dans la colonne A et le capital dans la colonne B.
+
+		      On saisit $\np{1000}$ en \texttt{B1}, puis la formule \texttt{=1,03*B1} en \texttt{B2} et on la recopie vers le bas : chaque cellule calcule le terme suivant à partir de la cellule du dessus.
+
+		      \ms
+
+		      \begin{center}
+			      \begin{tikzpicture}[font=\small, >=Stealth, scale=1.1]
+				      % En-têtes de colonnes
+				      \fill[gris!15] (0,0) rectangle (0.9,0.6);
+				      \fill[gris!15] (0.9,0) rectangle (2.3,0.6);
+				      \fill[gris!15] (2.3,0) rectangle (5.1,0.6);
+				      \node[font=\bfseries] at (1.6,0.3) {A};
+				      \node[font=\bfseries] at (3.7,0.3) {B};
+
+				      % Lignes 1 à 5 (lignes 1, 2, 3, ..., 21)
+				      \foreach \y/\num/\colA/\colB in {
+				      -0.6/1/$0$/$\np{1000}$,
+				      -1.2/2/$1$/$\np{1030}$,
+				      -1.8/3/$2$/$1\,060{,}90$,
+				      -2.4/\raisebox{5pt}{\scriptsize\vdots}/\raisebox{5pt}{\scriptsize\vdots}/\raisebox{5pt}{\scriptsize\vdots},
+				      -3.0/21/$20$/$1\,806{,}11$
+				      } {
+				      \fill[gris!15] (0,\y) rectangle (0.9,\y+0.6);
+				      \node[font=\bfseries] at (0.45,\y+0.3) {\num};
+				      \node at (1.6,\y+0.3) {\colA};
+				      \node at (3.7,\y+0.3) {\colB};
+				      }
+
+				      % Grille
+				      \draw[gris!60] (0,0.6) grid[xstep=1, ystep=0.6] (0,-3.0);
+				      \foreach \y in {0.6, 0, -0.6, -1.2, -1.8, -2.4, -3.0} { \draw[gris!60] (0,\y) -- (5.1,\y); }
+				      \foreach \x in {0, 0.9, 2.3, 5.1} { \draw[gris!60] (\x,0.6) -- (\x,-3.0); }
+
+				      % Mise en évidence de la cellule B2 et poignée de recopie
+				      \draw[bleu, very thick] (2.3,-1.2) rectangle (5.1,-0.6);
+				      \fill[bleu] (5.04,-1.26) rectangle (5.16,-1.14);
+
+				      % Annotation de la formule et de la recopie
+				      \node[right, font=\ttfamily\small, text=bleu] (form) at (5.6,-0.9) {=1,03*B1};
+				      \draw[->, thick, bleu] (form.west) -- (5.15,-0.9);
+				      \draw[->, thick, bleu, dashed] (5.35,-1.2) -- (5.35,-2.7) node[midway, right, font=\footnotesize\sffamily] {recopie vers le bas};
+			      \end{tikzpicture}
+		      \end{center}
+
+		      \ms
+
+		\item \textbf{Python :} on répète $20$ fois l'instruction \og multiplier par $1{,}03$ \fg{}.
+		      \begin{lstlisting}
+v = 1000
+for n in range(20):
+    v = 1.03 * v
+print(v)
+\end{lstlisting}
+		      Le programme affiche environ $1\,806{,}11$ : au bout de $20$ ans, le capital de l'offre B est d'environ $1\,806{,}11\eur$.
+	\end{itemize}
+\end{ex}
+
+\section{Représentation graphique d'une suite}
+
+\begin{representation}
+	Dans un repère du plan, la \textbf{représentation graphique} d'une suite $(u_n)$ est l'ensemble des points de coordonnées $\coordl{n}{u_n}$ : le rang $n$ en abscisse et le terme $u_n$ en ordonnée.
+\end{representation}
+
+\begin{attention}
+	La représentation graphique d'une suite est un \textbf{nuage de points isolés}.
+
+	On ne relie jamais les points entre eux, car le rang $n$ est un nombre entier : il n'existe pas de terme entre les rangs $2$ et $3$.
+\end{attention}
+
+\begin{ex}
+	On considère la suite $(u_n)$ définie pour tout entier $n \geq 0$ par $u_n = 2n + 1$.
+
+	On a $u_0 = 1$, $u_1 = 3$, $u_2 = 5$, $u_3 = 7$ et $u_4 = 9$.
+
+	\begin{center}
+		\begin{tikzpicture}[x=10mm, y=5mm]
+			\draw[very thin, gray!35, xstep=1, ystep=1] (0,0) grid (5,10);
+			\draw[->, thick] (-0.4,0) -- (5.4,0) node[right] {$n$};
+			\draw[->, thick] (0,-0.4) -- (0,10.4) node[above] {$u_n$};
+			\foreach \x in {1,2,3,4} {
+					\draw (\x,0.12) -- (\x,-0.12) node[below, font=\small] {$\x$};
+				}
+			\foreach \y in {1,...,10} {
+					\draw (0.06,\y) -- (-0.06,\y) node[left, font=\small] {$\y$};
+				}
+			\foreach \n/\val in {0/1, 1/3, 2/5, 3/7, 4/9} {
+					\fill[bleu] (\n,\val) circle (2.8pt);
+				}
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\section{Sens de variation d'une suite}
+
+\begin{defin}[Sens de variation]
+	Soit $(u_n)$ une suite numérique.
+	\begin{itemize}
+		\item La suite $(u_n)$ est \textbf{croissante} lorsque, pour tout entier naturel $n$, on a :
+		      \[
+			      u_{n+1} \geq u_n \quad \text{(c'est-à-dire } u_{n+1} - u_n \geq 0\text{)}
+		      \]
+		\item La suite $(u_n)$ est \textbf{décroissante} lorsque, pour tout entier naturel $n$, on a :
+		      \[
+			      u_{n+1} \leq u_n \quad \text{(c'est-à-dire } u_{n+1} - u_n \leq 0\text{)}
+		      \]
+		\item La suite $(u_n)$ est \textbf{constante} lorsque, pour tout entier naturel $n$, on a $u_{n+1} = u_n$.
+	\end{itemize}
+
+	Lorsque les inégalités sont strictes ($u_{n+1} > u_n$ ou $u_{n+1} < u_n$), on dit que la suite est \textbf{strictement} croissante ou \textbf{strictement} décroissante.
+\end{defin}
+
+\begin{rem}
+	\nline
+
+	\begin{itemize}
+		\item Certaines suites ne sont ni croissantes, ni décroissantes : leurs termes peuvent monter puis descendre, ou alterner d'un rang à l'autre (par exemple $1$ ; $-1$ ; $1$ ; $-1$ ; \dots).
+
+		      Par exemple, la suite $(u_n)$ la suite définie pour tout entier naturel $n$ par $u_n = (-1)^n$.
+
+		      Les premiers termes sont $u_0 = 1$, $u_1 = -1$, $u_2 = 1$ et $u_3 = -1$.
+
+		      \begin{itemize}
+			      \item De $u_0$ à $u_1$, on a $u_1 - u_0 = -1 - 1 = -2 < 0$ (la suite "baisse").
+			      \item De $u_1$ à $u_2$, on a $u_2 - u_1 = 1 - (-1) = 2 > 0$ (la suite "monte").
+		      \end{itemize}
+
+		      La différence $u_{n+1} - u_n$ change de signe selon la parité de $n$ : la suite $(u_n)$ n'est donc ni croissante, ni décroissante.
+
+		\item Par ailleurs, observer que les premiers termes augmentent ne suffit pas à prouver qu'une suite est croissante : il faut le justifier pour tout entier $n$.
+	\end{itemize}
+\end{rem}
+
+\begin{meth}[Étudier le sens de variation d'une suite]
+	\nline
+	\begin{itemize}
+		\item \textbf{Méthode générale (signe de la différence) :}
+
+		      On exprime $\pa{u_{n+1} - u_n}$ en fonction de $n$ et on étudie son signe.
+		      \begin{itemize}
+			      \item Si $\pa{u_{n+1} - u_n} \geq 0$ pour tout $n$, la suite est croissante ;
+			      \item Si $\pa{u_{n+1} - u_n} \leq 0$ pour tout $n$, elle est décroissante.
+		      \end{itemize}
+
+		\item \textbf{Méthode du quotient (uniquement si tous les termes sont strictement positifs) :}
+
+		      On compare $\pa{\dfrac{u_{n+1}}{u_n}}$ à $1$.
+		      \begin{itemize}
+			      \item Si $\pa{\dfrac{u_{n+1}}{u_n}} \geq 1$, la suite est croissante ;
+			      \item Si $\pa{\dfrac{u_{n+1}}{u_n}} \leq 1$, elle est décroissante.
+		      \end{itemize}
+	\end{itemize}
+\end{meth}
+
+\begin{ex}
+	Soit $(u_n)$ la suite définie pour tout entier $n \geq 0$ par $u_n = 4n - 7$.
+
+	Pour tout entier $n \geq 0$ :
+	\[
+		\begin{array}{rclcll}
+			u_{n+1} - u_n & = & \pa{4(n+1) - 7} & - & (4n - 7) &     \\
+			              & = & 4n + 4 - 7      & - & 4n + 7   & = 4
+		\end{array}
+	\]
+
+	Comme $\pa{u_{n+1} - u_n} = 4 > 0$ pour tout $n$, la suite $(u_n)$ est (strictement) croissante.
+\end{ex}
+
+\begin{ex}
+	Soit $(v_n)$ la suite définie par $v_0 = 2$ et $v_{n+1} = 3v_n$.
+
+	Tous les termes sont strictement positifs (on multiplie par $3$ un nombre positif) et, pour tout $n\in\N$ :
+	\[
+		\dfrac{v_{n+1}}{v_n} = \dfrac{3v_n}{v_n} = 3 > 1
+	\]
+
+	Donc $v_{n+1} > v_n$ pour tout $n$ : la suite $(v_n)$ est croissante.
+\end{ex}
+
