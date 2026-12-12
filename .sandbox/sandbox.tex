@@ -4,703 +4,589 @@
 \author{Bilbo Baggins}
 \date{\today}
 \begin{document}
-\tableofcontents
-\lipsum
-% \chapter{Suites arithmétiques et géométriques}
-%
-% \section{Suites arithmétiques : la croissance linéaire}
-%
-% \subsection{Définition et forme explicite}
-%
-% \begin{defin}[Suite arithmétique]
-% 	Une suite $(u_n)$ est dite \textbf{arithmétique} lorsqu'on passe d'un terme au suivant en ajoutant toujours le même nombre réel $r$, appelé la \textbf{raison} de la suite.
-%
-% 	Pour tout entier naturel $n$ :
-% 	\[
-% 		u_{n+1} = u_n + r
-% 	\]
-%
-% 	\begin{center}
-% 		\begin{tikzpicture}[>=Stealth]
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U0) at (0,0) {$u_0$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U1) at (2.8,0) {$u_1$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U2) at (5.6,0) {$u_2$};
-% 			\node (Dots) at (8.0,0) {$\dots$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (Un) at (10.4,0) {$u_n$};
-% 			\draw[->, thick, vert] (U0.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (U1.north);
-% 			\draw[->, thick, vert] (U1.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (U2.north);
-% 			\draw[->, thick, vert] (U2.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (Dots.north);
-% 			\draw[->, thick, vert] (Dots.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (Un.north);
-% 		\end{tikzpicture}
-% 	\end{center}
-% \end{defin}
-%
-% \begin{ex}
-% 	\nline
-% 	\begin{itemize}
-% 		\item Un capital initial de $\np{1000}\eur$ auquel on ajoute $40\eur$ d'intérêts chaque année est modélisé par une suite arithmétique de premier terme $u_0 = \np{1000}$ et de raison $r = 40$ :
-% 		      \[
-% 			      \pa{u_n}:\begin{cases} u_0=\np{1000} \\ u_{n+1} = u_n + 40 \end{cases}
-% 		      \]
-%
-% 		\item On dispose d'un forfait de $50\text{ Go}$ d'internet mobile et on consomme $3\text{ Go}$ par jour.
-%
-% 		      Le volume de données restant après $n$ jours est modélisé par une suite arithmétique de premier terme $u_0 = 50$ et de raison $r = -3$ :
-% 		      \[
-% 			      \pa{u_n}:\begin{cases} u_0=50 \\ u_{n+1} = u_n - 3 \end{cases}
-% 		      \]
-%
-% 		\item On construit un motif en croix avec des carrés : $1$ carré au départ ($u_0 = 1$), puis on ajoute $1$ carré au bout de chacune des $4$ branches à chaque étape ($u_1 = 5$, $u_2 = 9$, $u_3 = 13$).
-%
-% 		      Il s'agit d'une suite arithmétique de premier terme $u_0 = 1$ et de raison $r = 4$.
-% 		      \[
-% 			      \pa{u_n}:\begin{cases} u_0=1 \\ u_{n+1} = u_n + 4 \end{cases}
-% 		      \]
-%
-% 		      \begin{center}
-% 			      \begin{tikzpicture}[scale=0.5]
-% 				      \begin{scope}[shift={(2,2)}]
-% 					      \draw[bleu, fill=bleu!30] (0,0) rectangle ++(1,1);
-% 					      \node[below] at (0.5,-2.4) {$u_0 = 1$};
-% 				      \end{scope}
-% 				      \begin{scope}[shift={(7,2)}]
-% 					      \foreach \cx/\cy in {0/0, 1/0, -1/0, 0/1, 0/-1} { \draw[bleu, fill=bleu!30] (\cx,\cy) rectangle ++(1,1); }
-% 					      \node[below] at (0.5,-2.4) {$u_1 = 5$};
-% 				      \end{scope}
-% 				      \begin{scope}[shift={(13,2)}]
-% 					      \foreach \cx/\cy in {0/0, 1/0, -1/0, 0/1, 0/-1, 2/0, -2/0, 0/2, 0/-2} { \draw[bleu, fill=bleu!30] (\cx,\cy) rectangle ++(1,1); }
-% 					      \node[below] at (0.5,-2.4) {$u_2 = 9$};
-% 				      \end{scope}
-% 			      \end{tikzpicture}
-% 		      \end{center}
-% 	\end{itemize}
-% \end{ex}
-%
-% \newpage
-%
-% \begin{prop}[Terme général d'une suite arithmétique]
-% 	Si $(u_n)$ est une suite arithmétique de premier terme $u_0$ et de raison $r$, alors pour tout entier naturel $n$ :
-% 	\[
-% 		u_n = u_0 + n \times r
-% 	\]
-%
-% 	Si le premier terme est $u_1$, alors pour tout entier $n \geq 1$, on a $u_n = u_1 + (n - 1) \times r$.
-%
-% 	\begin{center}
-% 		\begin{tikzpicture}[>=Stealth]
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U0) at (0,0) {$u_0$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U1) at (2.4,0) {$u_1$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U2) at (4.8,0) {$u_2$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (U3) at (7.2,0) {$u_3$};
-% 			\node (Dots) at (9.3,0) {$\dots$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (Un) at (11.4,0) {$u_n$};
-% 			\draw[->, thick, vert] (U0.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (U1.north);
-% 			\draw[->, thick, vert] (U1.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (U2.north);
-% 			\draw[->, thick, vert] (U2.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (U3.north);
-% 			\draw[->, thick, vert] (U3.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (Dots.north);
-% 			\draw[->, thick, vert] (Dots.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$+r$} (Un.north);
-% 			\draw[->, thick, rouge] (U0.south) to[out=-20, in=-160] node[above=-0.5mm, fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$+1\times r$} (U1.south);
-% 			\draw[->, thick, rouge] (U0.south) to[out=-28, in=-152] node[fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$+2\times r$} (U2.south);
-% 			\draw[->, thick, rouge] (U0.south) to[out=-35, in=-145] node[fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$+3\times r$} (U3.south);
-% 			\draw[->, thick, orange] (U0.south) to[out=-40, in=-140] node[ fill=white, font=\small\bfseries] {$+n\times r$} (Un.south);
-% 		\end{tikzpicture}
-% 	\end{center}
-%
-% 	Pour passer de $u_0$ à $u_n$, on effectue $n$ étapes et, à chaque étape, on ajoute $r$ : on a donc ajouté $n \times r$.
-% \end{prop}
-%
-% \begin{ex}
-% 	\nline
-% 	\begin{itemize}
-% 		\item Pour le placement vu dans l'exemple précédent ($u_0 = \np{1000}$ et $r = 40$), la forme explicite est
-% 		      \[
-% 			      u_n = \np{1000} + 40n
-% 		      \]
-%
-% 		      Au bout de $20$ ans, le capital vaut $u_{20} = \np{1000} + 40 \times 20 = \np{1800}\eur$.
-% 		\item Pour le forfait internet mobile ($u_0 = 50$ et $r = -3$), on a :
-% 		      \[
-% 			      u_n = 50 - 3n
-% 		      \]
-%
-% 		      Au bout de $12$ jours, il reste $u_{12} = 50 - 3 \times 12 = 14\text{ Go}$.
-% 		\item Pour le motif en croix ($u_0 = 1$ et $r = 4$), on a
-% 		      \[
-% 			      u_n = 1 + 4n
-% 		      \]
-%
-% 		      À l'étape $10$, il faut $u_{10} = 1 + 4 \times 10 = 41$ carrés.
-% 	\end{itemize}
-% \end{ex}
-%
-% \subsection{Sens de variation et représentation graphique}
-%
-% \begin{prop}[Variation d'une suite arithmétique]
-% 	Soit $(u_n)$ une suite arithmétique de raison $r$ :
-% 	\begin{itemize}
-% 		\item si $r > 0$, la suite $(u_n)$ est \textbf{croissante} ;
-% 		\item si $r < 0$, la suite $(u_n)$ est \textbf{décroissante} ;
-% 		\item si $r = 0$, la suite $(u_n)$ est \textbf{constante}.
-% 	\end{itemize}
-%
-% 	De plus, dans un repère, les points $\coordl{n}{u_n}$ d'une suite arithmétique sont \textbf{alignés}.
-%
-% 	On parle de \textbf{croissance linéaire}.
-%
-% 	\begin{center}
-% 		\begin{tikzpicture}[>=Stealth]
-% 			% Cas 1 : r > 0 (croissante)
-% 			\begin{scope}[x=8mm, y=4mm]
-% 				\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=1] (4.3,6.3);
-% 				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
-% 				\draw[->, thick] (0,0) -- (0,6.8) node[left, font=\scriptsize] {$u_n$};
-% 				\draw[dashed, vert!65, thick] (0,1) -- (4,5);
-% 				\foreach \n in {0,1,2,3,4} {
-% 						\fill[vert] (\n, {1 + \n}) circle (1.5pt);
-% 					}
-% 				\node[below, font=\footnotesize] at (2.15,-0.5) {$r > 0$ : \textbf{croissante}};
-% 			\end{scope}
-%
-% 			% Cas 2 : r < 0 (décroissante)
-% 			\begin{scope}[shift={(5.4,0)}, x=8mm, y=4mm]
-% 				\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=1] (4.3,6.3);
-% 				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
-% 				\draw[->, thick] (0,0) -- (0,6.8) node[left, font=\scriptsize] {$u_n$};
-% 				\draw[dashed, rouge!55, thick] (0,5) -- (4,1);
-% 				\foreach \n in {0,1,2,3,4} {
-% 						\fill[rouge] (\n, {5 - \n}) circle (1.5pt);
-% 					}
-% 				\node[below, font=\footnotesize] at (2.15,-0.5) {$r < 0$ : \textbf{décroissante}};
-% 			\end{scope}
-%
-% 			% Cas 3 : r = 0 (constante)
-% 			\begin{scope}[shift={(10.8,0)}, x=8mm, y=4mm]
-% 				\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=1] (4.3,6.3);
-% 				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
-% 				\draw[->, thick] (0,0) -- (0,6.8) node[left, font=\scriptsize] {$u_n$};
-% 				\draw[dashed, bleu!55, thick] (0,3) -- (4,3);
-% 				\foreach \n in {0,1,2,3,4} {
-% 						\fill[bleu] (\n, 3) circle (1.5pt);
-% 					}
-% 				\node[below, font=\footnotesize] at (2.15,-0.5) {$r = 0$ : \textbf{constante}};
-% 			\end{scope}
-% 		\end{tikzpicture}
-% 	\end{center}
-% \end{prop}
-%
-% \begin{demo}
-% 	Pour tout entier naturel $n$, on a $\pa{u_{n+1} - u_n} = (u_n + r) - u_n = r$.
-%
-% 	Le signe de la différence $\pa{u_{n+1} - u_n}$ est donc directement celui de la raison $r$.
-% \end{demo}
-%
-% \begin{ex}
-% 	Soit $(u_n)$ la suite arithmétique de premier terme $u_0 = 10$ et de raison $r = -3$.
-%
-% 	Elle est définie par récurrence pour tout entier naturel $n$ par :
-% 	\[
-% 		\pa{u_n} : \left\{ \begin{array}{l} u_0 = 10 \\ u_{n+1} = u_n - 3 \end{array} \right.
-% 	\]
-%
-% 	On a :
-% 	\[
-% 		\begin{array}{rcclcll}
-% 			u_0 & = & 10      &   &        &   &    \\
-% 			u_1 & = & u_0 - 3 & = & 10 - 3 & = & 7  \\
-% 			u_2 & = & u_1 - 3 & = & 7 - 3  & = & 4  \\
-% 			u_3 & = & u_2 - 3 & = & 4 - 3  & = & 1  \\
-% 			u_4 & = & u_3 - 3 & = & 1 - 3  & = & -2 \\
-% 			u_5 & = & u_4 - 3 & = & -2 - 3 & = & -5
-% 		\end{array}
-% 	\]
-%
-% 	Comme la raison $r = -3$ est négative ($r < 0$), la suite $(u_n)$ est décroissante et les points $\coordl{n}{u_n}$ sont alignés sur une droite qui \og descend \fg{}.
-%
-% 	\begin{center}
-% 		\begin{tikzpicture}[x=15mm, y=4mm, >=Stealth]
-% 			\draw[very thin, gray!30] (0,-5.5) grid[xstep=1, ystep=1] (5.5,10.5);
-% 			\draw[->, thick] (0,0) -- (5.5,0) node[above] {$n$};
-% 			\draw[->, thick] (0,-5.5) -- (0,11.5) node[left] {$u_n$};
-% 			\foreach \x in {1,2,3,4,5} { \draw (\x,0.2) -- (\x,-0.2) node[below, font=\footnotesize] {$\x$}; }
-% 			\foreach \y in {-4,-2,...,10} { \draw (0.06,\y) -- (-0.06,\y) node[left, font=\footnotesize] {$\y$}; }
-% 			\draw[dashed, bleu!55, thick] (0,10) -- (5,-5);
-% 			\foreach \n in {0,1,2,3,4} {
-% 					\pgfmathsetmacro{\ycur}{10 - 3*\n}
-% 					\pgfmathsetmacro{\ynext}{10 - 3*(\n+1)}
-% 					\draw[->, vert, thin] (\n,\ycur) -- (\n+1,\ycur) node[midway, above, font=\scriptsize] {$+1$};
-% 					\draw[->, rouge, thin] (\n+1,\ycur) -- (\n+1,\ynext) node[midway, right, font=\scriptsize] {$-3$};
-% 				}
-% 			\foreach \n in {0,1,2,3,4,5} {
-% 					\pgfmathsetmacro{\val}{10 - 3*\n}
-% 					\fill[bleu] (\n,\val) circle (1.5pt);
-% 				}
-% 		\end{tikzpicture}
-% 	\end{center}
-% \end{ex}
-%
-% % TODO : -------------------------------------------------------------------------------------------------------------
-%
-% \section{Suites géométriques : la croissance exponentielle}
-%
-% \subsection{Définition et forme explicite}
-%
-% \begin{defin}[Suite géométrique]
-% 	Une suite $(v_n)$ est dite \textbf{géométrique} lorsqu'on passe d'un terme au suivant en multipliant toujours par le même nombre réel $q$, appelé la \textbf{raison} de la suite.
-%
-% 	Pour tout entier naturel $n$ :
-% 	\[
-% 		v_{n+1} = v_n \times q
-% 	\]
-%
-% 	\begin{center}
-% 		\begin{tikzpicture}[>=Stealth]
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V0) at (0,0) {$v_0$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V1) at (2.8,0) {$v_1$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V2) at (5.6,0) {$v_2$};
-% 			\node (Dots) at (8.0,0) {$\dots$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (Vn) at (10.4,0) {$v_n$};
-% 			\draw[->, thick, vert] (V0.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (V1.north);
-% 			\draw[->, thick, vert] (V1.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (V2.north);
-% 			\draw[->, thick, vert] (V2.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (Dots.north);
-% 			\draw[->, thick, vert] (Dots.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (Vn.north);
-% 		\end{tikzpicture}
-% 	\end{center}
-% \end{defin}
-%
-% \newpage
-%
-% \begin{ex}
-% 	\nline
-% 	\begin{itemize}
-% 		\item Un capital initial de $\np{1000}\eur$ qui augmente de $3\,\%$ chaque année (offre B) est modélisé par une suite géométrique de premier terme $v_0 = \np{1000}$ et de raison $q = 1 + \dfrac{3}{100} = 1{,}03$ :
-% 		      \[
-% 			      \pa{v_n}:\begin{cases} v_0=\np{1000} \\ v_{n+1} = v_n \times 1{,}03 \end{cases}
-% 		      \]
-%
-% 		\item Une voiture achetée $\np{15000}\eur$ perd $15\,\%$ de sa valeur chaque année.
-%
-% 		      Sa valeur au bout de $n$ années est modélisée par une suite géométrique de premier terme $v_0 = \np{15000}$ et de raison $q = 1 - \dfrac{15}{100} = 0{,}85$ :
-% 		      \[
-% 			      \pa{v_n}:\begin{cases} v_0=\np{15000} \\ v_{n+1} = v_n \times 0{,}85 \end{cases}
-% 		      \]
-%
-% 		\item On plie une feuille de papier en deux plusieurs fois de suite : $1$ épaisseur au départ ($v_0 = 1$), puis le nombre d'épaisseurs double à chaque pliage ($v_1 = 2$, $v_2 = 4$, $v_3 = 8$).
-%
-% 		      Il s'agit d'une suite géométrique de premier terme $v_0 = 1$ et de raison $q = 2$ :
-% 		      \[
-% 			      \pa{v_n}:\begin{cases} v_0=1 \\ v_{n+1} = v_n \times 2 \end{cases}
-% 		      \]
-%
-% 		      \begin{center}
-% 			      \begin{tikzpicture}[scale=0.55]
-% 				      \begin{scope}[shift={(0,0)}]
-% 					      \draw[bleu, fill=bleu!30] (0,0) rectangle (2.2,0.35);
-% 					      \node[below] at (1.1,-0.3) {$v_0 = 1$};
-% 				      \end{scope}
-% 				      \begin{scope}[shift={(4.2,0)}]
-% 					      \foreach \k in {0,1} { \draw[bleu, fill=bleu!30] (0,0.35*\k) rectangle (2.2,0.35*\k+0.35); }
-% 					      \node[below] at (1.1,-0.3) {$v_1 = 2$};
-% 				      \end{scope}
-% 				      \begin{scope}[shift={(8.4,0)}]
-% 					      \foreach \k in {0,1,2,3} { \draw[bleu, fill=bleu!30] (0,0.35*\k) rectangle (2.2,0.35*\k+0.35); }
-% 					      \node[below] at (1.1,-0.3) {$v_2 = 4$};
-% 				      \end{scope}
-% 				      \begin{scope}[shift={(12.6,0)}]
-% 					      \foreach \k in {0,1,...,7} { \draw[bleu, fill=bleu!30] (0,0.35*\k) rectangle (2.2,0.35*\k+0.35); }
-% 					      \node[below] at (1.1,-0.3) {$v_3 = 8$};
-% 				      \end{scope}
-% 			      \end{tikzpicture}
-% 		      \end{center}
-% 	\end{itemize}
-% \end{ex}
-%
-% \begin{prop}[Terme général d'une suite géométrique]
-% 	Si $(v_n)$ est une suite géométrique de premier terme $v_0$ et de raison $q$, alors pour tout entier naturel $n$ :
-% 	\[
-% 		v_n = v_0 \times q^n
-% 	\]
-%
-% 	Si le premier terme est $v_1$, alors pour tout entier $n \geq 1$, on a $v_n = v_1 \times q^{n-1}$.
-%
-% 	\begin{center}
-% 		\begin{tikzpicture}[>=Stealth]
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V0) at (0,0) {$v_0$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V1) at (2.4,0) {$v_1$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V2) at (4.8,0) {$v_2$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (V3) at (7.2,0) {$v_3$};
-% 			\node (Dots) at (9.3,0) {$\dots$};
-% 			\node[draw=bleu, fill=bleu!10, thick, rounded corners=4pt, inner sep=5pt, font=\bfseries] (Vn) at (11.4,0) {$v_n$};
-% 			\draw[->, thick, vert] (V0.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (V1.north);
-% 			\draw[->, thick, vert] (V1.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (V2.north);
-% 			\draw[->, thick, vert] (V2.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (V3.north);
-% 			\draw[->, thick, vert] (V3.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (Dots.north);
-% 			\draw[->, thick, vert] (Dots.north) to[out=35, in=145] node[above=1mm, font=\small\bfseries] {$\times q$} (Vn.north);
-% 			\draw[->, thick, rouge] (V0.south) to[out=-20, in=-160] node[above=-0.5mm, fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$\times q^1$} (V1.south);
-% 			\draw[->, thick, rouge] (V0.south) to[out=-28, in=-152] node[fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$\times q^2$} (V2.south);
-% 			\draw[->, thick, rouge] (V0.south) to[out=-35, in=-145] node[fill=white, inner sep=1pt, font=\footnotesize\bfseries] {$\times q^3$} (V3.south);
-% 			\draw[->, thick, orange] (V0.south) to[out=-40, in=-140] node[fill=white, font=\small\bfseries] {$\times q^n$} (Vn.south);
-% 		\end{tikzpicture}
-% 	\end{center}
-%
-% 	Pour passer de $v_0$ à $v_n$, on effectue $n$ étapes et, à chaque étape, on multiplie par $q$ : on a donc multiplié par :
-% 	\[
-% 		\underbrace{q \times q \times \dots \times q}_{n \text{ facteurs}} = q^n
-% 	\]
-% \end{prop}
-%
-% \newpage
-%
-% \begin{ex}
-% 	\nline
-% 	\begin{itemize}
-% 		\item Pour le placement vu dans l'exemple précédent ($v_0 = \np{1000}$ et $q = 1{,}03$), la forme explicite est :
-% 		      \[
-% 			      v_n = \np{1000} \times 1{,}03^n
-% 		      \]
-%
-% 		      Au bout de $20$ ans, le capital vaut $v_{20} = \np{1000} \times 1{,}03^{20} \approx 1\,806{,}11\eur$.
-% 		\item Pour la voiture ($v_0 = \np{15000}$ et $q = 0{,}85$), on a :
-% 		      \[
-% 			      v_n = \np{15000} \times 0{,}85^n
-% 		      \]
-%
-% 		      Au bout de $5$ ans, elle ne vaut plus que $v_5 = \np{15000} \times 0{,}85^5 \approx 6\,655{,}58\eur$.
-% 		\item Pour le pliage de la feuille ($v_0 = 1$ et $q = 2$), on a :
-% 		      \[
-% 			      v_n = 1 \times 2^n = 2^n
-% 		      \]
-%
-% 		      Au bout de $10$ pliages, on obtient $v_{10} = 2^{10} = \np{1024}$ épaisseurs.
-% 	\end{itemize}
-% \end{ex}
-%
-% \subsection{Sens de variation et représentation graphique}
-%
-% \begin{prop}[Variation d'une suite géométrique]
-% 	Soit $(v_n)$ une suite géométrique à \textbf{termes strictement positifs} ($v_0 > 0$ et $q > 0$) de raison $q$ :
-% 	\begin{itemize}
-% 		\item si $q > 1$, la suite $(v_n)$ est \textbf{croissante} ;
-% 		\item si $0 < q < 1$, la suite $(v_n)$ est \textbf{décroissante} ;
-% 		\item si $q = 1$, la suite $(v_n)$ est \textbf{constante}.
-% 	\end{itemize}
-%
-% 	De plus, dans un repère, les points $\coordl{n}{v_n}$ d'une suite géométrique ne sont \textbf{pas alignés} : ils suivent une courbe qui s'incurve de plus en plus vite ou se rapproche de $0$.
-%
-% 	On parle de \textbf{croissance (ou décroissance) exponentielle}.
-%
-% 	\begin{center}
-% 		\begin{tikzpicture}[>=Stealth]
-% 			% Cas 1 : q > 1 (croissante)
-% 			\begin{scope}[x=8mm, y=2.2mm]
-% 				\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=3] (4.3,12.5);
-% 				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
-% 				\draw[->, thick] (0,0) -- (0,13.5) node[left, font=\scriptsize] {$v_n$};
-% 				\draw[dashed, vert!65, thick, domain=0:4.05, samples=40] plot (\x, {0.75 * 2^\x});
-% 				\foreach \n in {0,1,2,3,4} {
-% 						\fill[vert] (\n, {0.75 * 2^\n}) circle (1.5pt);
-% 					}
-% 				\node[below, font=\footnotesize] at (2.15,-0.8) {$q > 1$ : \textbf{croissante}};
-% 			\end{scope}
-%
-% 			% Cas 2 : 0 < q < 1 (décroissante)
-% 			\begin{scope}[shift={(5.4,0)}, x=8mm, y=2.2mm]
-% 				\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=3] (4.3,12.5);
-% 				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
-% 				\draw[->, thick] (0,0) -- (0,13.5) node[left, font=\scriptsize] {$v_n$};
-% 				\draw[dashed, rouge!55, thick, domain=0:4.1, samples=40] plot (\x, {11 * (0.5)^\x});
-% 				\foreach \n in {0,1,2,3,4} {
-% 						\fill[rouge] (\n, {11 * (0.5)^\n}) circle (1.5pt);
-% 					}
-% 				\node[below, font=\footnotesize] at (2.15,-0.8) {$0 < q < 1$ : \textbf{décroissante}};
-% 			\end{scope}
-%
-% 			% Cas 3 : q = 1 (constante)
-% 			\begin{scope}[shift={(10.8,0)}, x=8mm, y=2.2mm]
-% 				\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=3] (4.3,12.5);
-% 				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
-% 				\draw[->, thick] (0,0) -- (0,13.5) node[left, font=\scriptsize] {$v_n$};
-% 				\draw[dashed, bleu!55, thick] (0,6) -- (4,6);
-% 				\foreach \n in {0,1,2,3,4} {
-% 						\fill[bleu] (\n, 6) circle (1.5pt);
-% 					}
-% 				\node[below, font=\footnotesize] at (2.15,-0.8) {$q = 1$ : \textbf{constante}};
-% 			\end{scope}
-% 		\end{tikzpicture}
-% 	\end{center}
-% \end{prop}
-%
-% \begin{demo}
-% 	Pour tout entier naturel $n$, on a $\pa{v_{n+1} - v_n} = v_n \times q - v_n = v_n(q - 1)$.
-%
-% 	Comme $v_n > 0$, le signe de la différence $\pa{v_{n+1} - v_n}$ est donc le même que celui de $(q - 1)$, c'est-à-dire positif si $q > 1$ et négatif si $0 < q < 1$.
-% \end{demo}
-%
-% \begin{ex}
-% 	Soit $(v_n)$ la suite géométrique de premier terme $v_0 = 16$ et de raison $q = 0{,}5$ (ou $\dfrac{1}{2}$).
-%
-% 	Elle est définie par récurrence pour tout entier naturel $n$ par :
-% 	\[
-% 		\pa{v_n} : \begin{cases}v_0 = 16 \\ v_{n+1} = v_n \times 0{,}5 \end{cases}
-% 	\]
-%
-% 	On a :
-% 	\[
-% 		\begin{array}{rcclcll}
-% 			v_0 & = & 16               &   &                 &   &       \\
-% 			v_1 & = & v_0 \times 0{,}5 & = & 16 \times 0{,}5 & = & 8     \\
-% 			v_2 & = & v_1 \times 0{,}5 & = & 8 \times 0{,}5  & = & 4     \\
-% 			v_3 & = & v_2 \times 0{,}5 & = & 4 \times 0{,}5  & = & 2     \\
-% 			v_4 & = & v_3 \times 0{,}5 & = & 2 \times 0{,}5  & = & 1     \\
-% 			v_5 & = & v_4 \times 0{,}5 & = & 1 \times 0{,}5  & = & 0{,}5
-% 		\end{array}
-% 	\]
-%
-% 	Comme $v_0 > 0$ et que la raison $q = 0{,}5$ vérifie $0 < q < 1$, la suite $(v_n)$ est décroissante et les points $\coordl{n}{v_n}$ ne sont pas alignés : ils se rapprochent de plus en plus de l'axe des abscisses sans jamais l'atteindre.
-%
-% 	\begin{center}
-% 		\begin{tikzpicture}[x=15mm, y=3.5mm, >=Stealth]
-% 			\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=2] (5.5,17);
-% 			\draw[->, thick] (0,0) -- (5.5,0) node[above] {$n$};
-% 			\draw[->, thick] (0,0) -- (0,17.5) node[left] {$v_n$};
-% 			\foreach \x in {1,2,3,4,5} { \draw (\x,0.3) -- (\x,-0.3) node[below, font=\footnotesize] {$\x$}; }
-% 			\foreach \y in {2,4,...,16} { \draw (0.06,\y) -- (-0.06,\y) node[left, font=\footnotesize] {$\y$}; }
-% 			\draw[dashed, bleu!55, thick, domain=0:5.2, samples=60] plot (\x, {16 * (0.5)^\x});
-% 			\foreach \n in {0,1,2,3,4} {
-% 					\pgfmathsetmacro{\ycur}{16 * (0.5)^\n}
-% 					\pgfmathsetmacro{\ynext}{16 * (0.5)^(\n+1)}
-% 					\draw[->, vert, thin] (\n,\ycur) -- (\n+1,\ycur) node[midway, above, font=\scriptsize] {$+1$};
-% 					\draw[->, rouge, thin] (\n+1,\ycur) -- (\n+1,\ynext) node[midway, right, font=\scriptsize] {$\times 0{,}5$};
-% 				}
-% 			\foreach \n in {0,1,2,3,4,5} {
-% 					\pgfmathsetmacro{\val}{16 * (0.5)^\n}
-% 					\fill[bleu] (\n,\val) circle (1.5pt);
-% 				}
-% 		\end{tikzpicture}
-% 	\end{center}
-% \end{ex}
-%
-% \begin{rem}[Cas où le premier terme $v_0$ est négatif]
-% 	Si $v_0 < 0$ (avec $q > 0$), tous les termes de la suite sont négatifs et \textbf{les variations s'inversent} car multiplier par un nombre négatif change le sens des inégalités :
-% 	\begin{itemize}
-% 		\item si $q > 1$, la suite $(v_n)$ est \textbf{décroissante} (elle s'éloigne de $0$ vers $-\infty$) ;
-% 		\item si $0 < q < 1$, la suite $(v_n)$ est \textbf{croissante} (elle se rapproche de $0$ en montant).
-% 	\end{itemize}
-%
-% 	\begin{center}
-% 		\begin{tikzpicture}[>=Stealth]
-% 			% Cas 1 : v0 = -1 et q = 2 (décroissante)
-% 			\begin{scope}[x=9mm, y=2.2mm]
-% 				\draw[very thin, gray!30] (0,-17) grid[xstep=1, ystep=4] (4.4,1);
-% 				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
-% 				\draw[->, thick] (0,-17.5) -- (0,2) node[left, font=\scriptsize] {$v_n$};
-% 				\draw[dashed, rouge!55, thick, domain=0:4.1, samples=50] plot (\x, {-1 * 2^\x});
-% 				\foreach \n in {0,1,2,3,4} {
-% 						\fill[rouge] (\n, {-1 * 2^\n}) circle (1.5pt);
-% 					}
-% 				\node[below, font=\footnotesize] at (2.2,-18.5) {$v_0 = -1$ et $q = 2$ ($q > 1$) : \textbf{décroissante}};
-% 			\end{scope}
-%
-% 			% Cas 2 : v0 = -16 et q = 0,5 (croissante)
-% 			\begin{scope}[shift={(6.8,0)}, x=9mm, y=2.2mm]
-% 				\draw[very thin, gray!30] (0,-17) grid[xstep=1, ystep=4] (4.4,1);
-% 				\draw[->, thick] (0,0) -- (4.5,0) node[above, font=\scriptsize] {$n$};
-% 				\draw[->, thick] (0,-17.5) -- (0,2) node[left, font=\scriptsize] {$v_n$};
-% 				\draw[dashed, vert!65, thick, domain=0:4.2, samples=50] plot (\x, {-16 * (0.5)^\x});
-% 				\foreach \n in {0,1,2,3,4} {
-% 						\fill[vert] (\n, {-16 * (0.5)^\n}) circle (1.5pt);
-% 					}
-% 				\node[below, font=\footnotesize] at (2.2,-18.5) {$v_0 = -16$ et $q = 0{,}5$ ($0 < q < 1$) : \textbf{croissante}};
-% 			\end{scope}
-% 		\end{tikzpicture}
-% 	\end{center}
-% \end{rem}
-%
-% \newpage
-%
-% % TODO : -------------------------------------------------------------------------------------------------------------
-%
-% \section{Méthodes : reconnaître une suite et résoudre un problème de seuil}
-%
-% \subsection{Reconnaître la nature d'une suite}
-%
-% \begin{meth}
-% 	\textbf{Déterminer si une suite est arithmétique ou géométrique}
-% 	\begin{itemize}
-% 		\item \textbf{À partir d'un énoncé :}
-% 		      \begin{itemize}
-% 			      \item on ajoute ou on retranche toujours la \textbf{même quantité} (par ex. $+40\eur$ par an) $\Rarr$ suite \textbf{arithmétique} ;
-% 			      \item on applique toujours le \textbf{même pourcentage} (par ex. $+3\,\%$ par an) $\Rarr$ suite \textbf{géométrique}.
-% 		      \end{itemize}
-% 		\item \textbf{À partir d'une liste de termes :}
-% 		      \begin{itemize}
-% 			      \item on calcule les différences $\pa{u_1 - u_0}$, $\pa{u_2 - u_1}$, $\pa{u_3 - u_2}$\dots{}
-%
-% 			            Si elles sont toutes égales à un même nombre $r$, la suite peut être arithmétique de raison $r$ ;
-% 			      \item sinon, on calcule les quotients $\dfrac{u_1}{u_0}$, $\dfrac{u_2}{u_1}$, $\dfrac{u_3}{u_2}$\dots{}
-%
-% 			            S'ils sont tous égaux à un même nombre $q$, la suite peut être géométrique de raison $q$.
-% 		      \end{itemize}
-% 	\end{itemize}
-% \end{meth}
-%
-% \begin{ex}
-% 	\nline
-% 	\begin{itemize}
-% 		\item Pour la liste $3$ ; $6$ ; $9$ ; $12$ : les différences valent toutes $\pa{6 - 3} = 3$, $\pa{9 - 6} = 3$ et $\pa{12 - 9} = 3$.
-%
-% 		      C'est une progression arithmétique de raison $3$.
-% 		\item Pour la liste $3$ ; $6$ ; $12$ ; $24$ : les différences ne sont pas égales ($3$, $6$, $12$),
-%
-% 		      Par contre, les quotients valent tous $\dfrac{6}{3} = \dfrac{12}{6} = \dfrac{24}{12} = 2$.
-%
-% 		      C'est une progression géométrique de raison $2$.
-% 		\item Pour la liste $1$ ; $4$ ; $9$ ; $16$ : ni les différences ($3$, $5$, $7$), ni les quotients ($4$, $2{,}25$, environ $1{,}78$) ne sont constants.
-%
-% 		      La suite n'est ni arithmétique, ni géométrique.
-% 	\end{itemize}
-% \end{ex}
-%
-% \begin{ex}[Retrouver la raison]
-% 	\nline
-% 	\begin{itemize}
-% 		\item Une suite arithmétique a pour premiers termes $u_0 = 5$ et $u_1 = 12$.
-%
-% 		      Sa raison est $r = \pa{u_1 - u_0} = 7$ et $u_n = 5 + 7n$.
-% 		\item Une suite géométrique a pour premiers termes $v_0 = 200$ et $v_1 = 250$.
-%
-% 		      Sa raison est $q = \dfrac{v_1}{v_0} = 1{,}25$ (soit une hausse de $25\,\%$ à chaque étape) et $v_n = 200 \times 1{,}25^n$.
-% 	\end{itemize}
-% \end{ex}
-%
-% \subsection{Résoudre un problème de seuil}
-%
-% \begin{defin}[Problème de seuil]
-% 	Un \textbf{problème de seuil} consiste à déterminer à partir de quel rang entier $n$ les termes d'une suite dépassent (ou passent en dessous d') une valeur donnée.
-% \end{defin}
-%
-% \begin{meth}
-% 	\textbf{Trois outils pour résoudre un problème de seuil}
-% 	\begin{enumerate}
-% 		\item \textbf{Par le calcul (pour une suite arithmétique) :}
-%
-% 		      On résout une inéquation du premier degré.
-%
-% 		      Par exemple, pour savoir à partir de quelle étape le motif en croix ($u_n = 1 + 4n$) compte au moins $101$ carrés :
-% 		      \[
-% 			      1 + 4n \geq 101 \iff 4n \geq 100 \iff n \geq 25
-% 		      \]
-%
-% 		      Le seuil est atteint à partir de l'étape $25$.
-% 		\item \textbf{Par lecture graphique ou tableau de valeurs :}
-%
-% 		      On trace la droite horizontale correspondant au seuil et on repère le premier rang entier $n$ dont le point se situe au-dessus (ou en dessous) de cette droite, ou on fait défiler les termes à la calculatrice ou au tableur.
-%
-% 		\item \textbf{À l'aide d'un algorithme en Python (boucle \texttt{while}) :}
-%
-% 		      On répète le calcul du terme suivant \emph{tant que} le seuil n'est pas franchi.
-% 	\end{enumerate}
-% \end{meth}
-%
-% \begin{ex}
-% 	On cherche au bout de combien d'années un capital initial de $\np{1000}\eur$ placé à $3\,\%$ par an dépasse $\np{2000}\eur$.
-%
-% 	La suite $(v_n)$ qui modélise cette situation est une suite géométrique de premier terme $v_0 = \np{1000}$ et de raison $q = 1 + \dfrac{3}{100} = 1{,}03$.
-%
-% 	Elle est définie pour tout entier naturel $n$ par :
-% 	\[
-% 		\pa{v_n} : \left\{ \begin{array}{l} v_0 = \np{1000} \\ v_{n+1} = v_n \times 1{,}03 \end{array} \right. \quad \text{ou sous forme explicite par :} \quad v_n = \np{1000} \times 1{,}03^n
-% 	\]
-%
-% 	On cherche donc le plus petit entier naturel $n$ tel que $v_n > \np{2000}$.
-%
-% 	\begin{itemize}
-% 		\item \textbf{Par lecture d'un tableau de valeurs (calculatrice ou tableur) :}
-%
-% 		      On affiche les valeurs de $v_n = \np{1000} \times 1{,}03^n$ autour du seuil $\np{2000}$ :
-% 		      \[
-% 			      \def\arraystretch{1.4}
-% 			      \begin{array}{|c|c|c|c|c|} \hline
-% 				      \ccg n   & 21          & 22          & 23          & 24          \\ \hline
-% 				      \ccg v_n & 1\,860{,}29 & 1\,916{,}10 & 1\,973{,}59 & 2\,032{,}79 \\ \hline
-% 			      \end{array}
-% 		      \]
-%
-% 		      On lit que $v_{23} \approx 1\,973{,}59 \leq \np{2000}$ et $v_{24} \approx 2\,032{,}79 > \np{2000}$ : le seuil est atteint pour $n = 24$.
-%
-% 		\item \textbf{Par lecture graphique :}
-%
-% 		      On trace le nuage de points $\coordl{n}{v_n}$ ainsi que la droite horizontale d'équation $y = \np{2000}$.
-%
-% 		      On repère l'abscisse du premier point situé strictement au-dessus de cette droite : c'est le point d'abscisse $n = 24$.
-%
-% 		      \begin{center}
-% 			      \begin{tikzpicture}[x=3.5mm, y=2.1mm, >=Stealth]
-% 				      % Grille
-% 				      \draw[very thin, gray!30] (0,0) grid[xstep=5, ystep=5] (28,24);
-%
-% 				      % Axes
-% 				      \draw[->, thick] (0,0) -- (28.5,0) node[right, font=\small] {$n$};
-% 				      \draw[->, thick] (0,0) -- (0,24.8) node[above, font=\small] {$v_n$};
-%
-% 				      % Graduations
-% 				      \foreach \x in {5,10,15,20} { \draw (\x,0.4) -- (\x,-0.4) node[below, font=\small] {$\x$}; }
-% 				      \draw (25,0.4) -- (25,-0.4);
-% 				      \draw (0.4,10) -- (-0.4,10) node[left, font=\small] {$\np{1000}$};
-% 				      \draw (0.4,20) -- (-0.4,20) node[left, font=\small] {$\np{2000}$};
-%
-% 				      % Droite seuil y = 2000
-% 				      \draw[rouge, thick, dashed] (0,20) -- (28,20) node[right, font=\small\bfseries] {Seuil $\np{2000}$};
-%
-% 				      % Nuage de points (n ; v_n / 100)
-% 				      \foreach \n in {0,1,...,27} {
-% 						      \pgfmathsetmacro{\val}{10 * (1.03)^\n}
-% 						      \fill[bleu] (\n,\val) circle (1.2pt);
-% 					      }
-%
-% 				      % Mise en évidence du point n = 24
-% 				      \pgfmathsetmacro{\vvingtquatre}{10 * (1.03)^24}
-% 				      \fill[vert] (24,\vvingtquatre) circle (2.2pt);
-% 				      \draw[vert, thick, dotted] (24,\vvingtquatre) -- (24,0) node[below, font=\small\bfseries, yshift=-2pt, fill=white] {$24$};
-% 			      \end{tikzpicture}
-% 		      \end{center}
-%
-% 		\item \textbf{À l'aide d'un algorithme en Python :}
-% 		      \begin{lstlisting}
-% n = 0
-% v = 1000
-% while v <= 2000:
-%     v = 1.03 * v
-%     n = n + 1
-% print(n)
-% \end{lstlisting}
-% 		      Tant que $v \leq \np{2000}$, la boucle calcule le capital de l'année suivante et augmente $n$ de $1$. Elle s'arrête dès que $v > \np{2000}$ et affiche $n = 24$.
-% 	\end{itemize}
-%
-% 	\textbf{Conclusion :} Le capital dépasse $\np{2000}\eur$ au bout de $24$ ans.
-% \end{ex}
-%
-% \begin{piege}
-% 	Dans un problème de seuil, il ne faut pas s'arrêter au dernier rang situé sous le seuil, mais bien donner le \textbf{premier rang qui le dépasse} (ou qui passe en dessous dans le cas d'une suite décroissante).
-% \end{piege}
-%
-% \section{Récapitulatif}
-%
-% \begin{center}
-% 	\begin{tblr}{
-% 			colspec = {Q[l, 3.5cm, m] X[l, m] X[l, m]},
-% 			hlines,
-% 			vlines,
-% 			row{1} = {bg=bleu!15, font=\bfseries, c},
-% 			column{1} = {bg=grisLeger, font=\bfseries},
-% 			rowsep = 6pt
-% 		}
-% 		                                       & Suite arithmétique                                   & Suite géométrique                                                    \\
-% 		On passe d'un terme au suivant en\dots & \textbf{ajoutant} toujours $r$ : $u_{n+1} = u_n + r$ & \textbf{multipliant} toujours par $q > 0$ : $u_{n+1} = q \times u_n$ \\
-% 		Évolution                              & Même quantité à chaque étape                         & Même pourcentage à chaque étape ($q = 1 + t$)                        \\
-% 		Terme général                          & $u_n = u_0 + n \times r$                             & $u_n = u_0 \times q^n$                                               \\
-% 		Variation                              & $r > 0$ : croissante ; $r < 0$ : décroissante        & $u_0 > 0$ : $q > 1$ croissante ; $0 < q < 1$ décroissante            \\
-% 		Graphique                              & Points alignés (croissance linéaire)                 & Points non alignés (croissance exponentielle)                        \\
-% 	\end{tblr}
-% \end{center}
-%
+% \tableofcontents
+\chapter{Fonctions du 2\up{nd} degré}
+
+\section{Définition et exemples}
+
+\subsection{Fonction polynôme de degré 2}
+
+\begin{defin}[Fonction polynôme de degré 2]
+	On appelle \textbf{fonction polynôme de degré 2} (ou \textbf{trinôme du 2\up{nd} degré}) toute fonction $f$ définie sur $\R$ pouvant s'écrire sous la forme :
+	\[
+		f(x) = ax^2 + bx + c
+	\]
+
+	\ldots où $a$, $b$ et $c$ sont trois nombres réels donnés avec $a \neq 0$. Cette écriture est appelée la \textbf{forme développée} de $f$.
+\end{defin}
+
+\begin{ex}
+	\nline
+	\begin{itemize}
+		\item $f(x) = 3x^2 - 7x + 3$ est une fonction polynôme de degré 2 avec $a = 3$, $b = -7$ et $c = 3$.
+		\item $g(x) = \dfrac{1}{2}x^2 - 5x + \dfrac{3}{5}$ est une fonction polynôme de degré 2 avec $a = \dfrac{1}{2}$, $b = -5$ et $c = \dfrac{3}{5}$.
+		\item $h(x) = 4 - 2x^2$ est une fonction polynôme de degré 2 avec $a = -2$, $b = 0$ et $c = 4$.
+		\item $k(x) = (x - 4)(5 - 2x)$ est une fonction polynôme de degré 2, car en développant on obtient :
+		      \[
+			      k(x) = 5x - 2x^2 - 20 + 8x = -2x^2 + 13x - 20
+		      \]
+
+		      On a donc $a = -2$, $b = 13$ et $c = -20$.
+	\end{itemize}
+
+	\textbf{Contre-exemples :}
+	\begin{itemize}
+		\item $m(x) = 5x - 3$ est une fonction polynôme de degré 1 (fonction affine, ici $a = 0$).
+		\item $n(x) = 5x^4 - 7x^3 + 3x - 8$ est une fonction polynôme de degré 4.
+	\end{itemize}
+\end{ex}
+
+\begin{rem}
+	Dans le cadre du programme, on étudie plus deux écritures d'une fonction polynôme de degré $2$ :
+	\begin{itemize}
+		\item les fonctions de la forme $f(x) = ax^2$ ou $f(x) = ax^2 + b$ ;
+		\item les fonctions données sous \textbf{forme factorisée} : $f(x) = a(x - x_1)(x - x_2)$.
+	\end{itemize}
+\end{rem}
+
+\begin{rem}[À quoi servent les fonctions du second degré ?]
+	Contrairement aux fonctions affines ou exponentielles qui sont toujours croissantes ou toujours décroissantes, les fonctions du second degré permettent de modéliser des phénomènes qui \textbf{augmentent puis diminuent} (ou inversement) et qui admettent donc un \textbf{extremum} (un maximum ou un minimum) :
+
+	\begin{itemize}
+		\item \textbf{En mécanique et physique :} la trajectoire d'un projectile lancé en l'air (un ballon, un boulet de canon, un jet d'eau), la hauteur atteinte en fonction du temps, ou encore la distance de freinage d'un véhicule en fonction de sa vitesse (proportionnelle à $v^2$).
+		\item \textbf{En économie et gestion :} l'évolution d'une recette ou d'un bénéfice en fonction du prix de vente ou de la quantité produite (trop bas, on gagne peu par article ; trop haut, on perd des clients : il existe un prix optimal), ou l'évolution d'une population sur une courte période.
+		\item \textbf{En géométrie et architecture :} la forme des arches de ponts, des câbles de ponts suspendus, des antennes paraboliques ou le calcul d'aires maximales pour un périmètre fixé (par exemple un enclos rectangulaire).
+	\end{itemize}
+\end{rem}
+
+\subsection{Représentation graphique : la parabole}
+
+\begin{defin}[Parabole]
+	Dans un repère orthogonal, la courbe représentative $\Cf$ d'une fonction polynôme de degré 2 s'appelle une \textbf{parabole}.
+
+	Elle possède un \textbf{axe de symétrie} parallèle à l'axe des ordonnées et un point particulier situé sur cet axe, appelé le \textbf{sommet} de la parabole.
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			% Parabole a > 0
+			\begin{scope}[x=9mm, y=6mm]
+				\draw[very thin, gray!30] (-1.2,-3.2) grid[xstep=1, ystep=1] (4.3,4.3);
+				\draw[->, thick] (-1.2,0) -- (4.3,0) node[above, font=\small] {$x$};
+				\draw[->, thick] (0,-3.2) -- (0,4.3) node[right, font=\small] {$y$};
+				\draw[dashed, orange, thick] (1.5,-3.2) -- (1.5,4.3);
+				\draw[domain=-0.9:3.9, smooth, very thick, bleu] plot (\x, {(\x - 1.5)^2 - 2});
+				\fill[bleu] (1.5,-2) circle (2pt) node[below right, font=\small] {$S$};
+				\node[below, font=\small] at (1.5,-3.3) {$a > 0$ : branches vers le haut};
+			\end{scope}
+
+			% Parabole a < 0
+			\begin{scope}[shift={(6.5,0)}, x=9mm, y=6mm]
+				\draw[very thin, gray!30] (-1.2,-3.2) grid[xstep=1, ystep=1] (4.3,4.3);
+				\draw[->, thick] (-1.2,0) -- (4.3,0) node[above, font=\small] {$x$};
+				\draw[->, thick] (0,-3.2) -- (0,4.3) node[right, font=\small] {$y$};
+				\draw[dashed, orange, thick] (1.5,-3.2) -- (1.5,4.3);
+				\draw[domain=-0.9:3.9, smooth, very thick, rouge] plot (\x, {-(\x - 1.5)^2 + 2.5});
+				\fill[rouge] (1.5,2.5) circle (2pt) node[above right, font=\small] {$S$};
+				\node[below, font=\small] at (1.5,-3.3) {$a < 0$ : branches vers le bas};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+\end{defin}
+
+\begin{prop}[Orientation et sens de variation]
+	Soit $f$ une fonction polynôme de degré 2 définie sur $\R$ par $f(x) = ax^2 + bx + c$ ($a \neq 0$) et soit $S$ le sommet de sa parabole d'abscisse $x_S$ :
+	\begin{itemize}
+		\item si $a > 0$, la parabole a ses branches tournées \textbf{vers le haut} :
+		      \begin{itemize}
+			      \item La fonction $f$ est \textbf{décroissante} sur $\intof{-\infty}{x_S}$, puis \textbf{croissante} sur $\intfo{x_S}{+\infty}$
+			      \item Le sommet $S$ correspond au \textbf{minimum} de $f$
+		      \end{itemize}
+		\item si $a < 0$, la parabole a ses branches tournées \textbf{vers le bas} :
+		      \begin{itemize}
+			      \item La fonction $f$ est \textbf{croissante} sur $\intof{-\infty}{x_S}$, puis \textbf{décroissante} sur $\intfo{x_S}{+\infty}$
+			      \item Le sommet $S$ correspond au \textbf{maximum} de $f$
+		      \end{itemize}
+	\end{itemize}
+
+	\begin{center}
+		\begin{tikzpicture}
+			% Cas a > 0
+			\begin{scope}
+				\node[font=\bfseries, right] at (0, 0.4) {Cas $a > 0$};
+				\tkzTabInit[lgt=1.3, espcl=1.8]{$x$ / 0.7, $f(x)$ / 2.2}{$-\infty$, $x_S$, $+\infty$}
+				\tkzTabVar{+/ $+\infty$, -/ $f(x_S)$, +/ $+\infty$}
+			\end{scope}
+
+			% Cas a < 0
+			\begin{scope}[shift={(7.5,0)}]
+				\node[font=\bfseries, right] at (0, 0.4) {Cas $a < 0$};
+				\tkzTabInit[lgt=1.3, espcl=1.8]{$x$ / 0.7, $f(x)$ / 2.2}{$-\infty$, $x_S$, $+\infty$}
+				\tkzTabVar{-/ $-\infty$, +/ $f(x_S)$, -/ $-\infty$}
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+\end{prop}
+
+\section{Fonctions de la forme $f(x) = ax^2 + b$}
+
+\subsection{Axe de symétrie, sommet et variations}
+
+\begin{prop}[Caractéristiques de $f(x) = ax^2 + b$]
+	Soit $f$ la fonction définie sur $\R$ par $f(x) = ax^2 + b$ avec $a \neq 0$.
+	\begin{itemize}
+		\item Sa courbe représentative est une parabole ayant pour \textbf{axe de symétrie l'axe des ordonnées} (la droite d'équation $x = 0$).
+		\item Son \textbf{sommet} est le point $S\coordl{0}{b}$.
+		      \begin{itemize}
+			      \item Si $a > 0$, $f$ est décroissante sur $\intof{-\infty}{0}$ et croissante sur $\intfo{0}{+\infty}$ (mini. égal à $b$ atteint en $x = 0$).
+			      \item Si $a < 0$, $f$ est croissante sur $\intof{-\infty}{0}$ et décroissante sur $\intfo{0}{+\infty}$ (maxi. égal à $b$ atteint en $x = 0$).
+		      \end{itemize}
+	\end{itemize}
+\end{prop}
+
+\newpage
+
+\begin{representation}
+	\nline
+	\begin{center}
+		\begin{tikzpicture}[x=10mm, y=7.5mm, >=Stealth]
+			% Cas 1 : a > 0 (branches vers le haut)
+			\begin{scope}
+				\draw[very thin, gray!30] (-3.2,-1.2) grid[xstep=1, ystep=1] (3.2,6.2);
+				\draw[->, thick] (-3.4,0) -- (3.5,0) node[above, font=\small] {$x$};
+				\fill[bleu] (0,2) circle (2pt) node[below left, font=\small, fill=white] {$S\coordl{0}{b}$};
+				\draw[->, very thick, orange] (0,-1.4) -- (0,6.5) node[left, font=\small] {$y$};
+				\draw[domain=-2.6:2.6, smooth, very thick, bleu] plot (\x, {0.6*\x*\x + 2});
+				\fill[bleu] (0,2) circle (2pt);
+				\node[align=center, font=\small, fill=white] at (1.9,5.1) {$y = ax^2 + b$ \\ avec $a > 0$};
+			\end{scope}
+
+			% Cas 2 : a < 0 (branches vers le bas)
+			\begin{scope}[shift={(7.6,0)}]
+				\draw[very thin, gray!30] (-3.2,-1.2) grid[xstep=1, ystep=1] (3.2,6.2);
+				\draw[->, thick] (-3.4,0) -- (3.5,0) node[above, font=\small] {$x$};
+				\fill[rouge] (0,4) circle (2pt) node[above left, font=\small, fill=white] {$S\coordl{0}{b}$};
+				\draw[->, very thick, orange] (0,-1.4) -- (0,6.5) node[left, font=\small] {$y$};
+				\draw[domain=-2.8:2.8, smooth, very thick, rouge] plot (\x, {-0.6*\x*\x + 4});
+				\fill[rouge] (0,4) circle (2pt);
+				\node[align=center, font=\small, fill=white] at (1.9,1.2) {$y = ax^2 + b$ \\ avec $a < 0$};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+\end{representation}
+
+\begin{ex}
+	\nline
+	\begin{wrapstuff}[r]
+		\begin{tikzpicture}[x=9mm, y=7.5mm, >=Stealth]
+			\draw[very thin, gray!30] (-2.4,-2.8) grid[xstep=1, ystep=1] (2.4,3.5);
+			\draw[->, thick] (-2.4,0) -- (2.4,0) node[above, font=\small] {$x$};
+			\fill[rouge] (0,2) circle (2pt) node[above right, font=\small, fill=white] {$S\coordl{0}{2}$};
+			\draw[->, thick] (0,-2.8) -- (0,3.5) node[right, font=\small] {$y$};
+			\foreach \x in {-2,-1,1,2} { \draw (\x,0.15) -- (\x,-0.15) node[below, font=\small] {$\x$}; }
+			\foreach \y in {-2,-1,1,2,3} { \draw (0.1,\y) -- (-0.1,\y) node[left, font=\small] {$\y$}; }
+			\draw[domain=-2.2:2.2, smooth, very thick, rouge] plot (\x, {-\x*\x + 2});
+			\fill[rouge] (0,2) circle (2pt);
+		\end{tikzpicture}
+	\end{wrapstuff}
+
+	Soit $f$ la fonction définie sur $\R$ par $f(x) = -x^2 + 2$ (ici $a = -1$ et $b = 2$).
+
+	\begin{itemize}
+		\item La courbe $\Cf$ est une parabole dont les branches sont tournées vers le bas car $a = -1 < 0$
+		\item Son axe de symétrie est l'axe des ordonnées ($x = 0$)
+		\item Son sommet est le point $S\coordl{0}{2}$
+		\item $f$ est croissante sur $\intof{-\infty}{0}$, décroissante sur $\intfo{0}{+\infty}$, et admet un maximum égal à $2$ atteint en $x = 0$
+	\end{itemize}
+
+	\rule{0mm}{14mm}
+\end{ex}
+
+\begin{meth}[Associer une fonction du type $ax^2 + b$ à sa parabole]
+	Pour reconnaître la courbe d'une fonction $f(x) = ax^2 + b$ parmi plusieurs paraboles :
+
+	\begin{enumerate}
+		\item On repère les coordonnées $\coordl{0}{b}$ du sommet sur l'axe des ordonnées pour déterminer la valeur de $b$.
+		\item On observe l'orientation des branches pour déterminer le signe de $a$.
+		\item Si deux paraboles ont le même sommet et le même signe de $a$, on compare leur écartement (plus $\abs{a}$ est grand, plus la parabole est resserrée) ou on calcule l'image d'une valeur simple comme $x = 1$.
+	\end{enumerate}
+\end{meth}
+
+\begin{ex}
+	On considère les cinq fonctions suivantes :
+	\[
+		f(x) = -x^2 + 3 \quad ; \quad g(x) = -3x^2 \quad ; \quad h(x) = x^2 + 3 \quad ; \quad p(x) = \dfrac{x^2}{4} + 1 \quad ; \quad q(x) = \dfrac{-x^2}{4} + 1
+	\]
+
+	\begin{center}
+		\begin{tikzpicture}[x=8.5mm, y=6mm, >=Stealth]
+			\draw[very thin, gray!30] (-4.5,-3.2) grid[xstep=1, ystep=1] (4.5,6.2);
+			\draw[->, thick] (-4.7,0) -- (4.8,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,-3.4) -- (0,6.5) node[left, font=\small] {$y$};
+			\foreach \x in {-4,-3,-2,-1,1,2,3,4} { \draw (\x,0.12) -- (\x,-0.12) node[below, font=\small, fill=white, inner sep=1pt] {$\x$}; }
+			\foreach \y in {-3,-2,-1,1,2,3,4,5,6} { \draw (0.1,\y) -- (-0.1,\y) node[left, font=\small, fill=white, inner sep=1pt] {$\y$}; }
+			\draw[domain=-1.05:1.05, smooth, very thick, rouge] plot (\x, {-3*\x*\x}) node[right, font=\small\bfseries, fill=white, inner sep=1pt] {$\mathcal{C}_1$};
+			\draw[domain=-4.1:4.1, smooth, very thick, orange] plot (\x, {-0.25*\x*\x + 1}) node[above right, font=\small\bfseries, fill=white, inner sep=1pt] {$\mathcal{C}_2$};
+			\draw[domain=-4.4:4.4, smooth, very thick, bleu] plot (\x, {0.25*\x*\x + 1}) node[above right, font=\small\bfseries, fill=white, inner sep=1pt] {$\mathcal{C}_3$};
+			\draw[domain=-2.45:2.45, smooth, very thick, vert] plot (\x, {-\x*\x + 3}) node[below right, font=\small\bfseries, fill=white, inner sep=1pt] {$\mathcal{C}_4$};
+			\draw[domain=-1.75:1.75, smooth, very thick, violet] plot (\x, {\x*\x + 3}) node[above right, font=\small\bfseries, fill=white, inner sep=1pt] {$\mathcal{C}_5$};
+			\fill[noir] (0,0) circle (1.8pt);
+			\fill[noir] (0,1) circle (1.8pt);
+			\fill[noir] (0,3) circle (1.8pt);
+		\end{tikzpicture}
+	\end{center}
+
+	\begin{itemize}
+		\item \textbf{La parabole $\mathcal{C}_1$ (rouge)} est la seule ayant pour sommet l'origine $\coordl{0}{0}$ ($b = 0$) :
+		      \begin{itemize}
+			      \item Elle représente donc la fonction $g(x) = -3x^2$.
+		      \end{itemize}
+		\item \textbf{Les paraboles $\mathcal{C}_4$ (verte) et $\mathcal{C}_5$ (violette)} ont pour sommet $\coordl{0}{3}$ ($b = 3$) :
+		      \begin{itemize}
+			      \item \textbf{la parabole $\mathcal{C}_5$ (violette)} a ses branches tournées vers le haut ($a > 0$), elle représente $h(x) = x^2 + 3$ ;
+			      \item \textbf{la parabole $\mathcal{C}_4$ (verte)} a ses branches tournées vers le bas ($a < 0$), elle représente $f(x) = -x^2 + 3$.
+		      \end{itemize}
+		\item \textbf{Les paraboles $\mathcal{C}_2$ (orange) et $\mathcal{C}_3$ (bleue)} ont pour sommet $\coordl{0}{1}$ ($b = 1$) :
+		      \begin{itemize}
+			      \item \textbf{la parabole $\mathcal{C}_3$ (bleue)} est tournée vers le haut ($a > 0$), elle représente $p(x) = \dfrac{x^2}{4} + 1$ ;
+			      \item \textbf{la parabole $\mathcal{C}_2$ (orange)} est tournée vers le bas ($a < 0$), elle représente $q(x) = \dfrac{-x^2}{4} + 1$.
+		      \end{itemize}
+	\end{itemize}
+\end{ex}
+
+% TODO : ici---------------------------------------------------------------------------------------------------- 
+
+\begin{meth}[Déterminer l'expression de $f(x) = ax^2 + b$ par lecture graphique]
+	Pour retrouver l'expression d'une fonction du type $f(x) = ax^2 + b$ à partir de sa parabole :
+	\begin{enumerate}
+		\item On lit l'ordonnée $b$ du sommet $S\coordl{0}{b}$ sur l'axe des ordonnées.
+		\item On lit les coordonnées $\coordl{x_A}{y_A}$ d'un autre point $A$ de la courbe (avec $x_A \neq 0$) et on résout l'équation $f(x_A) = y_A$ pour trouver $a$.
+	\end{enumerate}
+\end{meth}
+
+\begin{ex}
+	Déterminons l'expression de la fonction $f$ représentée par la parabole ci-dessous :
+
+	\begin{center}
+		\begin{tikzpicture}[x=10mm, y=6mm, >=Stealth]
+			\draw[very thin, gray!30] (-2.2,-2.2) grid[xstep=1, ystep=1] (2.2,4.2);
+			\draw[->, thick] (-2.4,0) -- (2.5,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,-2.4) -- (0,4.5) node[left, font=\small] {$y$};
+			\foreach \x in {-2,-1,1,2} { \draw (\x,0.12) -- (\x,-0.12) node[below, font=\small] {$\x$}; }
+			\foreach \y in {-2,-1,1,2,3,4} { \draw (0.08,\y) -- (-0.08,\y) node[left, font=\small] {$\y$}; }
+			\draw[domain=-1.55:1.55, smooth, very thick, orange] plot (\x, {-2*\x*\x + 3});
+			\fill[noir] (0,3) circle (2pt) node[above right, font=\small] {$S\coordl{0}{3}$};
+			\fill[noir] (1,1) circle (2pt) node[above right, font=\small] {$A\coordl{1}{1}$};
+		\end{tikzpicture}
+	\end{center}
+
+	\begin{itemize}
+		\item La parabole a pour axe de symétrie l'axe des ordonnées et pour sommet $S\coordl{0}{3}$, donc $f(x) = ax^2 + 3$.
+		\item La courbe passe par le point $A\coordl{1}{1}$, donc $f(1) = 1$ :
+		      \[
+			      \begin{array}{rcl}
+				      a \times 1^2 + 3 & = & 1  \\
+				      a + 3            & = & 1  \\
+				      a                & = & -2
+			      \end{array}
+		      \]
+
+		\item On en déduit que $f(x) = -2x^2 + 3$.
+	\end{itemize}
+\end{ex}
+
+\subsection{Résolution de l'équation $x^2 = k$}
+
+\begin{prop}[Équation $x^2 = k$]
+	Soit $k$ un nombre réel. Les solutions dans $\R$ de l'équation $x^2 = k$ dépendent du signe de $k$ :
+	\begin{itemize}
+		\item si $k < 0$, l'équation n'a \textbf{aucune solution} dans $\R$ (un carré est toujours positif) ;
+		\item si $k = 0$, l'équation possède \textbf{une unique solution} : $x = 0$ ;
+		\item si $k > 0$, l'équation possède \textbf{deux solutions opposées} : $x_1 = \sqrt{k}$ et $x_2 = -\sqrt{k}$.
+	\end{itemize}
+
+	\begin{center}
+		\begin{tikzpicture}[x=11mm, y=5.5mm, >=Stealth]
+			\draw[very thin, gray!30] (-2.4,-1.2) grid[xstep=1, ystep=1] (2.4,4.2);
+			\draw[->, thick] (-2.6,0) -- (2.7,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,-1.4) -- (0,4.5) node[left, font=\small] {$y$};
+			\draw[domain=-2:2, smooth, very thick, bleu] plot (\x, {\x*\x});
+			\draw[dashed, vert, thick] (-2.3,3) -- (2.3,3) node[right, font=\small] {$y = k$ ($k > 0$)};
+			\draw[dashed, rouge, thick] (-2.3,-0.8) -- (2.3,-0.8) node[right, font=\small] {$y = k$ ($k < 0$)};
+			\draw[dotted, vert, thick] ({-sqrt(3)},3) -- ({-sqrt(3)},0) node[below, font=\small] {$-\sqrt{k}$};
+			\draw[dotted, vert, thick] ({sqrt(3)},3) -- ({sqrt(3)},0) node[below, font=\small] {$\sqrt{k}$};
+			\fill[vert] ({-sqrt(3)},3) circle (1.8pt);
+			\fill[vert] ({sqrt(3)},3) circle (1.8pt);
+		\end{tikzpicture}
+	\end{center}
+\end{prop}
+
+\begin{ex}
+	Résolvons dans $\R$ les équations suivantes :
+	\begin{enumerate}
+		\item $x^2 = 16$ : comme $16 > 0$, l'équation admet deux solutions $x_1 = \sqrt{16} = 4$ et $x_2 = -\sqrt{16} = -4$. Donc $S = \brac{-4\,;\,4}$.
+		\item $x^2 = -8$ : comme $-8 < 0$, l'équation n'admet aucune solution dans $\R$. Donc $S = \emptyset$.
+		\item $2x^2 - 8 = 120$ :
+		      \[
+			      \begin{array}{rcl}
+				      2x^2 - 8 & = & 120 \\
+				      2x^2     & = & 128 \\
+				      x^2      & = & 64
+			      \end{array}
+		      \]
+
+		      Comme $64 > 0$, l'équation admet deux solutions $x_1 = \sqrt{64} = 8$ et $x_2 = -\sqrt{64} = -8$. Donc $S = \brac{-8\,;\,8}$.
+	\end{enumerate}
+\end{ex}
+
+\newpage
+
+\section{Forme factorisée d'une fonction du 2\up{nd} degré}
+
+\subsection{Définition et racines}
+
+\begin{defin}[Forme factorisée et racines]
+	On dit qu'une fonction polynôme de degré 2 est écrite sous \textbf{forme factorisée} lorsqu'elle est de la forme :
+	\[
+		f(x) = a(x - x_1)(x - x_2)
+	\]
+
+	où $a$, $x_1$ et $x_2$ sont trois nombres réels avec $a \neq 0$.
+
+	Les nombres $x_1$ et $x_2$ sont appelés les \textbf{racines} de la fonction $f$ : ce sont les solutions de l'équation $f(x) = 0$.
+\end{defin}
+
+\begin{demo}
+	Pour tout réel $x$, $f(x) = 0 \iff a(x - x_1)(x - x_2) = 0$. Comme $a \neq 0$, il s'agit d'une équation produit nul :
+	\[
+		a(x - x_1)(x - x_2) = 0 \iff x - x_1 = 0 \text{ ou } x - x_2 = 0 \iff x = x_1 \text{ ou } x = x_2
+	\]
+
+\end{demo}
+
+\begin{ex}
+	\nline
+	\begin{itemize}
+		\item $f(x) = 2(x - 3)(x + 2) = 2(x - 3)\pa{x - (-2)}$ est sous forme factorisée avec $a = 2$, $x_1 = 3$ et $x_2 = -2$.
+
+		      En développant, on retrouve la forme développée :
+		      \[
+			      f(x) = 2(x^2 + 2x - 3x - 6) = 2(x^2 - x - 6) = 2x^2 - 2x - 12
+		      \]
+
+		\item $g(x) = 5(x - 1)^2 = 5(x - 1)(x - 1)$ possède une \textbf{racine double} $x_1 = x_2 = 1$ (avec $a = 5$).
+	\end{itemize}
+\end{ex}
+
+\begin{piege}
+	Attention aux signes dans l'écriture $a(x - x_1)(x - x_2)$ : dans l'expression $2(x - 3)(x + 2)$, le facteur $(x + 2)$ s'annule en $x = -2$ (et non en $2$). Les racines sont donc $3$ et $-2$.
+\end{piege}
+
+\subsection{Axe de symétrie, sommet et représentation graphique}
+
+\begin{prop}[Symétrie et sommet à partir des racines]
+	Soit $f$ définie sur $\R$ par $f(x) = a(x - x_1)(x - x_2)$ avec $a \neq 0$.
+	\begin{itemize}
+		\item La parabole $\Cf$ coupe l'axe des abscisses aux points de coordonnées $\coordl{x_1}{0}$ et $\coordl{x_2}{0}$.
+		\item Par symétrie de la parabole, son \textbf{axe de symétrie} passe exactement au milieu des deux racines : c'est la droite verticale d'équation
+		      \[
+			      x = p \quad \text{avec} \quad p = \dfrac{x_1 + x_2}{2}
+		      \]
+
+		\item Le \textbf{sommet} $S$ de la parabole appartient à l'axe de symétrie ; ses coordonnées sont donc $S\coordl{p}{f(p)}$.
+	\end{itemize}
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			% Cas a > 0
+			\begin{scope}[x=8mm, y=5mm]
+				\draw[very thin, gray!30] (-0.5,-3) grid[xstep=1, ystep=1] (5.5,3);
+				\draw[->, thick] (-0.7,0) -- (5.8,0) node[above, font=\small] {$x$};
+				\draw[->, thick] (0,-3.2) -- (0,3.3) node[left, font=\small] {$y$};
+				\draw[dashed, orange, thick] (2.5,-3) -- (2.5,3);
+				\draw[domain=0.2:4.8, smooth, very thick, bleu] plot (\x, {0.8*(\x - 1)*(\x - 4)});
+				\fill[bleu] (1,0) circle (2pt) node[below left, font=\small] {$x_1$};
+				\fill[bleu] (4,0) circle (2pt) node[below right, font=\small] {$x_2$};
+				\fill[orange] (2.5,0) circle (1.8pt) node[above right, font=\small, fill=white, inner sep=1pt] {$p$};
+				\fill[bleu] (2.5,-1.8) circle (2pt) node[below right, font=\small] {$S$};
+				\node[below, font=\small] at (2.5,-3.3) {$a > 0$ : minimum $f(p)$};
+			\end{scope}
+
+			% Cas a < 0
+			\begin{scope}[shift={(6.8,0)}, x=8mm, y=5mm]
+				\draw[very thin, gray!30] (-0.5,-3) grid[xstep=1, ystep=1] (5.5,3);
+				\draw[->, thick] (-0.7,0) -- (5.8,0) node[above, font=\small] {$x$};
+				\draw[->, thick] (0,-3.2) -- (0,3.3) node[left, font=\small] {$y$};
+				\draw[dashed, orange, thick] (2.5,-3) -- (2.5,3);
+				\draw[domain=0.2:4.8, smooth, very thick, rouge] plot (\x, {-0.9*(\x - 1)*(\x - 4)});
+				\fill[rouge] (1,0) circle (2pt) node[below left, font=\small] {$x_1$};
+				\fill[rouge] (4,0) circle (2pt) node[below right, font=\small] {$x_2$};
+				\fill[orange] (2.5,0) circle (1.8pt) node[below right, font=\small, fill=white, inner sep=1pt] {$p$};
+				\fill[rouge] (2.5,2.025) circle (2pt) node[above right, font=\small] {$S$};
+				\node[below, font=\small] at (2.5,-3.3) {$a < 0$ : maximum $f(p)$};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+\end{prop}
+
+\begin{meth}[Étudier et tracer une parabole à partir de sa forme factorisée]
+	Soit $f$ définie sur $\R$ par $f(x) = a(x - x_1)(x - x_2)$.
+	\begin{enumerate}
+		\item \textbf{Racines :} on résout $f(x) = 0$ pour trouver les points d'intersection $\coordl{x_1}{0}$ et $\coordl{x_2}{0}$ avec l'axe des abscisses.
+		\item \textbf{Axe de symétrie :} on calcule la moyenne $p = \dfrac{x_1 + x_2}{2}$.
+		\item \textbf{Sommet et extremum :} on calcule $f(p)$ pour obtenir le sommet $S\coordl{p}{f(p)}$, puis on utilise le signe de $a$ pour dresser le tableau de variations.
+	\end{enumerate}
+\end{meth}
+
+\begin{ex}
+	On considère la fonction $f$ définie sur $\R$ par $f(x) = 2(x - 2)(x + 4)$.
+	\begin{itemize}
+		\item \textbf{Intersection avec l'axe des abscisses :}
+		      \[
+			      f(x) = 0 \iff 2(x - 2)(x + 4) = 0 \iff x - 2 = 0 \text{ ou } x + 4 = 0 \iff x = 2 \text{ ou } x = -4
+		      \]
+
+		      La courbe $\Cf$ coupe l'axe des abscisses aux points $A\coordl{-4}{0}$ et $B\coordl{2}{0}$.
+		\item \textbf{Axe de symétrie :}
+		      \[
+			      p = \dfrac{x_1 + x_2}{2} = \dfrac{-4 + 2}{2} = -1
+		      \]
+
+		      L'axe de symétrie de $\Cf$ est la droite d'équation $x = -1$.
+		\item \textbf{Sommet et variations :}
+		      \[
+			      f(-1) = 2(-1 - 2)(-1 + 4) = 2 \times (-3) \times 3 = -18
+		      \]
+
+		      Le sommet est le point $S\coordl{-1}{-18}$. Comme $a = 2 > 0$, les branches de la parabole sont tournées vers le haut : $f$ est décroissante sur $\intof{-\infty}{-1}$, croissante sur $\intfo{-1}{+\infty}$, et admet un minimum égal à $-18$ atteint en $x = -1$.
+	\end{itemize}
+
+	\begin{center}
+		\begin{tikzpicture}[x=7mm, y=1.8mm, >=Stealth]
+			\draw[very thin, gray!30] (-5.5,-21) grid[xstep=1, ystep=5] (3.5,11);
+			\draw[->, thick] (-5.7,0) -- (3.8,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,-21.5) -- (0,11.5) node[left, font=\small] {$y$};
+			\foreach \x in {-5,-4,-3,-2,-1,1,2,3} { \draw (\x,0.4) -- (\x,-0.4) node[below, font=\small, fill=white, inner sep=1pt] {$\x$}; }
+			\foreach \y in {-20,-15,-10,-5,5,10} { \draw (0.12,\y) -- (-0.12,\y) node[left, font=\small, fill=white, inner sep=1pt] {$\y$}; }
+			\draw[dashed, orange, thick] (-1,-21) -- (-1,11);
+			\draw[domain=-4.8:2.8, smooth, very thick, bleu] plot (\x, {2*(\x + 4)*(\x - 2)});
+			\fill[noir] (-4,0) circle (2pt) node[above right, font=\small] {$A$};
+			\fill[noir] (2,0) circle (2pt) node[above left, font=\small] {$B$};
+			\fill[bleu] (-1,-18) circle (2pt) node[below right, font=\small] {$S\coordl{-1}{-18}$};
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{meth}[Factoriser une expression du 2\up{nd} degré à partir d'une racine connue]
+	Si l'on connaît une racine $x_1$ d'une fonction $f(x) = ax^2 + bx + c$, alors $f$ peut s'écrire $f(x) = a(x - x_1)(x - x_2)$. On détermine la seconde racine $x_2$ en utilisant l'égalité des expressions pour une valeur simple de $x$ (par exemple $x = 0$).
+\end{meth}
+
+\begin{ex}
+	Soit $f$ définie sur $\R$ par $f(x) = 2x^2 + 4x - 6$.
+	\begin{enumerate}
+		\item On vérifie que $1$ est racine de $f$ : $f(1) = 2 \times 1^2 + 4 \times 1 - 6 = 2 + 4 - 6 = 0$.
+		\item Comme $a = 2$ et $x_1 = 1$, la forme factorisée est $f(x) = 2(x - 1)(x - x_2)$.
+		\item En évaluant en $x = 0$, on obtient :
+		      \[
+			      \begin{array}{rcl}
+				      f(0)              & = & -6               \\
+				      2(0 - 1)(0 - x_2) & = & -6               \\
+				      2x_2              & = & -6 \iff x_2 = -3
+			      \end{array}
+		      \]
+
+		\item La forme factorisée de $f$ est donc $f(x) = 2(x - 1)\pa{x - (-3)} = 2(x - 1)(x + 3)$.
+	\end{enumerate}
+\end{ex}
+
+\newpage
+
+\section{Signe d'une fonction du 2\up{nd} degré sous forme factorisée}
+
+\begin{meth}[Étudier le signe de $f(x) = a(x - x_1)(x - x_2)$]
+	Pour étudier le signe d'une fonction polynôme de degré 2 donnée sous forme factorisée $f(x) = a(x - x_1)(x - x_2)$ :
+	\begin{enumerate}
+		\item On étudie le signe de chaque facteur ($a$, $x - x_1$ et $x - x_2$).
+		\item On regroupe les résultats dans un \textbf{tableau de signes} et on applique la règle des signes par colonne.
+	\end{enumerate}
+\end{meth}
+
+\begin{ex}
+	Étudions le signe de la fonction $f$ définie sur $\R$ par $f(x) = -2(x - 3)(x + 2)$.
+	\begin{itemize}
+		\item Le facteur $-2$ est strictement négatif pour tout $x \in \R$.
+		\item $x - 3 > 0 \iff x > 3$ (et s'annule en $x = 3$).
+		\item $x + 2 > 0 \iff x > -2$ (et s'annule en $x = -2$).
+	\end{itemize}
+
+	On dresse le tableau de signes de $f(x)$ :
+	\[
+		\begin{tikzpicture}
+			\tkzTabInit[lgt=4.2, espcl=2.4]{$x$ / 0.75, $-2$ / 0.75, $x - 3$ / 0.75, $x + 2$ / 0.75, $f(x) = -2(x - 3)(x + 2)$ / 0.85}{$-\infty$, $-2$, $3$, $+\infty$}
+			\tkzTabLine{ , - , t , - , t , - , }
+			\tkzTabLine{ , - , t , - , z , + , }
+			\tkzTabLine{ , - , z , + , t , + , }
+			\tkzTabLine{ , - , z , + , z , - , }
+		\end{tikzpicture}
+	\]
+
+	On en déduit que :
+	\begin{itemize}
+		\item $f(x) \geq 0$ pour $x \in \intff{-2}{3}$ (la parabole est au-dessus de l'axe des abscisses) ;
+		\item $f(x) \leq 0$ pour $x \in \intof{-\infty}{-2} \cup \intfo{3}{+\infty}$ (la parabole est en dessous de l'axe des abscisses).
+	\end{itemize}
+
+	\begin{center}
+		\begin{tikzpicture}[x=8mm, y=3.2mm, >=Stealth]
+			\draw[very thin, gray!30] (-3.5,-7) grid[xstep=1, ystep=2] (4.5,13);
+			\draw[->, thick] (-3.7,0) -- (4.8,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,-7.5) -- (0,13.5) node[left, font=\small] {$y$};
+			\foreach \x in {-3,-2,-1,1,2,3,4} { \draw (\x,0.3) -- (\x,-0.3) node[below, font=\small, fill=white, inner sep=1pt] {$\x$}; }
+			\foreach \y in {-6,-4,-2,2,4,6,8,10,12} { \draw (0.1,\y) -- (-0.1,\y) node[left, font=\small, fill=white, inner sep=1pt] {$\y$}; }
+			\draw[domain=-2.5:-2, smooth, very thick, rouge] plot (\x, {-2*(\x - 3)*(\x + 2)});
+			\draw[domain=-2:3, smooth, very thick, vert] plot (\x, {-2*(\x - 3)*(\x + 2)});
+			\draw[domain=3:3.5, smooth, very thick, rouge] plot (\x, {-2*(\x - 3)*(\x + 2)});
+			\fill[noir] (-2,0) circle (2pt);
+			\fill[noir] (3,0) circle (2pt);
+			\node[vert, font=\small\bfseries, fill=white, inner sep=1pt] at (0.5,7) {$f(x) \geq 0$};
+			\node[rouge, font=\small\bfseries, fill=white, inner sep=1pt] at (-2.7,-4.5) {$f(x) \leq 0$};
+			\node[rouge, font=\small\bfseries, fill=white, inner sep=1pt] at (3.7,-4.5) {$f(x) \leq 0$};
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{prop}[Règle du signe d'une fonction factorisée]
+	Soit $f(x) = a(x - x_1)(x - x_2)$ avec $a \neq 0$ et $x_1 < x_2$.
+
+	$f(x)$ est toujours du \textbf{signe de $a$ à l'extérieur des racines} (sur $\intof{-\infty}{x_1}$ et $\intfo{x_2}{+\infty}$) et du \textbf{signe opposé à $a$ entre les racines} (sur $\intff{x_1}{x_2}$).
+
+	\[
+		\begin{tikzpicture}
+			\tkzTabInit[lgt=1.8, espcl=3.4]{$x$ / 0.75, $f(x)$ / 0.9}{$-\infty$, $x_1$, $x_2$, $+\infty$}
+			\tkzTabLine{ , \text{signe de } a , z , \text{signe de } (-a) , z , \text{signe de } a , }
+		\end{tikzpicture}
+	\]
+
+	Dans le cas d'une racine double $f(x) = a(x - x_0)^2$, $f(x)$ est toujours du signe de $a$ et s'annule uniquement en $x_0$.
+\end{prop}
+
+\section{Récapitulatif}
+
+\begin{center}
+	\begin{tblr}{
+			colspec = {Q[l, 3.8cm, m] X[l, m] X[l, m]},
+			hlines,
+			vlines,
+			row{1} = {bg=bleu!15, font=\bfseries, c},
+			column{1} = {bg=grisLeger, font=\bfseries},
+			rowsep = 6pt
+		}
+		                          & Forme $f(x) = ax^2 + b$                                                   & Forme factorisée $f(x) = a(x - x_1)(x - x_2)$                             \\
+		Courbe représentative     & Parabole                                                                  & Parabole                                                                  \\
+		Orientation des branches  & $a > 0$ : vers le haut (minimum) \newline $a < 0$ : vers le bas (maximum) & $a > 0$ : vers le haut (minimum) \newline $a < 0$ : vers le bas (maximum) \\
+		Racines ($f(x) = 0$)      & Résolution de $ax^2 + b = 0 \iff x^2 = \dfrac{-b}{a}$                     & Lecture directe : $x_1$ et $x_2$                                          \\
+		Axe de symétrie           & Axe des ordonnées : $x = 0$                                               & Droite verticale : $x = p$ avec $p = \dfrac{x_1 + x_2}{2}$                \\
+		Coordonnées du sommet $S$ & $S\coordl{0}{b}$                                                          & $S\coordl{p}{f(p)}$                                                       \\
+		Signe de $f(x)$           & Lecture graphique ou tableau de variations                                & Signe de $a$ à l'extérieur des racines, opposé entre les racines          \\
+	\end{tblr}
+\end{center}
 \end{document}
