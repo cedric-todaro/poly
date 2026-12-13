@@ -17,7 +17,9 @@
 		f(x) = ax^2 + bx + c
 	\]
 
-	\ldots où $a$, $b$ et $c$ sont trois nombres réels donnés avec $a \neq 0$. Cette écriture est appelée la \textbf{forme développée} de $f$.
+	\ldots où $a$, $b$ et $c$ sont trois nombres réels donnés avec $a \neq 0$.
+
+	Cette écriture est appelée la \textbf{forme développée} de $f$.
 \end{defin}
 
 \begin{ex}
@@ -253,8 +255,6 @@
 	\end{itemize}
 \end{ex}
 
-% TODO : ici---------------------------------------------------------------------------------------------------- 
-
 \begin{meth}[Déterminer l'expression de $f(x) = ax^2 + b$ par lecture graphique]
 	Pour retrouver l'expression d'une fonction du type $f(x) = ax^2 + b$ à partir de sa parabole :
 	\begin{enumerate}
@@ -268,9 +268,10 @@
 
 	\begin{center}
 		\begin{tikzpicture}[x=10mm, y=6mm, >=Stealth]
-			\draw[very thin, gray!30] (-2.2,-2.2) grid[xstep=1, ystep=1] (2.2,4.2);
-			\draw[->, thick] (-2.4,0) -- (2.5,0) node[above, font=\small] {$x$};
-			\draw[->, thick] (0,-2.4) -- (0,4.5) node[left, font=\small] {$y$};
+			\def\xmin{-2.2} \def\xmax{2.2} \def\ymin{-2.2} \def\ymax{4.2}
+			\draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\draw[->, thick] (\xmin,0) -- (\xmax,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,\ymin) -- (0,\ymax) node[right, font=\small] {$y$};
 			\foreach \x in {-2,-1,1,2} { \draw (\x,0.12) -- (\x,-0.12) node[below, font=\small] {$\x$}; }
 			\foreach \y in {-2,-1,1,2,3,4} { \draw (0.08,\y) -- (-0.08,\y) node[left, font=\small] {$\y$}; }
 			\draw[domain=-1.55:1.55, smooth, very thick, orange] plot (\x, {-2*\x*\x + 3});
@@ -283,15 +284,16 @@
 		\item La parabole a pour axe de symétrie l'axe des ordonnées et pour sommet $S\coordl{0}{3}$, donc $f(x) = ax^2 + 3$.
 		\item La courbe passe par le point $A\coordl{1}{1}$, donc $f(1) = 1$ :
 		      \[
-			      \begin{array}{rcl}
-				      a \times 1^2 + 3 & = & 1  \\
-				      a + 3            & = & 1  \\
-				      a                & = & -2
+			      \begin{array}{rlcl}
+				           & a \times 1^2 + 3 & = & 1  \\
+				      \iff & a + 3            & = & 1  \\
+				      \iff & a                & = & -2
 			      \end{array}
 		      \]
 
-		\item On en déduit que $f(x) = -2x^2 + 3$.
 	\end{itemize}
+
+	On en déduit que $f(x) = -2x^2 + 3$.
 \end{ex}
 
 \subsection{Résolution de l'équation $x^2 = k$}
@@ -305,17 +307,20 @@
 	\end{itemize}
 
 	\begin{center}
-		\begin{tikzpicture}[x=11mm, y=5.5mm, >=Stealth]
-			\draw[very thin, gray!30] (-2.4,-1.2) grid[xstep=1, ystep=1] (2.4,4.2);
-			\draw[->, thick] (-2.6,0) -- (2.7,0) node[above, font=\small] {$x$};
-			\draw[->, thick] (0,-1.4) -- (0,4.5) node[left, font=\small] {$y$};
+		\begin{tikzpicture}[x=12mm, y=5mm, >=Stealth]
+			\def\xmin{-2.4} \def\xmax{2.4} \def\ymin{-2.2} \def\ymax{4.2}
+			\draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\draw[->, thick] (\xmin,0) -- (\xmax,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,\ymin) -- (0,\ymax) node[left, font=\small] {$y$};
 			\draw[domain=-2:2, smooth, very thick, bleu] plot (\x, {\x*\x});
-			\draw[dashed, vert, thick] (-2.3,3) -- (2.3,3) node[right, font=\small] {$y = k$ ($k > 0$)};
-			\draw[dashed, rouge, thick] (-2.3,-0.8) -- (2.3,-0.8) node[right, font=\small] {$y = k$ ($k < 0$)};
+			\draw[dashed, vert, thick] (\xmin-0.4,3) -- (\xmax+0.4,3) node[right, font=\small] {$y = k$ ($k > 0$)};
+			\draw[dashed, rouge, thick] (\xmin-0.4,-1.8) -- (\xmax+0.4,-1.8) node[right, font=\small] {$y = k$ ($k < 0$)};
+			\draw[dashed, rouge, thick] (\xmin-0.4,0) -- (\xmax+0.4,0) node[right, font=\small] {$y = k$ ($k = 0$)};
 			\draw[dotted, vert, thick] ({-sqrt(3)},3) -- ({-sqrt(3)},0) node[below, font=\small] {$-\sqrt{k}$};
 			\draw[dotted, vert, thick] ({sqrt(3)},3) -- ({sqrt(3)},0) node[below, font=\small] {$\sqrt{k}$};
-			\fill[vert] ({-sqrt(3)},3) circle (1.8pt);
-			\fill[vert] ({sqrt(3)},3) circle (1.8pt);
+			\fill[vert] ({-sqrt(3)},3) circle (2.0pt);
+			\fill[vert] ({sqrt(3)},3) circle (2.0pt);
+			\fill[vert] (0,0) circle (2.0pt);
 		\end{tikzpicture}
 	\end{center}
 \end{prop}
@@ -323,22 +328,24 @@
 \begin{ex}
 	Résolvons dans $\R$ les équations suivantes :
 	\begin{enumerate}
-		\item $x^2 = 16$ : comme $16 > 0$, l'équation admet deux solutions $x_1 = \sqrt{16} = 4$ et $x_2 = -\sqrt{16} = -4$. Donc $S = \brac{-4\,;\,4}$.
-		\item $x^2 = -8$ : comme $-8 < 0$, l'équation n'admet aucune solution dans $\R$. Donc $S = \emptyset$.
+		\item $x^2 = 16$
+
+		      Comme $16 > 0$, l'équation admet deux solutions $x_1 = \sqrt{16} = 4$ et $x_2 = -\sqrt{16} = -4$. Donc $S = \brac{-4\,;\,4}$.
+		\item $x^2 = -8$
+
+		      Comme $-8 < 0$, l'équation n'admet aucune solution dans $\R$. Donc $S = \emptyset$.
 		\item $2x^2 - 8 = 120$ :
 		      \[
-			      \begin{array}{rcl}
-				      2x^2 - 8 & = & 120 \\
-				      2x^2     & = & 128 \\
-				      x^2      & = & 64
+			      \begin{array}{rlcl}
+				           & 2x^2 - 8 & = & 120 \\
+				      \iff & 2x^2     & = & 128 \\
+				      \iff & x^2      & = & 64
 			      \end{array}
 		      \]
 
 		      Comme $64 > 0$, l'équation admet deux solutions $x_1 = \sqrt{64} = 8$ et $x_2 = -\sqrt{64} = -8$. Donc $S = \brac{-8\,;\,8}$.
 	\end{enumerate}
 \end{ex}
-
-\newpage
 
 \section{Forme factorisée d'une fonction du 2\up{nd} degré}
 
@@ -350,10 +357,12 @@
 		f(x) = a(x - x_1)(x - x_2)
 	\]
 
-	où $a$, $x_1$ et $x_2$ sont trois nombres réels avec $a \neq 0$.
+	\ldots où $a$, $x_1$ et $x_2$ sont trois nombres réels avec $a \neq 0$.
 
 	Les nombres $x_1$ et $x_2$ sont appelés les \textbf{racines} de la fonction $f$ : ce sont les solutions de l'équation $f(x) = 0$.
 \end{defin}
+
+% TODO : ici---------------------------------------------------------------------------------------------------- 
 
 \begin{demo}
 	Pour tout réel $x$, $f(x) = 0 \iff a(x - x_1)(x - x_2) = 0$. Comme $a \neq 0$, il s'agit d'une équation produit nul :

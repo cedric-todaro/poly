@@ -191,7 +191,7 @@
 
 	Elle est définie par récurrence pour tout entier naturel $n$ par :
 	\[
-		\pa{u_n} : \left\{ \begin{array}{l} u_0 = 10 \\ u_{n+1} = u_n - 3 \end{array} \right.
+		\pa{u_n} : \begin{cases}u_0 = 10 \\ u_{n+1} = u_n - 3 \end{cases}
 	\]
 
 	On a :
@@ -600,7 +600,7 @@
 
 	Elle est définie pour tout entier naturel $n$ par :
 	\[
-		\pa{v_n} : \left\{ \begin{array}{l} v_0 = \np{1000} \\ v_{n+1} = v_n \times 1{,}03 \end{array} \right. \quad \text{ou sous forme explicite par :} \quad v_n = \np{1000} \times 1{,}03^n
+		\pa{v_n} : \begin{cases}v_0 = \np{1000} \\ v_{n+1} = v_n \times 1{,}03 \end{cases} \quad \text{ou sous forme explicite par :} \quad v_n = \np{1000} \times 1{,}03^n
 	\]
 
 	On cherche donc le plus petit entier naturel $n$ tel que $v_n > \np{2000}$.
