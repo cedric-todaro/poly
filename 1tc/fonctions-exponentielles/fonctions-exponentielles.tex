@@ -1,0 +1,444 @@
+\chapter{Fonctions exponentielles}
+
+\section{De la suite géométrique à la fonction exponentielle}
+
+\subsection{Prolongement d'une suite géométrique}
+
+Une suite géométrique de premier terme $u_0 = 1$ et de raison $a > 0$, définie par $u_n = a^n$ pour tout entier naturel $n$, permet de modéliser une évolution par étapes entières (après $1$, $2$, $3$ périodes...).
+
+Cependant, de nombreux phénomènes réels évoluent de façon continue : un capital placé à intérêts composés peut être retiré au bout de $6$ mois ($0{,}5$ année), une population ou une substance radioactive évolue à chaque instant.
+
+La fonction exponentielle permet de \og relier les points\fg{} de la suite géométrique en donnant un sens aux exposants non entiers.
+
+\begin{ex}
+	\nline
+	\begin{itemize}
+		\item On place un capital de $\np{1000}\eur$ au taux annuel de $4\,\%$ à intérêts composés.
+
+		      Au bout d'un an ($n = 1$), le capital vaut $\np{1000} \times 1{,}04^1 = \np{1040}\eur$.
+
+		      Pour déterminer le facteur multiplicatif $c$ sur une demi-année ($x = 0{,}5$), on cherche un nombre positif $c$ tel que deux demi-années donnent une année complète : $c \times c = 1{,}04$, soit $c = \sqrt{1{,}04} \approx 1{,}0198$.
+
+		      On note ce nombre $1{,}04^{0{,}5}$ et le capital au bout de $6$ mois vaut alors :
+		      \[
+			      \np{1000} \times 1{,}04^{0{,}5} \approx \np{1019,80}\eur
+		      \]
+
+		\item L'iode $131$, utilisé en médecine, a une demi-vie de $8$ jours : tous les $8$ jours, la quantité restante est multipliée par $0{,}5$.
+
+		      Au bout de $4$ jours (soit $0{,}5$ demi-vie), la proportion restante vaut $0{,}5^{0{,}5} \approx 0{,}7071$, soit environ $70{,}7\,\%$.
+	\end{itemize}
+\end{ex}
+
+\begin{defin}[Fonction exponentielle de base $a$]
+	Soit $a$ un réel strictement positif ($a > 0$).
+
+	On appelle \textbf{fonction exponentielle de base $a$} la fonction définie pour tout réel $x \ge 0$ par :
+	\[
+		x \longmapsto a^x
+	\]
+
+	Elle prolonge la suite géométrique $n \mapsto a^n$ : pour tout entier naturel $n$, elle prend la même valeur $a^n$.
+
+	En particulier :
+	\[
+		a^0 = 1 \qquad \text{et} \qquad a^1 = a
+	\]
+\end{defin}
+
+\begin{rem}
+	\nline
+	\begin{itemize}
+		\item Lorsque l'exposant $x$ est négatif, on peut étendre la définition de $a^x$ à tout $x \in \R$ en posant $a^{-x} = \dfrac{1}{a^x}$.
+		\item Dans le cadre du programme de première sans spécialité, on étudie principalement les fonctions $x \mapsto a^x$ sur $\intfo{0}{+\infty}$.
+		\item Pour une valeur non entière de $x$, on calcule une valeur approchée de $a^x$ à l'aide de la touche puissance de la calculatrice (par exemple, $1{,}2^{2{,}3} \approx 1{,}521$).
+	\end{itemize}
+\end{rem}
+
+\newpage
+
+\begin{representation}
+	Voici la représentation graphique de la fonction $f$ définie par $f(x) = 2^x$, qui est la \textbf{fonction exponentielle de base $2$} (ici $a = 2$) et prolonge la suite géométrique $(u_n)$ de raison $2$, définie par $u_n = 2^n$ :
+	\begin{center}
+		\begin{tikzpicture}[x=13mm, y=4.5mm, >=Stealth]
+			\draw[very thin, gray!30] (-1.2,-0.5) grid[xstep=1, ystep=2] (4.4,16.8);
+			\node[rouge, font=\small\bfseries, fill=white, below right] at (2,3.5) {Points représentant la suite $u_n = 2^n$};
+			\node[bleu, font=\small\bfseries, fill=white, left] at (3.5,12) {$f(x) = 2^x$};
+			\draw[->, thick] (-1.4,0) -- (4.6,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,-0.8) -- (0,17.2) node[right, font=\small] {$y$};
+			\foreach \x in {-1,1,2,3,4} { \draw (\x,0.25) -- (\x,-0.25) node[below, font=\small, fill=white] {$\x$}; }
+			\foreach \y in {2,4,6,8,10,12,14,16} { \draw (0.08,\y) -- (-0.08,\y) node[left, font=\small, fill=white] {$\y$}; }
+			\node[below left, font=\small] at (0,0) {$0$};
+			\draw[domain=-1.1:4.06, smooth, very thick, bleu] plot (\x, {2^\x});
+			\foreach \n in {0,1,2,3,4} { \fill[rouge] (\n,{2^\n}) circle (2.2pt); }
+		\end{tikzpicture}
+	\end{center}
+\end{representation}
+
+\subsection{Exposant $\frac{1}{n}$ et racine $n$-ième}
+
+\begin{defin}[Exposant $\frac{1}{n}$]
+	Soit $a$ un réel strictement positif ($a > 0$) et $n$ un entier naturel non nul ($n \ge 1$).
+
+	Le nombre $a^{\frac{1}{n}}$ est l'unique nombre réel positif dont la puissance $n$-ième est égale à $a$ :
+	\[
+		\pa{a^{\frac{1}{n}}}^n = a
+	\]
+
+	Ce nombre est également appelé \textbf{racine $n$-ième} de $a$ et peut se noter $\sqrt[n]{a}$.
+
+	En particulier, pour $n = 2$ :
+	\[
+		a^{\frac{1}{2}} = \sqrt{a}
+	\]
+\end{defin}
+
+\begin{prop}
+	Soit $a > 0$ et $n$ un entier naturel non nul.
+
+	Pour tout réel positif $x$ :
+	\[
+		x^n = a \iff x = a^{\frac{1}{n}}
+	\]
+\end{prop}
+
+\begin{ex}
+	Pour tout réel positif $x$ :
+	\[
+		\renewcommand{\arraystretch}{1.8}
+		\begin{array}{lcll}
+			x^2 = 9  & \iff & x = 9^{\frac{1}{2}}                 & = \sqrt{9} = 3    \\
+			x^3 = 8  & \iff & x = 8^{\frac{1}{3}}                 & = \sqrt[3]{8} = 2 \\
+			x^4 = 16 & \iff & x = 16^{\frac{1}{4}}  = 16^{0{,}25} & = \sqrt[4]{16}= 2
+		\end{array}
+	\]
+\end{ex}
+
+\newpage
+
+\section{Propriétés algébriques}
+
+\begin{prop}[Règles de calcul]
+	Les règles de calcul connues pour les puissances entières s'étendent aux exposants réels.
+
+	Pour tous réels strictement positifs $a > 0$ et $b > 0$, et pour tous réels $x$ et $y$ :
+	\begin{multicols}{3}
+		\begin{itemize}[itemsep=2mm]
+			\item $a^0 = 1$
+			\item $a^1 = a$
+			\item $a^x \times a^y = a^{x+y}$
+			\item $\dfrac{a^x}{a^y} = a^{x-y}$
+			\item $\pa{a^x}^y = a^{x \times y}$
+			\item $a^x \times b^x = (a \times b)^x$
+		\end{itemize}
+	\end{multicols}
+\end{prop}
+
+\begin{erreur}
+	On n'écrit pas $a^x \times a^y = a^{xy}$ mais $a^x \times a^y = a^{x+y}$ : lorsqu'on multiplie deux puissances d'un même nombre, on \textbf{additionne} les exposants.
+\end{erreur}
+
+\begin{meth}[Simplifier une expression avec des puissances]
+	Pour simplifier une expression numérique ou algébrique comportant des puissances :
+	\begin{enumerate}
+		\item On écrit si nécessaire les nombres sous la forme d'une même base (par exemple $9 = 3^2$).
+		\item On applique les règles de calcul sur les exposants (addition lors d'un produit, soustraction lors d'un quotient, multiplication lors d'une puissance de puissance).
+	\end{enumerate}
+
+	\medskip
+	\textbf{Application :} Simplifions les expressions suivantes.
+	\[
+		\begin{array}{ccccccc}
+			\begin{aligned}[t]
+				A & = 4^{-3} \times 4^{-5} \\
+				  & = 4^{-3 + (-5)}        \\
+				  & = 4^{-8}
+			\end{aligned}
+			 & \qquad &
+			\begin{aligned}[t]
+				B & = \dfrac{3^3 \times 3^{-2{,}5}}{9^5}                            \\
+				  & = \dfrac{3^{3 - 2{,}5}}{\pa{3^2}^5} = \dfrac{3^{0{,}5}}{3^{10}} \\
+				  & = 3^{0{,}5 - 10} = 3^{-9{,}5}
+			\end{aligned}
+			 & \qquad &
+			\begin{aligned}[t]
+				C & = \pa{4{,}8^{-2{,}1}}^3 \times 4{,}8^{6{,}2}   \\
+				  & = 4{,}8^{-2{,}1 \times 3} \times 4{,}8^{6{,}2} \\
+				  & = 4{,}8^{-6{,}3} \times 4{,}8^{6{,}2}          \\
+				  & = 4{,}8^{-6{,}3 + 6{,}2} = 4{,}8^{-0{,}1}
+			\end{aligned}
+			 & \qquad &
+			\begin{aligned}[t]
+				D & = 2^{0{,}5} \times 8^{0{,}5} \\
+				  & = (2 \times 8)^{0{,}5}       \\
+				  & = 16^{0{,}5}                 \\
+				  & = \sqrt{16} = 4
+			\end{aligned}
+		\end{array}
+	\]
+\end{meth}
+
+\section{Signe, variations et représentation graphique}
+
+\begin{prop}[Signe]
+	Pour tout réel $a > 0$ et pour tout réel $x$, on a :
+	\[
+		a^x > 0
+	\]
+
+	La fonction exponentielle de base $a$ est \textbf{strictement positive} : sa courbe représentative est entièrement située au-dessus de l'axe des abscisses et ne le coupe jamais.
+
+	\begin{center}
+		\begin{tikzpicture}[x=13mm, y=13mm, >=Stealth]
+			\draw[dashed, gray!40] (-3.2,-0.5) grid[xstep=1, ystep=1] (4.2,4.9);
+			\draw[->, thick] (-3.4,0) -- (4.5,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,-0.5) -- (0,5) node[right, font=\small] {$y$};
+			\foreach \x in {-3,-2,-1,1,2,3,4} { \draw (\x,0.08) -- (\x,-0.08) node[below, font=\small, fill=white, inner sep=1pt] {$\x$}; }
+			\foreach \y in {2,3,4} { \draw (0.05,\y) -- (-0.05,\y) node[left, font=\small, fill=white, inner sep=1pt] {$\y$}; }
+			\node[below left, font=\small] at (0,0) {$0$};
+			\draw[domain=-3.1:2.2, smooth, very thick, rouge] plot (\x, {2^\x}) node[right, font=\small\bfseries, fill=white, inner sep=1pt] {$\mathcal{C}_1 : y = 2^x$};
+			\draw[domain=-3.1:4.0, smooth, very thick, bleu] plot (\x, {1.4^\x}) node[above right, font=\small\bfseries, fill=white, inner sep=1pt] {$\mathcal{C}_2 : y = 1{,}4^x$};
+			\draw[domain=-3.1:4.0, smooth, very thick, orange, dashed] plot (\x, {1}) node[right, font=\small\bfseries, fill=white, inner sep=1pt] {$\mathcal{C}_3 : y = 1^x = 1$};
+			\draw[domain=-3.1:4.0, smooth, very thick, vert] plot (\x, {0.6^\x}) node[above right, font=\small\bfseries, fill=white, inner sep=1pt] {$\mathcal{C}_4 : y = 0{,}6^x$};
+			\fill[noir] (0,1) circle (2pt);
+		\end{tikzpicture}
+	\end{center}
+\end{prop}
+
+\begin{prop}[Sens de variation]
+	Soit $f$ la fonction exponentielle de base $a$ ($a > 0$) définie par $f(x) = a^x$.
+	\begin{itemize}
+		\item Si \textbf{$a > 1$}, la fonction $x \mapsto a^x$ est \textbf{strictement croissante} (on parle de \emph{croissance exponentielle}).
+		\item Si \textbf{$0 < a < 1$}, la fonction $x \mapsto a^x$ est \textbf{strictement décroissante} (on parle de \emph{décroissance exponentielle}).
+		\item Si \textbf{$a = 1$}, la fonction $x \mapsto 1^x$ est \textbf{constante} égale à $1$ (car $1^x = 1$ pour tout réel $x$).
+	\end{itemize}
+
+	Quelle que soit la valeur de $a > 0$, la courbe représentative de $x \mapsto a^x$ passe par le point de coordonnées $\coordl{0}{1}$, car $a^0 = 1$.
+\end{prop}
+
+\begin{center}
+	\begin{tikzpicture}[x=10mm, y=7mm, >=Stealth]
+		% Cas 0 < a < 1
+		\begin{scope}
+			\draw[very thin, gray!30] (-2.5,-0.5) grid[xstep=1, ystep=1] (3.5,5.5);
+			\draw[->, thick] (-2.7,0) -- (3.7,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,-0.5) -- (0,5.8) node[below right, font=\small] {$y$};
+			\draw (0.08,1) -- (-0.08,1) node[left, font=\small, fill=white] {$1$};
+			\node[below left, font=\small] at (0,0) {$0$};
+			\draw[domain=-2.3:3.4, smooth, very thick, vert] plot (\x, {0.5^\x});
+			\fill[noir] (0,1) circle (2pt);
+			\node[align=center, font=\small\bfseries, fill=white, above] at (0,6) {$0 < a < 1$ \\ $x \mapsto a^x$ décroissante};
+		\end{scope}
+
+		% Cas a > 1
+		\begin{scope}[shift={(7.5,0)}]
+			\draw[very thin, gray!30] (-2.5,-0.5) grid[xstep=1, ystep=1] (3.5,5.5);
+			\draw[->, thick] (-2.7,0) -- (3.7,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,-0.5) -- (0,5.8) node[below right, font=\small] {$y$};
+			\draw (0.08,1) -- (-0.08,1) node[left, font=\small, fill=white] {$1$};
+			\node[below left, font=\small] at (0,0) {$0$};
+			\draw[domain=-2.4:2.35, smooth, very thick, rouge] plot (\x, {2^\x});
+			\fill[noir] (0,1) circle (2pt);
+			\node[align=center, font=\small\bfseries, fill=white, above] at (0,6) {$a > 1$ \\ $x \mapsto a^x$ croissante};
+		\end{scope}
+	\end{tikzpicture}
+\end{center}
+
+\begin{rem}
+	Plus la base $a > 1$ est grande, plus la croissance de $x \mapsto a^x$ est rapide.
+
+	Sur le graphique ci-dessous, toutes les courbes partent du point $\coordl{0}{1}$ : $\mathcal{C}_1$ ($y = 2^x$) croît plus vite que $\mathcal{C}_2$ ($y = 1{,}4^x$), tandis que $\mathcal{C}_4$ ($y = 0{,}6^x$) décroît et se rapproche de $0$ sans jamais l'atteindre.
+
+	\begin{center}
+		\begin{tikzpicture}[x=15mm, y=8mm, >=Stealth]
+			\clip (-1,-1) rectangle (6.4,6.7);
+			\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=1] (5.2,6.2);
+			\draw[->, thick] (-0.3,0) -- (5.5,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,-0.3) -- (0,6.5) node[left, font=\small] {$y$};
+			\foreach \x in {1,2,3,4,5} { \draw (\x,0.08) -- (\x,-0.08) node[below, font=\small, fill=white] {$\x$}; }
+			\foreach \y in {1,2,3,4,5,6} { \draw (0.05,\y) -- (-0.05,\y) node[left, font=\small, fill=white] {$\y$}; }
+			\node[below left, font=\small] at (0,0) {$0$};
+			\foreach \a in {0.1,0.2,...,3.5} { \draw[dashed, domain=0:5, smooth, bleu!40!white] plot (\x, {\a^\x}); }
+			\draw[domain=0:2.58, smooth, very thick, rouge] plot (\x, {2^\x}) node[right, font=\small\bfseries, fill=white] {$\mathcal{C}_1 : y = 2^x$};
+			\draw[domain=0:5, smooth, very thick, bleu] plot (\x, {1.4^\x}) node[right, font=\small\bfseries, fill=white] {$\mathcal{C}_2 : y = 1{,}4^x$};
+			\draw[domain=0:5, smooth, very thick, vert] plot (\x, {0.6^\x}) node[right, font=\small\bfseries, fill=white] {$\mathcal{C}_4 : y = 0{,}6^x$};
+			\draw[domain=0:5, smooth, very thick, black] plot (\x, {1^\x}) node[right, font=\small\bfseries, fill=white] {$\mathcal{C}_3 : y = 1^x$};
+			\fill[noir] (0,1) circle (2pt);
+		\end{tikzpicture}
+	\end{center}
+\end{rem}
+
+\begin{ex}
+	Comparons sans calculatrice :
+	\begin{itemize}
+		\item $0{,}8^{2{,}3}$ et $0{,}8^{1{,}7}$ :
+
+		      La base vérifie $0 < 0{,}8 < 1$, donc la fonction $x \mapsto 0{,}8^x$ est strictement décroissante sur $\intfo{0}{+\infty}$ :
+		      \[
+			      2{,}3 > 1{,}7 \implies 0{,}8^{2{,}3} < 0{,}8^{1{,}7}
+		      \]
+
+		\item $1{,}2^{3{,}1}$ et $1{,}2^{2{,}9}$ :
+
+		      La base vérifie $1{,}2 > 1$, donc la fonction $x \mapsto 1{,}2^x$ est strictement croissante sur $\intfo{0}{+\infty}$ :
+		      \[
+			      3{,}1 > 2{,}9 \implies 1{,}2^{3{,}1} > 1{,}2^{2{,}9}
+		      \]
+	\end{itemize}
+\end{ex}
+
+\section{Modélisation et taux d'évolution moyen}
+
+\subsection{Modéliser une évolution à taux constant}
+
+\begin{prop}[Modèle exponentiel]
+	Une grandeur de valeur initiale $V_0 > 0$ qui évolue à un taux constant $t$ par unité de temps vaut, au bout d'un temps $x \ge 0$ (entier ou non) :
+	\[
+		V(x) = V_0 \times \pa{1 + \dfrac{t}{100}}^x = V_0 \times \text{CM}^x
+	\]
+
+	\begin{itemize}
+		\item Si $t > 0$ (donc $CM > 1$), le modèle décrit une \textbf{croissance exponentielle}.
+		\item Si $t < 0$ (donc $0 < CM < 1$), le modèle décrit une \textbf{décroissance exponentielle}.
+	\end{itemize}
+\end{prop}
+
+\begin{piege}
+	\nline
+	\begin{itemize}
+		\item On ne calcule pas un taux sur une fraction de période par proportionnalité :
+		      \begin{itemize}
+			      \item Un placement à $4\,\%$ par an ne rapporte pas $2\,\%$ sur $6$ mois ;
+			      \item La moitié d'une demi-vie ne laisse pas $75\,\%$ de la quantité initiale.
+		      \end{itemize}
+		\item Une croissance exponentielle finit toujours par produire des ordres de grandeur considérables : par exemple, $2^{10} = \np{1024} \approx 10^3$ (mille) et $2^{20} = \np{1048576} \approx 10^6$ (un million).
+	\end{itemize}
+\end{piege}
+
+\begin{meth}[Étudier une évolution et résoudre un problème de seuil]
+	Suite à une infection, le nombre de bactéries contenues dans un organisme en fonction du temps $x$ (en heures) est modélisé sur $\intff{0}{10}$ par :
+	\[
+		f(x) = \np{50000} \times 1{,}15^x
+	\]
+
+	\begin{enumerate}
+		\item Donner un arrondi au millier près du nombre de bactéries après $3\text{ h}$, puis après $5\text{ h }30$.
+		\item Déterminer les variations de $f$ sur $\intff{0}{10}$.
+		\item À l'aide de la calculatrice, déterminer au bout de combien de temps le nombre de bactéries a doublé.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item Après $3\text{ h}$ ($x = 3$) :
+			      \[
+				      f(3) = \np{50000} \times 1{,}15^3 \approx \np{76044}\quad\text{\ldots soit environ $\np{76000}$ bactéries.}
+			      \]
+
+			      Après $5\text{ h }30$ ($x = 5{,}5$) :
+			      \[
+				      f(5{,}5) = \np{50000} \times 1{,}15^{5{,}5} \approx \np{107847}\quad\text{\ldots soit environ $\np{108000}$ bactéries.}
+			      \]
+
+			\item Comme $a = 1{,}15 > 1$, la fonction $x \mapsto 1{,}15^x$ est strictement croissante sur $\intff{0}{10}$.
+
+			      En multipliant par $\np{50000} > 0$, la fonction $f$ est également \textbf{strictement croissante} sur $\intff{0}{10}$.
+
+			\item Au départ ($x = 0$), il y a $f(0) = \np{50000}$ bactéries.
+
+			      Le nombre de bactéries a doublé lorsqu'il atteint $\np{100000}$.
+			      \begin{center}
+				      \begin{tblr}{
+						      colspec = {Q[c, m] *{7}{Q[c, m]}},
+						      hlines,
+						      vlines,
+						      column{1} = {bg=bleu!15, font=\bfseries},
+						      column{6} = {bg=rouge!10},
+						      column{7} = {bg=vert!10},
+						      rowsep = 4pt,
+						      colsep = 7pt
+					      }
+					      $x$                               & $4$          & $4{,}5$      & $4{,}8$      & $4{,}9$      & $4{,}95$     & $4{,}96$      & $5$           \\
+					      $f(x) = \np{50000}\times1{,}15^x$ & $\np{87450}$ & $\np{93780}$ & $\np{97796}$ & $\np{99172}$ & $\np{99868}$ & $\np{100007}$ & $\np{100568}$ \\
+				      \end{tblr}
+			      \end{center}
+
+			      \ms
+
+			      À l'aide du tableau de valeurs :
+			      \[
+				      f(4{,}95) \approx \np{99868} < \np{100000} \qquad \text{et} \qquad f(4{,}96) \approx \np{100007} > \np{100000}
+			      \]
+
+			      Le nombre de bactéries a donc doublé au bout d'environ $4{,}96\text{ h}$, soit environ $5\text{ heures}$.
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\subsection{Taux d'évolution moyen et taux équivalent}
+
+\begin{defin}[Taux d'évolution moyen]
+	Lorsqu'une grandeur subit $n$ évolutions successives ($n \ge 1$) correspondant à un coefficient multiplicateur global $\text{CM} > 0$, on appelle \textbf{taux d'évolution moyen} par période le taux $t_m$ qui, appliqué à chacune des $n$ périodes, produit le même coefficient multiplicateur global :
+	\[
+		\def\arraystretch{2}
+		\begin{array}{rcl}
+			\pa{1 + \dfrac{t_m}{100}}^n = \text{CM} & \iff & 1 + \dfrac{t_m}{100} = \text{CM}^{\pa{\frac{1}{n}}}   \\
+			                                        & \iff & t_m = \pa{\text{CM}^{\pa{\frac{1}{n}} - 1}}\times 100
+		\end{array}
+	\]
+
+\end{defin}
+
+\begin{meth}[Calculer un taux d'évolution moyen]
+	Entre 2012 et 2015 (soit sur $n = 3$ années), le prix du gaz a augmenté de $25\,\%$.
+
+	Calculons le taux d'évolution moyen annuel $t_m$ (en pourcentage).
+	\begin{enumerate}
+		\item \textbf{Déterminer le coefficient multiplicateur global :} une hausse de $25\,\%$ correspond à $\text{CM} = 1 + \dfrac{25}{100} = 1{,}25$.
+		\item \textbf{Écrire l'équation sur $n$ périodes :} en notant $t$ le taux moyen annuel en pourcentage, le coefficient multiplicateur sur une année est $1 + \dfrac{t}{100}$, et sur $3$ années il vaut $\pa{1 + \dfrac{t}{100}}^3$.
+
+		      On résout donc :
+		      \[
+			      \pa{1 + \dfrac{t}{100}}^3 = 1{,}25
+		      \]
+		\item \textbf{Isoler le taux à l'aide de l'exposant $\dfrac{1}{n}$ :}
+		      \[
+			      \def\arraystretch{2}
+			      \begin{array}{rcl}
+				      1 + \dfrac{t}{100} = 1{,}25^{\frac{1}{3}} & \iff & \dfrac{t}{100} = 1{,}25^{\frac{1}{3}} - 1                   \\
+				                                                & \iff & t = 100 \times \pa{1{,}25^{\frac{1}{3}} - 1} \approx 7{,}72
+			      \end{array}
+		      \]
+	\end{enumerate}
+
+	Le taux d'évolution moyen annuel est d'environ $7{,}72\,\%$ (et non ${25}\div{3} \approx 8{,}33\,\%$).
+\end{meth}
+
+\begin{ex}[Taux équivalent sur une fraction de période]
+	On cherche le taux mensuel $t$ équivalent à un taux annuel de $12\,\%$ (soit un coefficient multiplicateur annuel de $1{,}12$).
+
+	Sur $12$ mois, on doit avoir $\pa{1 + \dfrac{t}{100}}^{12} = 1{,}12$, d'où :
+	\[
+		1 + \dfrac{t}{100} = 1{,}12^{\frac{1}{12}} \approx \np{1,009489} \iff \dfrac{t}{100} \approx \np{0,009489} \iff t \approx \np{0,9489}
+	\]
+
+	Le taux mensuel équivalent est donc d'environ $0{,}95\,\%$ par mois (et non $12\,\% \div 12 = 1\,\%$).
+\end{ex}
+
+\newpage
+
+\section{Récapitulatif}
+
+\begin{center}
+	\begin{tblr}{ colspec = {Q[l, m, 4.4cm] X[l, m]}, hlines, vlines, row{1} = {bg=bleu!15, font=\bfseries}, rowsep = 5pt }
+		Notion                                       & À retenir                                                                                                                                          \\
+		Fonction exponentielle de base $a$ ($a > 0$) & Définie par $x \mapsto a^x$ (prolonge la suite géométrique $n \mapsto a^n$).                                                                       \\
+		Valeurs particulières                        & $a^0 = 1$ ; $a^1 = a$ ; pour tout $x$, $a^x > 0$ ; la courbe passe par $\coordl{0}{1}$.                                                            \\
+		Exposant $\dfrac{1}{n}$ ($n \ge 1$)          & $\pa{a^{\frac{1}{n}}}^n = a$ ; en particulier $a^{\frac{1}{2}} = \sqrt{a}$. De plus, $x^n = a \iff x = a^{\frac{1}{n}}$ (pour $x > 0$).            \\
+		Règles de calcul                             & $a^x \times a^y = a^{x+y}$ \quad ; \quad $\dfrac{a^x}{a^y} = a^{x-y}$ \quad ; \quad $\pa{a^x}^y = a^{xy}$ \quad ; \quad $a^x \times b^x = (ab)^x$. \\
+		Sens de variation                            & Si $a > 1$ : strictement croissante. \quad Si $0 < a < 1$ : strictement décroissante.                                                              \\
+		Modèle à taux constant $t$                   & $V(x) = V_0 \times (1 + t)^x$ (croissance si $t > 0$, décroissance si $-1 < t < 0$).                                                               \\
+		Taux moyen sur $n$ périodes                  & $1 + t_m = \text{CM}^{\frac{1}{n}}$, soit $t_m = \text{CM}^{\frac{1}{n}} - 1$.                                                                     \\
+	\end{tblr}
+\end{center}
+
