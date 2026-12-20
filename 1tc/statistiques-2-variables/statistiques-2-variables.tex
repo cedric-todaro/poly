@@ -1,0 +1,518 @@
+\chapter{Statistiques à deux variables}
+
+\section{Deux caractères qualitatifs : le tableau croisé d'effectifs}
+
+\begin{definition}[Tableau croisé d'effectifs]
+	Un \textbf{tableau croisé d'effectifs} répartit une population selon deux caractères :
+	\begin{itemize}
+		\item une ligne par modalité du premier caractère ;
+		\item une colonne par modalité du second caractère ;
+		\item les totaux en marge (effectifs marginaux) et l'effectif total de la population dans la dernière case.
+	\end{itemize}
+
+	Pour comparer des sous-groupes de tailles différentes, on utilise des \textbf{fréquences} (proportions), obtenues en divisant l'effectif considéré par le total du sous-groupe étudié.
+\end{definition}
+
+\begin{ex}[Activités artistiques au lycée]
+	Dans un lycée, une enquête a été menée auprès des $420$ élèves de première concernant leur participation à des activités artistiques (théâtre, musique, arts plastiques\dots).
+
+	Le lycée compte $150$ élèves en première technologique, les autres étant en première générale.
+
+	L'étude a montré que $168$ élèves participent à une activité artistique, dont $54$ en filière technologique.
+
+	On complète le tableau croisé d'effectifs en inscrivant d'abord les données de l'énoncé, puis en calculant les valeurs manquantes par soustraction :
+	\begin{center}
+		\begin{tblr}{ colspec = {l *{3}{Q[c, m]}}, hlines, vlines, row{1} = {bg=bleu!15, font=\bfseries}, column{1} = {bg=bleu!10, font=\bfseries}, row{4} = {bg=gray!10}, column{4} = {bg=gray!10}, rowsep = 5pt, colsep = 10pt }
+			                    & $1^{\text{re}}$ technologique & $1^{\text{re}}$ générale & Total             \\
+			Activité artistique & $54$                          & $168 - 54 = 114$         & $168$             \\
+			Pas d'activité      & $150 - 54 = 96$               & $270 - 114 = 156$        & $420 - 168 = 252$ \\
+			Total               & $150$                         & $420 - 150 = 270$        & $420$             \\
+		\end{tblr}
+	\end{center}
+\end{ex}
+
+\begin{representation}
+	On peut représenter les données du tableau précédent à l'aide de diagrammes en barres empilées :
+	\begin{center}
+		\begin{tikzpicture}[x=1mm, y=1mm]
+			\begin{scope}[xshift=0mm]
+				\draw[->, thick] (0,0) -- (0,52);
+				\draw[thick] (0,0) -- (58,0);
+				\foreach \y/\lab in {0/0, 8/50, 16/100, 24/150, 32/200, 40/250, 48/300} {
+						\draw[very thin, gray!30] (0,\y) -- (56,\y);
+						\draw (0,\y) -- (-1.5,\y) node[left, font=\footnotesize] {$\lab$};
+					}
+				\fill[bleu] (8,0) rectangle (22,8.64);
+				\fill[orange] (8,8.64) rectangle (22,24);
+				\node[below, font=\footnotesize, align=center] at (15,-1) {$1^{\text{re}}$ techno.};
+				\fill[bleu] (34,0) rectangle (48,18.24);
+				\fill[orange] (34,18.24) rectangle (48,43.2);
+				\node[below, font=\footnotesize, align=center] at (41,-1) {$1^{\text{re}}$ générale};
+				\fill[bleu] (0,-13) rectangle (3,-10);
+				\node[right, font=\footnotesize] at (3,-11.5) {Activité artistique};
+				\fill[orange] (31,-13) rectangle (34,-10);
+				\node[right, font=\footnotesize] at (34,-11.5) {Pas d'activité};
+			\end{scope}
+
+			\begin{scope}[xshift=75mm]
+				\draw[->, thick] (0,0) -- (0,52);
+				\draw[thick] (0,0) -- (58,0);
+				\foreach \y/\lab in {0/0, 9.6/50, 19.2/100, 28.8/150, 38.4/200, 48/250} {
+						\draw[very thin, gray!30] (0,\y) -- (56,\y);
+						\draw (0,\y) -- (-1.5,\y) node[left, font=\footnotesize] {$\lab$};
+					}
+				\fill[bleu] (8,0) rectangle (22,10.368);
+				\fill[orange] (8,10.368) rectangle (22,32.256);
+				\node[below, font=\footnotesize, align=center] at (15,-1) {Activité artistique};
+				\fill[bleu] (34,0) rectangle (48,18.432);
+				\fill[orange] (34,18.432) rectangle (48,48.384);
+				\node[below, font=\footnotesize, align=center] at (41,-1) {Pas d'activité};
+				\fill[bleu] (0,-13) rectangle (3,-10);
+				\node[right, font=\footnotesize] at (3,-11.5) {$1^{\text{re}}$ techno.};
+				\fill[orange] (27,-13) rectangle (30,-10);
+				\node[right, font=\footnotesize] at (30,-11.5) {$1^{\text{re}}$ générale};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+\end{representation}
+
+\newpage
+
+\begin{ex}[Comparaison de fréquences]
+	On interroge les $400$ élèves d'un lycée sur leur lieu d'habitation et leur moyen de transport :
+	\begin{center}
+		\begin{tblr}{ colspec = {l *{4}{Q[c, m]}}, hlines, vlines, row{1} = {bg=bleu!15, font=\bfseries}, column{1} = {bg=bleu!10, font=\bfseries}, row{4} = {bg=gray!10}, column{5} = {bg=gray!10}, rowsep = 5pt, colsep = 10pt }
+			         & À pied ou à vélo & Bus   & Voiture & Total \\
+			Ville    & $120$            & $90$  & $40$    & $250$ \\
+			Campagne & $15$             & $90$  & $45$    & $150$ \\
+			Total    & $135$            & $180$ & $85$    & $400$ \\
+		\end{tblr}
+	\end{center}
+	\begin{itemize}
+		\item Sur l'ensemble du lycée, $\dfrac{135}{400} = 33{,}75\,\%$ des élèves viennent à pied ou à vélo.
+		\item Parmi les élèves habitant en ville, $\dfrac{120}{250} = 48\,\%$ viennent à pied ou à vélo, contre $\dfrac{15}{150} = 10\,\%$ parmi ceux habitant à la campagne.
+		\item Pour le bus, les effectifs sont identiques ($90$ élèves), mais les proportions sont très différentes :
+
+		      $\dfrac{90}{250} = 36\,\%$ en ville contre $\dfrac{90}{150} = 60\,\%$ à la campagne.
+	\end{itemize}
+\end{ex}
+
+\begin{rem}
+	Pour analyser un tableau croisé, il faut éviter de comparer des effectifs bruts issus de sous-groupes de tailles différentes et vérifier soigneusement par quel total on divise (identifier le sous-groupe de référence).
+\end{rem}
+
+\section{Deux caractères quantitatifs : nuage de points et point moyen}
+
+\begin{definition}[Nuage de points]
+	Soit une série statistique à $2$ variables donnée par les couples $\coordl{x_1}{y_1}$, $\coordl{x_2}{y_2}$, \dots, $\coordl{x_n}{y_n}$.
+
+	Dans un repère, l'ensemble des points $M_i$ de coordonnées $\coordl{x_i}{y_i}$ (pour $i$ allant de $1$ à $n$) est appelé le \textbf{nuage de points} associé à cette série.
+\end{definition}
+
+\begin{ex}[Nuage de points]
+	Un glacier relève, pendant $8$ jours d'été, la température maximale $x_i$ (en $^{\circ}\text{C}$) et le nombre de cornets vendus $y_i$ :
+	\begin{center}
+		\begin{tblr}{ colspec = {l *{8}{Q[c, m]}}, hlines, vlines, column{1} = {bg=bleu!10, font=\bfseries}, rowsep = 5pt, colsep = 9pt }
+			Température ($^{\circ}\text{C}$) $x_i$ & $18$  & $20$  & $22$  & $24$  & $26$  & $28$  & $30$  & $32$  \\
+			Cornets vendus $y_i$                   & $110$ & $130$ & $145$ & $170$ & $185$ & $200$ & $225$ & $245$ \\
+		\end{tblr}
+	\end{center}
+
+	On obtient une série statistique à deux variables composée des $8$ couples $\coordl{18}{110}$, $\coordl{20}{130}$, $\coordl{22}{145}$, $\coordl{24}{170}$, $\coordl{26}{185}$, $\coordl{28}{200}$, $\coordl{30}{225}$ et $\coordl{32}{245}$, représentée par le nuage de points ci-dessous :
+
+	\begin{center}
+		\begin{tikzpicture}[x=4mm, y=0.3mm, >=Stealth]
+			\draw[very thin, gray!30] (16,80) grid[xstep=2, ystep=20] (35,255);
+			\draw[->, thick] (15.5,80) -- (35,80) node[above right, font=\small] {$x$ ($^{\circ}\text{C}$)};
+			\draw[->, thick] (16,75) -- (16,268) node[right, font=\small] {$y$};
+			\foreach \x in {16,18,20,22,24,26,28,30,32,34} { \draw (\x,83) -- (\x,77) node[below, font=\footnotesize] {$\x$}; }
+			\foreach \y in {100,150,200,250} { \draw (16.2,\y) -- (15.8,\y) node[left, font=\footnotesize] {$\y$}; }
+			\foreach \x/\y in {18/110, 20/130, 22/145, 24/170, 26/185, 28/200, 30/225, 32/245} { \fill[bleu] (\x,\y) circle (2.2pt); }
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{ex}[Nuage de points]
+	Dans une maternité, on relève la taille (en cm) et le poids (en kg) à la naissance de $150$ nouveau-nés.
+
+	L'ensemble de ces couples forme le nuage de points ci-dessous :
+
+	\begin{center}
+		\begin{tikzpicture}[x=8mm, y=17mm, >=Stealth]
+			\draw[very thin, gray!30] (44,2) grid[xstep=1, ystep=0.5] (56,5);
+			\draw[->, thick] (44,2) -- (56.3,2) node[above right, font=\small] {Taille (cm)};
+			\draw[->, thick] (44,2) -- (44,5.15) node[right, font=\small] {Poids (kg)};
+			\foreach \x in {44,45,46,47,48,49,50,51,52,53,54,55,56} { \draw (\x,2.04) -- (\x,1.96) node[below, font=\footnotesize] {$\x$}; }
+			\foreach \y/\lab in {2/2, 2.5/2{,}5, 3/3, 3.5/3{,}5, 4/4, 4.5/4{,}5, 5/5} { \draw (44.08,\y) -- (43.92,\y) node[left, font=\footnotesize] {$\lab$}; }
+			\foreach \x/\y in {
+					49.7/3.29, 49.8/3.55, 49.7/2.92, 50.7/3.48, 49.5/3.33, 50.5/3.83, 51.4/3.73, 48.4/2.77, 50.5/3.88, 50.1/3.39,
+					51.1/3.24, 49.3/3.39, 51.8/3.74, 50.8/3.64, 51.6/3.45, 51.2/3.24, 44.5/2.1, 48.1/3.22, 51.4/3.37, 51.8/3.51,
+					49.8/3.28, 50.2/3.68, 51.3/3.79, 51.4/3.83, 48.7/2.91, 49.0/3.32, 49.5/3.94, 48.3/2.71, 51.6/4.15, 51.1/3.87,
+					53.0/4.03, 47.0/2.59, 52.0/3.44, 50.1/3.49, 49.3/3.46, 51.2/4.32, 51.3/3.52, 48.8/2.91, 52.0/3.68, 49.9/3.58,
+					48.5/2.98, 46.1/2.25, 48.8/3.25, 52.5/3.95, 50.5/3.57, 52.3/4.15, 50.6/3.24, 51.9/3.92, 52.6/3.96, 54.1/4.2,
+					53.3/4.17, 48.9/2.85, 49.7/3.73, 51.7/3.97, 45.0/2.5, 51.2/3.5, 48.7/3.11, 53.6/3.9, 49.1/3.58, 49.1/3.09,
+					50.2/3.1, 50.5/3.16, 51.9/3.81, 54.8/4.53, 52.9/3.67, 49.7/3.43, 53.7/3.74, 52.1/4.02, 53.2/4.31, 50.1/3.28,
+					47.4/2.88, 49.6/3.88, 48.7/3.21, 46.7/2.56, 50.5/3.75, 53.0/4.06, 47.7/3.01, 51.1/3.78, 48.5/3.39, 50.2/3.64,
+					52.7/4.16, 50.6/4.14, 50.5/3.43, 50.2/3.87, 50.2/3.6, 52.5/3.81, 46.4/2.69, 50.5/3.34, 51.8/3.97, 47.9/3.09,
+					49.6/2.89, 51.0/3.6, 48.4/3.2, 51.0/3.46, 50.8/3.87, 48.5/3.18, 50.0/4.04, 46.1/2.73, 49.4/3.23, 54.0/4.28,
+					54.7/4.31, 50.7/3.42, 48.5/3.1, 49.4/3.33, 45.6/2.99, 49.6/3.81, 47.9/3.02, 55.5/4.37, 46.9/2.56, 51.0/3.81,
+					52.7/3.92, 46.6/2.54, 52.6/4.1, 45.9/2.49, 52.9/4.64, 51.2/3.75, 47.4/2.59, 50.1/3.56, 51.2/3.53, 47.6/2.65,
+					47.6/3.05, 45.1/2.24, 50.9/4.03, 50.1/3.71, 49.2/3.01, 48.6/3.52, 52.1/4.0, 55.5/4.6, 51.3/3.77, 49.5/3.95,
+					53.2/3.7, 49.2/3.34, 51.6/3.38, 45.3/2.1, 49.9/3.34, 50.7/3.34, 47.4/2.27, 50.7/3.66, 52.1/4.08, 49.6/3.69,
+					49.7/3.15, 48.9/3.0, 45.5/2.44, 50.5/3.41, 48.5/3.17, 53.6/4.2, 48.9/3.0, 49.9/3.01, 49.7/3.36, 53.9/4.52
+				} { \fill[bleu, fill opacity=0.75] (\x,\y) circle (1.25pt); }
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{definition}[Point moyen]
+	Le point $G$ de coordonnées $\coordl{\overline{x}}{\overline{y}}$, où $\overline{x}$ et $\overline{y}$ sont les moyennes respectives des valeurs $x_i$ et $y_i$ :
+	\[
+		\overline{x} = \dfrac{x_1 + x_2 + \dots + x_n}{n} \qquad \text{et} \qquad \overline{y} = \dfrac{y_1 + y_2 + \dots + y_n}{n}
+	\]
+
+	\ldots est appelé le \textbf{point moyen} du nuage de points associé à la série.
+\end{definition}
+
+\begin{meth}[Représenter un nuage de points et placer son point moyen]
+	Le tableau suivant présente l'évolution du budget publicitaire et du chiffre d'affaires d'une société au cours des $6$ dernières années :
+	\begin{center}
+		\begin{tblr}{ colspec = {l *{6}{Q[c, m]}}, hlines, vlines, column{1} = {bg=bleu!10, font=\bfseries}, rowsep = 5pt, colsep = 10pt }
+			Budget publicitaire (en milliers d'euros) $x_i$ & $8$  & $10$ & $12$ & $14$ & $16$ & $18$ \\
+			Chiffre d'affaires (en milliers d'euros) $y_i$  & $40$ & $55$ & $55$ & $70$ & $75$ & $95$ \\
+		\end{tblr}
+	\end{center}
+	\begin{enumerate}
+		\item Dans un repère, représenter le nuage de points $\coordl{x_i}{y_i}$.
+		\item Déterminer les coordonnées du point moyen $G$ et le placer dans le repère.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item On place dans le repère les six points $\coordl{8}{40}$, $\coordl{10}{55}$, $\coordl{12}{55}$, $\coordl{14}{70}$, $\coordl{16}{75}$ et $\coordl{18}{95}$.
+			\item On calcule les moyennes des abscisses et des ordonnées :
+			      \[
+				      \overline{x} = \dfrac{8 + 10 + 12 + 14 + 16 + 18}{6} = \dfrac{78}{6} = 13\qquad\text{et}\qquad \overline{y} = \dfrac{40 + 55 + 55 + 70 + 75 + 95}{6} = \dfrac{390}{6} = 65
+			      \]
+
+			      Le point moyen a donc pour coordonnées $G\coordl{13}{65}$.
+		\end{enumerate}
+
+		\begin{center}
+			\begin{tikzpicture}[x=5mm, y=0.5mm, >=Stealth]
+				\draw[very thin, gray!30] (6,20) grid[xstep=2, ystep=10] (21,105);
+				\draw[->, thick] (6,20) -- (21.2,20) node[above, font=\small] {$x$};
+				\draw[->, thick] (6,20) -- (6,110) node[left, font=\small] {$y$};
+				\foreach \x in {6,8,...,20} { \draw (\x,20) -- (\x,18) node[below, thick, font=\footnotesize] {$\x$}; }
+				\foreach \y in {20,40,60,80,100} { \draw (6,\y) -- (5.8,\y) node[left, thick, font=\footnotesize] {$\y$}; }
+				\foreach \x/\y in {8/40, 10/55, 12/55, 14/70, 16/75, 18/95} { \fill[bleu] (\x,\y) circle (1.5pt); }
+				\fill[rouge] (13,65) circle (2pt) node[above left, font=\small\bfseries, text=rouge, fill=white] {$G$};
+			\end{tikzpicture}
+		\end{center}
+	\end{correction}
+\end{meth}
+
+\section{Ajustement affine}
+
+\subsection{Interpolation et extrapolation}
+
+\begin{definition}[Interpolation et extrapolation]
+	L'interpolation et l'extrapolation consistent à estimer une valeur inconnue d'une série statistique à deux variables à partir d'un modèle :
+	\begin{itemize}
+		\item pour une \textbf{interpolation}, l'estimation est réalisée \textbf{à l'intérieur} du domaine d'étude fourni par les valeurs de la série ;
+		\item pour une \textbf{extrapolation}, l'estimation est réalisée \textbf{en dehors} du domaine d'étude.
+	\end{itemize}
+\end{definition}
+
+\begin{rem}
+	L'extrapolation doit toujours être interprétée avec prudence : en dehors du domaine d'étude, rien ne garantit que la tendance observée se poursuive.
+\end{rem}
+
+\subsection{Droite d'ajustement}
+
+\begin{definition}[Droite d'ajustement]
+	Lorsque les points d'un nuage sont sensiblement alignés (forme allongée), on peut construire une droite, appelée \textbf{droite d'ajustement} (ou droite de régression), passant \og au plus près\fg{} de ces points.
+\end{definition}
+
+\subsection{Ajustement \og au jugé\fg{}}
+
+Sans technique particulière, on trace à la règle une droite passant \og au plus près\fg{} des points du nuage, en laissant à peu près autant de points de chaque côté (et éventuellement en passant par le point moyen $G$).
+
+Cette méthode est rapide mais dépend de l'appréciation de chacun.
+
+\subsection{Méthode des points moyens (droite de Mayer)}
+
+Cette méthode consiste à ranger la série selon les valeurs croissantes de $x$, à la partager en deux moitiés, à calculer le point moyen $G_1$ de la première moitié et le point moyen $G_2$ de la seconde moitié, puis à prendre la droite $(G_1 G_2)$ comme droite d'ajustement.
+
+\begin{meth}[Déterminer une droite d'ajustement par la méthode des points moyens]
+	Un atelier relève la durée totale de production $y_i$ (en minutes, incluant le réglage de la machine) en fonction du nombre $x_i$ de pièces fabriquées dans un lot :
+	\begin{center}
+		\begin{tblr}{ colspec = {l *{6}{Q[c, m]}}, hlines, vlines, column{1} = {bg=bleu!10, font=\bfseries}, rowsep = 5pt, colsep = 10pt }
+			Nombre de pièces $x_i$ & $10$ & $20$ & $30$ & $40$ & $50$  & $60$  \\
+			Durée (min) $y_i$      & $43$ & $57$ & $80$ & $96$ & $124$ & $140$ \\
+		\end{tblr}
+	\end{center}
+	Soit $G_1$ le point moyen des trois premiers points et $G_2$ celui des trois derniers.
+	\begin{enumerate}
+		\item Calculer les coordonnées de $G_1$ et $G_2$, puis tracer la droite $(G_1 G_2)$.
+		\item À l'aide du graphique :
+		      \begin{enumerate}
+			      \item estimer la durée de production pour un lot de $70$ pièces ;
+			      \item estimer le nombre de pièces que l'on peut fabriquer en $180$ minutes ($3$~heures) ;
+			      \item préciser s'il s'agit d'interpolations ou d'extrapolations.
+		      \end{enumerate}
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item On calcule les coordonnées de $G_1$ et $G_2$ :
+			      \[
+				      \overline{x_1} = \dfrac{10 + 20 + 30}{3} = 20 \qquad \text{et} \qquad \overline{y_1} = \dfrac{43 + 57 + 80}{3} = \dfrac{180}{3} = 60
+			      \]
+			      donc $G_1\coordl{20}{60}$.
+
+			      De même :
+			      \[
+				      \overline{x_2} = \dfrac{40 + 50 + 60}{3} = 50 \qquad \text{et} \qquad \overline{y_2} = \dfrac{96 + 124 + 140}{3} = \dfrac{360}{3} = 120
+			      \]
+			      donc $G_2\coordl{50}{120}$.
+
+			      \begin{center}
+				      \begin{tikzpicture}[x=1.2mm, y=0.38mm, >=Stealth]
+					      \draw[very thin, gray!30] (0,0) grid[xstep=10, ystep=20] (92,195);
+					      \draw[->, thick] (-2,0) -- (93,0) node[above, font=\small] {$x$};
+					      \draw[->, thick] (0,-5) -- (0,202) node[right, font=\small] {$y$};
+					      \foreach \x in {0,10,20,30,40,50,60,70,80,90} { \draw (\x,0) -- (\x,-2.5) node[below, font=\footnotesize] {$\x$}; }
+					      \foreach \y in {20,40,60,80,100,120,140,160,180} { \draw (0,\y) -- (-1.2,\y) node[left, font=\footnotesize] {$\y$}; }
+					      % \begin{scope}
+					      % \clip (0,0) rectangle (90,195);
+					      \draw[thick, rouge, domain=0:86, samples=2] plot (\x, {2*\x + 20});
+					      % \end{scope}
+					      \foreach \x/\y in {10/43, 20/57, 30/80, 40/96, 50/124, 60/140} { \fill[bleu] (\x,\y) circle (1.8pt); }
+					      \node[black, font=\LARGE] at (20,60) {$\times$};
+					      \node[above left, font=\small\bfseries, text=black] at (20,60) {$G_1$};
+					      \node[black, font=\LARGE] at (50,120) {$\times$};
+					      \node[below right, font=\small\bfseries, text=black] at (50,120) {$G_2$};
+					      \draw[dashed, ->, thick, vert] (70,0) -- (70,160);
+					      \draw[dashed, ->, thick, vert] (70,160) -- (0,160);
+					      \draw[dashed, ->, thick, bleu] (0,180) -- (80,180);
+					      \draw[dashed, ->, thick, bleu] (80,180) -- (80,0);
+				      \end{tikzpicture}
+			      \end{center}
+
+			\item Par lecture graphique sur la droite $(G_1 G_2)$ :
+			      \begin{enumerate}
+				      \item pour un lot de $70$ pièces ($x = 70$), on lit une durée d'environ $160$ minutes ($y = 160$) ;
+				      \item pour une durée de $180$ minutes ($y = 180$), on lit un lot d'environ $80$ pièces ($x = 80$) ;
+				      \item ces lectures sont effectuées en dehors du domaine d'étude : il s'agit donc d'\textbf{extrapolations}.
+			      \end{enumerate}
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\begin{remarque}
+	On peut également déterminer l'équation réduite $y = ax + b$ de la droite $(G_1 G_2)$ par le calcul à partir des coordonnées de $G_1\coordl{20}{60}$ et $G_2\coordl{50}{120}$ :
+	\begin{itemize}
+		\item \textbf{Coefficient directeur $a$ :}
+		      \[
+			      a = \dfrac{y_{G_2} - y_{G_1}}{x_{G_2} - x_{G_1}} = \dfrac{120 - 60}{50 - 20} = \dfrac{60}{30} = 2.
+		      \]
+		\item \textbf{Ordonnée à l'origine $b$ :}
+
+		      Le point $G_1\coordl{20}{60}$ appartient à la droite, donc :
+
+		      \[
+			      \def\arraystretch{1.4}
+			      \begin{array}{rlcll}
+				           & y_{G_1} & = & ax_{G_1} + b    &      \\
+				      \iff & 60      & = & 2 \times 20 + b &      \\
+				      \iff & 60      & = & 40 + b          &      \\
+				      \iff & b       & = & 60 - 40         & = 20
+			      \end{array}
+		      \]
+	\end{itemize}
+
+	La droite $(G_1 G_2)$ a donc pour équation $y = 2x + 20$.
+
+	On peut interpréter $b = 20$ comme le temps de réglage initial de la machine (environ $20$ minutes).
+
+	On retrouve les estimations graphiques par le calcul :
+
+	\begin{itemize}
+		\item Pour $x = 70$, on obtient $y = 2 \times 70 + 20 = 160$ ;
+		\item Pour $y = 180$, on résout $2x + 20 = 180$, d'où $x = 80$.
+	\end{itemize}
+\end{remarque}
+
+\subsection{Méthode des moindres carrés}
+
+\begin{definition}[Droite des moindres carrés]
+	La méthode des \textbf{moindres carrés} consiste à ajuster le nuage par une droite d'équation $y = ax + b$ qui passe \og au plus près\fg{} des points.
+
+	On choisit pour cela les réels $a$ et $b$ de façon à rendre minimale la somme des carrés des écarts verticaux entre les points $M_i\coordl{x_i}{y_i}$ du nuage et les points $P_i\coordl{x_i}{ax_i + b}$ de la droite :
+
+	\[
+		M_1 P_1^2 + \dots + M_n P_n^2 = \pa{y_1 - (ax_1 + b)}^2 + \dots + \pa{y_n - (ax_n + b)}^2 \text{ minimale.}
+	\]
+
+	\begin{center}
+		\begin{tikzpicture}[x=13mm, y=10mm, >=Stealth]
+			\draw[->, thick] (-0.5,0) -- (6.2,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,-0.4) -- (0,5.2) node[left, font=\small] {$y$};
+			\draw[very thick, bleu] (-0.3,0.62) -- (5.8,4.28) node[right, font=\small\bfseries, text=bleu] {$y = ax + b$};
+			\draw[very thick, vert] (1,1.4) -- (1,2.0);
+			\draw[very thick, vert] (2.2,2.12) -- (2.2,1.5);
+			\draw[very thick, vert] (3.5,2.9) -- (3.5,4.1);
+			\draw[very thick, vert] (4.8,3.68) -- (4.8,3.1);
+			\draw[dashed, gray] (3.5,0) -- (3.5,2.9);
+			\draw[dashed, gray] (0,2.9) -- (3.5,2.9);
+			\draw[dashed, gray] (0,4.1) -- (3.5,4.1);
+			\draw (3.5,0.08) -- (3.5,-0.08) node[below, font=\small] {$x_i$};
+			\draw (0.06,2.9) -- (-0.06,2.9) node[left, font=\small] {$ax_i + b$};
+			\draw (0.06,4.1) -- (-0.06,4.1) node[left, font=\small] {$y_i$};
+			\foreach \x/\y in {1/2.0, 2.2/1.5, 3.5/4.1, 4.8/3.1} { \fill[rouge] (\x,\y) circle (2.2pt); }
+			\foreach \x/\y in {1/1.4, 2.2/2.12, 3.5/2.9, 4.8/3.68} { \fill[bleu] (\x,\y) circle (2pt); }
+			\node[above left, font=\small\bfseries, text=rouge] at (3.5,4.1) {$M_i$};
+			\node[below right, font=\small\bfseries, text=bleu] at (3.5,2.9) {$P_i$};
+			\draw[<-, thick] (3.58,3.5) -- (4.6,4.8) node[right, font=\small] {$y_i - (ax_i + b)$};
+		\end{tikzpicture}
+	\end{center}
+
+	Cette droite est appelée \textbf{droite d'ajustement de $y$ en $x$} par la méthode des moindres carrés.
+
+	Elle passe par le point moyen $G\coordl{\overline{x}}{\overline{y}}$.
+\end{definition}
+
+\begin{remarque}
+	Élever chaque écart $y_i - (ax_i + b)$ au carré permet d'obtenir un nombre toujours positif : un point situé sous la droite (écart négatif) compte donc bien comme une erreur au même titre qu'un point situé au-dessus (écart positif), sans compensation entre signes opposés.
+
+	L'idée est ainsi de minimiser la taille globale des écarts (leur \og grandeur absolue\fg{}), tout en pénalisant davantage les points très éloignés.
+\end{remarque}
+
+\begin{meth}[Déterminer une droite d'ajustement à la calculatrice]
+	On considère la série statistique à deux variables suivante :
+	\begin{center}
+		\begin{tblr}{ colspec = {l *{8}{Q[c, m]}}, hlines, vlines, column{1} = {bg=bleu!10, font=\bfseries}, rowsep = 5pt, colsep = 9pt }
+			$x_i$ & $5$  & $10$ & $15$ & $20$ & $25$ & $30$ & $35$ & $40$ \\
+			$y_i$ & $13$ & $23$ & $34$ & $44$ & $50$ & $65$ & $75$ & $90$ \\
+		\end{tblr}
+	\end{center}
+	\begin{enumerate}
+		\item À l'aide de la calculatrice, déterminer une équation de la droite d'ajustement de $y$ en $x$ par la méthode des moindres carrés (coefficients arrondis au dixième).
+		\item Représenter le nuage de points et cette droite d'ajustement.
+		\item Estimer graphiquement puis par le calcul la valeur de $x$ pour $y = 70$.
+
+		      S'agit-il d'une interpolation ou d'une extrapolation ?
+	\end{enumerate}
+
+	\newpage
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item Toutes les calculatrices graphiques disposent d'un menu dédié aux statistiques à deux variables ou aux régressions permettant d'obtenir directement les coefficients $a$ et $b$ de la droite d'ajustement.
+
+			      Après avoir saisi les valeurs de $x_i$ dans la première liste et celles de $y_i$ dans la seconde, on suit la procédure correspondant à sa calculatrice :
+
+			      \ms
+
+			      \begin{tblr}{ width = \linewidth, colspec = {Q[l, m, font=\bfseries] X[l, m] X[l, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 8pt }
+				      Calculatrice & Saisie des données                                                                          & Calcul de la régression ($ax+b$)                                                                                          \\
+				      TI           & Touche \textsc{Stats} $\to$ \textsc{Édite} (\texttt{L1} et \texttt{L2})                     & \textsc{Stats} $\to$ \textsc{Calc} $\to$ \textsc{RegLin(ax+b)} sur \texttt{L1,L2}                                         \\
+				      Casio        & Menu \textsc{Stat} (\texttt{List1} et \texttt{List2})                                       & \textsc{Calc} $\to$ \textsc{Set} (\texttt{List1}, \texttt{List2}), puis \textsc{Reg} $\to$ \textsc{X} $\to$ \textsc{ax+b} \\
+				      NumWorks     & Application \textsc{Régressions} $\to$ onglet \textsc{Données} (\texttt{X1} et \texttt{Y1}) & Onglet \textsc{Graphique} $\to$ \textsc{Régression} (ou \textsc{OK}) $\to$ \textsc{Linéaire}                              \\
+			      \end{tblr}
+
+			      \ms
+
+			      La calculatrice affiche $a \approx 2{,}138$ et $b \approx 1{,}143$.
+
+			      En arrondissant au dixième, une équation de la droite d'ajustement est :
+			      \[
+				      y = 2{,}1x + 1{,}1
+			      \]
+
+			\item Pour tracer la droite, on calcule les coordonnées de deux de ses points bien espacés :
+			      \begin{center}
+				      \begin{tblr}{ colspec = {Q[c, m] Q[c, m] Q[c, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 5pt, colsep = 12pt }
+					      $x$  & Calcul de $y = 2{,}1x + 1{,}1$     & Point de la droite    \\
+					      $7$  & $2{,}1 \times 7 + 1{,}1 = 15{,}8$  & $\coordl{7}{15{,}8}$  \\
+					      $37$ & $2{,}1 \times 37 + 1{,}1 = 78{,}8$ & $\coordl{37}{78{,}8}$ \\
+				      \end{tblr}
+			      \end{center}
+
+			      \begin{center}
+				      \begin{tikzpicture}[x=2.2mm, y=0.6mm, >=Stealth]
+					      \draw[very thin, gray!30] (0,0) grid[xstep=5, ystep=10] (42.5,95);
+					      \draw[->, thick] (-1.5,0) -- (42.5,0) node[above, font=\small] {$x$};
+					      \draw[->, thick] (0,-4) -- (0,100) node[left, font=\small] {$y$};
+					      \foreach \x in {0,5,10,15,20,25,30,35,40} { \draw (\x,1.8) -- (\x,-1.8) node[below, font=\footnotesize] {$\x$}; }
+					      \foreach \y in {20,40,60,80} { \draw (0.6,\y) -- (-0.6,\y) node[left, font=\footnotesize] {$\y$}; }
+					      \draw[thick, rouge, domain=0:42.5, samples=2] plot (\x, {2.1*\x + 1.1});
+					      \foreach \x/\y in {5/13, 10/23, 15/34, 20/44, 25/50, 30/65, 35/75, 40/90} { \fill[bleu] (\x,\y) circle (1.5pt); }
+					      \foreach \x/\y in {7/15.8, 37/78.8} { \node[black, font=\Large] at (\x,\y) {$+$}; }
+					      \draw[dashed, ->, thick, vert] (0,70) node[left, font=\footnotesize\bfseries, text=vert] {$70$} -- (32.81,70);
+					      \draw[dashed, ->, thick, vert] (32.81,70) -- (32.81,0);
+				      \end{tikzpicture}
+			      \end{center}
+
+			\item \begin{itemize}
+				      \item \textbf{Graphiquement :} pour $y = 70$, on lit $x \approx 33$.
+				      \item \textbf{Par le calcul :} on résout l'équation $2{,}1x + 1{,}1 = 70$ :
+				            \[
+					            \def\arraystretch{1.4}
+					            \begin{array}{rlcll}
+						                 & 2{,}1x + 1{,}1 & = & 70                    &                 \\
+						            \iff & 2{,}1x         & = & 70 - 1{,}1            & = 68{,}9        \\
+						            \iff & x              & = & \dfrac{68{,}9}{2{,}1} & \approx  32{,}8
+					            \end{array}
+				            \]
+
+				            La valeur $y = 70$ étant comprise dans l'intervalle d'étude $\intff{13}{90}$, il s'agit d'une \textbf{interpolation}.
+			      \end{itemize}
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\subsection{Corrélation et causalité}
+
+Deux variables quantitatives $x$ et $y$ peuvent présenter une forte \textbf{corrélation} (leurs variations sont liées, par exemple un ajustement affine semble pertinent) sans qu'il y ait pour autant un lien de \textbf{causalité} (la variation de $x$ ne provoque pas mécaniquement celle de $y$).
+
+\begin{attention}
+	Une corrélation statistique (même très nette) ne suffit jamais à prouver une causalité. Elle peut provenir :
+	\begin{itemize}
+		\item d'une \textbf{coïncidence} sur l'échantillon étudié ;
+		\item d'un \textbf{tiers facteur} (variable cachée) qui influence simultanément $x$ et $y$ ;
+		\item d'une \textbf{inversion du sens} de la relation.
+	\end{itemize}
+\end{attention}
+
+\begin{ex}[Corrélation sans causalité]
+	Sur des relevés estivaux, le nombre de glaces vendues et le nombre de noyades varient dans le même sens : cela ne signifie pas que manger des glaces provoque des noyades, mais que la chaleur extérieure influence simultanément ces deux grandeurs.
+\end{ex}
+
+\begin{remarque}
+	L'ajustement affine (par points moyens ou par moindres carrés) reste donc un outil de modélisation et de prévision à utiliser avec esprit critique, en vérifiant toujours la pertinence du contexte avant d'extrapoler.
+\end{remarque}
+
+\section{Récapitulatif}
+
+\begin{center}
+	\begin{tblr}{
+			width = \linewidth,
+			colspec = {Q[l, m, font=\bfseries] X[l, m] X[l, m]},
+			hlines,
+			vlines,
+			row{1} = {bg=bleu!10, font=\bfseries},
+			rowsep = 6pt,
+			colsep = 8pt
+		}
+		Partie                        & Notions clés                                                                                   & Résultats / méthodes à retenir                                                                                                 \\
+		Fonctions du second degré     & Formes $ax^2 + bx + c$, $a(x-\alpha)^2 + \beta$, forme factorisée ; parabole et sommet         & Signe de $a$ pour les variations ; résolution de $x^2 = k$ ; tableaux de signes et lectures graphiques                         \\
+		Fonctions exponentielles      & Suites/fonctions de base $a > 0$ ($x \mapsto a^x$) ; taux d'évolution moyen et taux équivalent & Croissante si $a > 1$, décroissante si $0 < a < 1$ ; modélisation de croissances ou décroissances répétées                     \\
+		Statistiques à deux variables & Nuage de points, point moyen $G$, interpolation / extrapolation, corrélation et causalité      & Droite de Mayer $(G_1 G_2)$, droite des moindres carrés à la calculatrice (TI, Casio, NumWorks), vigilance sur l'extrapolation \\
+	\end{tblr}
+\end{center}
+
