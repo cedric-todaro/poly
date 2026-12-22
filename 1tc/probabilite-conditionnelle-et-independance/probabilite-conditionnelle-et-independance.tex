@@ -1,0 +1,994 @@
+\chapter{Probabilités conditionnelles et indépendance}
+
+\section{Probabilités conditionnelles}
+
+\subsection{Définition et premières propriétés}
+
+\begin{definition}[Probabilité conditionnelle]
+	Soit $A$ et $B$ deux événements d'une expérience aléatoire tels que $\p{A} \ne 0$.
+
+	On appelle \textbf{probabilité conditionnelle de $B$ sachant $A$}, la probabilité que l'événement $B$ se réalise sachant que l'événement $A$ est déjà réalisé.
+
+	On la note $\pc{A}{B}$.
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, lbl/.style={font=\small, align=center}]
+			\node[inner sep=2pt] (P) at (0,0) {\scalebox{2}{$\pc{A}{B}$}};
+			\draw[->, thick] (-2.3,-1.25) node[lbl, left] {Événement conditionnant\\\textbf{\og sachant $A$\fg{}}} .. controls (-1.1,-1.35) and (-0.45,-1.05) .. (-0.36,-0.55);
+			\draw[->, thick] (2.3,1.15) node[lbl, right] {Événement étudié ($B$)} .. controls (1.35,1.25) and (0.85,0.95) .. (0.63,0.52);
+		\end{tikzpicture}
+	\end{center}
+\end{definition}
+
+\begin{exemple}[Approche intuitive]
+	On tire une carte au hasard dans un jeu de $32$ cartes.
+
+	On considère les événements :
+	\begin{itemize}
+		\item $A$ : \og La carte tirée est un pique \fg{} (il y en a $8$) ;
+		\item $B$ : \og La carte tirée est un roi \fg{} (il y en a $4$).
+	\end{itemize}
+	La probabilité d'obtenir un roi \textbf{sachant} qu'on a tiré un pique se note $\pc{A}{B}$.
+
+	Puisqu'on sait que la carte est un pique, on restreint notre étude aux $8$ piques du jeu : parmi eux, un seul est un roi.
+
+	On a donc :
+	\[
+		\pc{A}{B} = \dfrac{1}{8}.
+	\]
+\end{exemple}
+
+\begin{remarque}[Notion de cardinal]
+	Dans un univers fini $\Omega$, le \textbf{cardinal} d'un événement (noté $\card{E}$) correspond au nombre d'issues qui réalisent cet événement :
+	\begin{itemize}
+		\item $\card{\Omega}$ est le nombre total d'issues possibles ;
+		\item $\card{A}$ est le nombre d'issues réalisant $A$ ;
+		\item $\card{B}$ est le nombre d'issues réalisant $B$ ;
+		\item $\card{A \cap B}$ est le nombre d'issues réalisant à la fois $A$ et $B$.
+	\end{itemize}
+\end{remarque}
+
+\begin{propriete}[Calcul avec des cardinaux en situation d'équiprobabilité]
+	Lorsque toutes les issues ont la même probabilité (situation d'\textbf{équiprobabilité}), avec $\card{A} \ne 0$ :
+	\[
+		\p{A} = \dfrac{\card{A}}{\card{\Omega}}, \qquad
+		\p{B} = \dfrac{\card{B}}{\card{\Omega}}, \qquad
+		\p{A \cap B} = \dfrac{\card{A \cap B}}{\card{\Omega}}
+	\]
+
+	\ldots et la probabilité conditionnelle de $B$ sachant $A$ s'écrit :
+	\[
+		\pc{A}{B} = \dfrac{\card{A \cap B}}{\card{A}}.
+	\]
+\end{propriete}
+
+\begin{remarque}
+	Comme pour les probabilités simples, pour tous événements $A$ et $B$ tels que $\p{A} \ne 0$, on a :
+	\[
+		0 \le \pc{A}{B} \le 1.
+	\]
+
+	Calculer $\pc{A}{B}$ revient à restreindre l'univers de référence aux issues réalisant $A$ (on regarde \og parmi $A$ \fg{}).
+\end{remarque}
+
+\begin{prop}[Probabilité de l'événement contraire sachant $A$]
+	Soit $A$ et $B$ deux événements tels que $\p{A} \ne 0$.
+
+	On a :
+	\[
+		\pc{A}{\bar{B}} = 1 - \pc{A}{B}.
+	\]
+\end{prop}
+
+\begin{attention}
+	Il ne faut pas confondre $\pc{A}{B}$ et $\pc{B}{A}$ : l'événement en indice est toujours celui que l'on sait réalisé (le sous-groupe de référence).
+\end{attention}
+
+\subsection{Méthodes de calcul}
+
+\begin{meth}[Calculer une probabilité conditionnelle à l'aide d'un tableau croisé]
+	Un laboratoire pharmaceutique a réalisé des tests sur $\np{800}$ patients atteints d'une maladie.
+
+	Certains sont traités avec le médicament A, d'autres avec le médicament B.
+
+	Le tableau suivant présente les résultats de l'étude :
+	\begin{center}
+		\begin{tblr}{ colspec = {l Q[c, m] Q[c, m] Q[c, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, column{1} = {bg=bleu!10, font=\bfseries}, rowsep = 5pt, colsep = 12pt }
+			          & Médicament A & Médicament B & Total \\
+			Guéri     & $383$        & $291$        & $674$ \\
+			Non guéri & $72$         & $54$         & $126$ \\
+			Total     & $455$        & $345$        & $800$ \\
+		\end{tblr}
+	\end{center}
+
+	On choisit au hasard un patient et on considère les événements suivants :
+	\begin{itemize}
+		\item $A$ : \og Le patient a pris le médicament A. \fg{}
+		\item $G$ : \og Le patient est guéri. \fg{}
+	\end{itemize}
+
+	\begin{enumerate}
+		\item Calculer :
+		      \begin{multicols}{4}
+			      \begin{enumerate}
+				      \item $\p{A}$
+				      \item $\p{G}$
+				      \item $\p{G \cap A}$
+				      \item $\p{\bar{G} \cap A}$
+			      \end{enumerate}
+		      \end{multicols}
+		\item \begin{enumerate}
+			      \item On choisit au hasard un patient guéri.
+
+			            Calculer la probabilité qu'il ait pris le médicament A sachant qu'il est guéri.
+			      \item On choisit au hasard un patient traité par le médicament B.
+
+			            Calculer la probabilité qu'il soit guéri sachant qu'il a pris le médicament B.
+		      \end{enumerate}
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item L'effectif total est de $\np{800}$ patients :
+			      \begin{multicols}{2}
+				      \begin{enumerate}[itemsep=2mm]
+					      \item $\p{A} = \dfrac{455}{800} \approx 0{,}57 = 57\,\%$.
+					      \item $\p{G} = \dfrac{674}{800} \approx 0{,}84 = 84\,\%$.
+					      \item $\p{G \cap A} = \dfrac{383}{800} \approx 0{,}48 = 48\,\%$.
+					      \item $\p{\bar{G} \cap A} = \dfrac{72}{800} \approx 0{,}09 = 9\,\%$.
+				      \end{enumerate}
+			      \end{multicols}
+			\item \begin{enumerate}
+				      \item On cherche $\pc{G}{A}$.
+
+				            On ne regarde que la ligne des patients guéris (soit $\card{G} = 674$ patients) :
+				            \[
+					            \pc{G}{A} = \dfrac{\card{G \cap A}}{\card{G}} = \dfrac{383}{674} \approx 0{,}57 = 57\,\%.
+				            \]
+				      \item On cherche $\pc{\bar{A}}{G}$.
+
+				            On ne regarde que la colonne du médicament B (soit $\card{\bar{A}} = 345$ patients) :
+				            \[
+					            \pc{\bar{A}}{G} = \dfrac{\card{\bar{A} \cap G}}{\card{\bar{A}}} = \dfrac{291}{345} \approx 0{,}84 = 84\,\%.
+				            \]
+			      \end{enumerate}
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\begin{exemple}[Théâtre et CDI]
+	Dans un lycée, on interroge $400$ élèves sur leur participation à l'atelier théâtre ($T$) et sur leur utilisation régulière du CDI ($C$).
+
+	\begin{center}
+		\begin{tblr}{ colspec = {lccc}, hlines, vlines, row{1} = {font=\bfseries, bg=gray!12}, column{1} = {font=\bfseries}, cells = {halign=c, valign=m} }
+			          & $C$   & $\bar{C}$ & Total \\
+			$T$       & $48$  & $32$      & $80$  \\
+			$\bar{T}$ & $152$ & $168$     & $320$ \\
+			Total     & $200$ & $200$     & $400$
+		\end{tblr}
+	\end{center}
+
+	On choisit un élève au hasard (équiprobabilité).
+	\begin{itemize}
+		\item Probabilité globale et probabilité d'une intersection :
+		      \[
+			      \p{T} = \dfrac{80}{400} = 0{,}2, \qquad
+			      \p{C} = \dfrac{200}{400} = 0{,}5, \qquad
+			      \p{T \cap C} = \dfrac{\card{T \cap C}}{\card{\Omega}} = \dfrac{48}{400} = 0{,}12.
+		      \]
+		      \emph{Signification :}
+		      \begin{itemize}
+			      \item La probabilité qu'un élève choisi au hasard participe à l'atelier théâtre est de $0{,}2$ (soit $20\,\%$) ;
+			      \item celle qu'il utilise régulièrement le CDI est de $0{,}5$ (soit $50\,\%$) ;
+			      \item celle qu'il fasse les deux en même temps est de $0{,}12$ (soit $12\,\%$).
+		      \end{itemize}
+
+		\item Probabilité conditionnelle par restriction à l'ensemble $T$ :
+		      \[
+			      \pc{T}{C} = \dfrac{\card{T \cap C}}{\card{T}} = \dfrac{48}{80} = 0{,}6.
+		      \]
+		      \emph{Signification :} Parmi les élèves participant à l'atelier théâtre, la probabilité d'utiliser régulièrement le CDI est de $0{,}6$ (soit $60\,\%$).
+
+		\item Probabilité conditionnelle par restriction à l'ensemble $C$ :
+		      \[
+			      \pc{C}{T} = \dfrac{\card{C \cap T}}{\card{C}} = \dfrac{48}{200} = 0{,}24.
+		      \]
+		      \emph{Signification :} Parmi les élèves utilisant régulièrement le CDI, la probabilité de participer à l'atelier théâtre est de $0{,}24$ (soit $24\,\%$).
+	\end{itemize}
+\end{exemple}
+
+\begin{rem}
+	Dans ce cas, on a $\pc{T}{C} \ne \pc{C}{T}$ : l'ordre des événements compte.
+\end{rem}
+
+\begin{prop}[Formule des probabilités conditionnelles]
+	Soit $A$ et $B$ deux événements tels que $\p{A} \ne 0$.
+
+	On a :
+	\[
+		\pc{A}{B} = \dfrac{\p{A \cap B}}{\p{A}}.
+	\]
+
+	On en déduit également la formule de l'intersection :
+	\[
+		\p{A \cap B} = \p{A} \times \pc{A}{B}.
+	\]
+\end{prop}
+
+\begin{ex}[Le festival]
+	On interroge $500$ spectateurs d'un festival :
+	\begin{itemize}
+		\item $200$ ont moins de $25$ ans ($J$) ;
+		\item $150$ sont venus en train ($T$), dont $90$ jeunes.
+	\end{itemize}
+
+	On choisit un spectateur au hasard.
+	\begin{center}
+		\begin{tblr}{ colspec = {l Q[c, m] Q[c, m] Q[c, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, column{1} = {bg=bleu!10, font=\bfseries}, rowsep = 5pt, colsep = 12pt }
+			                      & Train ($T$) & Autre & Total \\
+			Moins de 25 ans ($J$) & $90$        & $110$ & $200$ \\
+			25 ans et plus        & $60$        & $240$ & $300$ \\
+			Total                 & $150$       & $350$ & $500$ \\
+		\end{tblr}
+	\end{center}
+
+	On obtient :
+	\begin{itemize}
+		\item $\p{T} = \dfrac{150}{500} = 0{,}3$ et $\p{J \cap T} = \dfrac{90}{500} = 0{,}18$ ;
+		\item $\pc{J}{T} = \dfrac{\card{J \cap T}}{\card{J}} = \dfrac{90}{200} = 0{,}45$ : parmi les jeunes, $45\,\%$ sont venus en train ;
+		\item $\pc{T}{J} = \dfrac{\card{T \cap J}}{\card{T}} = \dfrac{90}{150} = 0{,}6$ : parmi ceux venus en train, $60\,\%$ sont jeunes.
+	\end{itemize}
+
+	On vérifie bien avec la formule : $\pc{J}{T} = \dfrac{\p{J \cap T}}{\p{J}} = \dfrac{0{,}18}{0{,}4} = 0{,}45$.
+\end{ex}
+
+\begin{meth}[Calculer une probabilité conditionnelle à l'aide de la formule]
+	On tire une carte au hasard dans un jeu de $32$ cartes.
+
+	Soit $A$ l'événement \og La carte tirée est un pique \fg{} et $B$ l'événement \og La carte tirée est un roi \fg{}.
+
+	Calculer $\pc{A}{B}$ à l'aide de la formule des probabilités conditionnelles.
+
+	\begin{correction}
+		On a $\p{A} = \dfrac{8}{32} = \dfrac{1}{4}$ et $\p{A \cap B} = \dfrac{1}{32}$.
+
+		Donc :
+		\[
+			\pc{A}{B} = \dfrac{\p{A \cap B}}{\p{A}} = \dfrac{\tfrac{1}{32}}{\tfrac{1}{4}} = \dfrac{1}{32} \times 4 = \dfrac{1}{8}.
+		\]
+
+		On retrouve le résultat obtenu intuitivement au début du chapitre.
+	\end{correction}
+\end{meth}
+
+\section{Probabilités conditionnelles et arbre pondéré}
+
+\subsection{Règles de construction et d'utilisation}
+
+\begin{prop}[Règles d'un arbre pondéré]
+	Dans un arbre pondéré modélisant deux événements $A$ et $B$ (et leurs contraires $\bar{A}$ et $\bar{B}$) :
+	\begin{itemize}
+		\item sur les premières branches, on inscrit les probabilités simples $\p{A}$ et $\p{\bar{A}}$ ;
+		\item sur les secondes branches, on inscrit les probabilités conditionnelles ($\pc{A}{B}$, $\pc{A}{\bar{B}}$, $\pc{\bar{A}}{B}$, $\pc{\bar{A}}{\bar{B}}$) ;
+		\item la somme des probabilités des branches issues d'un même nœud est égale à $1$ ;
+		\item la probabilité d'un chemin est égale au \textbf{produit} des probabilités portées par les branches de ce chemin ;
+		\item la probabilité d'un événement est égale à la \textbf{somme} des probabilités des chemins qui mènent à cet événement (c'est la \textbf{formule des probabilités totales}).
+	\end{itemize}
+\end{prop}
+
+\newpage
+
+\begin{representation}
+	\nline
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, node_ev/.style={inner sep=2pt}, lbl_br/.style={midway, sloped, fill=white, inner sep=1.5pt}]
+			\coordinate (R) at (0,0);
+			\node[node_ev] (A)  at (3.2, 1.8) {$A$};
+			\node[node_ev] (Ab) at (3.2,-1.8) {$\bar{A}$};
+			\node[node_ev] (AB)   at (6.8, 2.6) {$B$};
+			\node[node_ev] (ABb)  at (6.8, 1.0) {$\bar{B}$};
+			\node[node_ev] (AbB)  at (6.8,-1.0) {$B$};
+			\node[node_ev] (AbBb) at (6.8,-2.6) {$\bar{B}$};
+			\draw[thick] (R) -- (A)  node[lbl_br, above] {$\p{A}$};
+			\draw[thick] (R) -- (Ab) node[lbl_br, below] {$\p{\bar{A}}$};
+			\draw[thick] (A)  -- (AB)   node[lbl_br, above] {$\pc{A}{B}$};
+			\draw[thick] (A)  -- (ABb)  node[lbl_br, below] {$\pc{A}{\bar{B}}$};
+			\draw[thick] (Ab) -- (AbB)  node[lbl_br, above] {$\pc{\bar{A}}{B}$};
+			\draw[thick] (Ab) -- (AbBb) node[lbl_br, below] {$\pc{\bar{A}}{\bar{B}}$};
+			\node[right=4mm] at (AB.east)   {$\p{A \cap B} = \p{A} \times \pc{A}{B}$};
+			\node[right=4mm] at (ABb.east)  {$\p{A \cap \bar{B}} = \p{A} \times \pc{A}{\bar{B}}$};
+			\node[right=4mm] at (AbB.east)  {$\p{\bar{A} \cap B} = \p{\bar{A}} \times \pc{\bar{A}}{B}$};
+			\node[right=4mm] at (AbBb.east) {$\p{\bar{A} \cap \bar{B}} = \p{\bar{A}} \times \pc{\bar{A}}{\bar{B}}$};
+		\end{tikzpicture}
+	\end{center}
+\end{representation}
+
+\begin{erreur}
+	Il ne faut jamais additionner les probabilités le long d'un chemin (on les multiplie), ni multiplier les probabilités de deux chemins différents (on les additionne).
+\end{erreur}
+
+\subsection{Construire et utiliser un arbre pondéré}
+
+\begin{ex}[Compléter un arbre pondéré et calculer des intersections]
+	On donne $\p{A} = 0{,}4$, $\pc{A}{B} = 0{,}3$ et $\pc{\bar{A}}{B} = 0{,}2$.
+
+	En utilisant la règle de la somme égale à $1$ à chaque nœud, on complète les branches manquantes :
+	\begin{multicols}{3}
+		\begin{itemize}
+			\item $\p{\bar{A}} = 1 - 0{,}4 = 0{,}6$
+			\item $\pc{A}{\bar{B}} = 1 - 0{,}3 = 0{,}7$
+			\item $\pc{\bar{A}}{\bar{B}} = 1 - 0{,}2 = 0{,}8$
+		\end{itemize}
+	\end{multicols}
+
+	\begin{center}
+		\begin{tikzpicture}[grow=right, sloped, >=Stealth,
+				level 1/.style={level distance=2.6cm, sibling distance=2.4cm},
+				level 2/.style={level distance=2.8cm, sibling distance=1.2cm},
+				edge from parent/.style={draw, thick}]
+			\node {}
+			child {
+					node[text=rouge] {$\bar{A}$}
+					child {
+							node[text=vert] {$\bar{B}$}
+							edge from parent node[below, text=vert] {$0{,}8$}
+						}
+					child {
+							node[text=vert] {$B$}
+							edge from parent node[above, text=vert] {$0{,}2$}
+						}
+					edge from parent node[below, text=rouge] {$0{,}6$}
+				}
+			child {
+					node[text=rouge] {$A$}
+					child {
+							node[text=vert] {$\bar{B}$}
+							edge from parent node[below, text=vert] {$0{,}7$}
+						}
+					child {
+							node[text=vert] {$B$}
+							edge from parent node[above, text=vert] {$0{,}3$}
+						}
+					edge from parent node[above, text=rouge] {$0{,}4$}
+				};
+		\end{tikzpicture}
+	\end{center}
+
+	On calcule ensuite les probabilités d'intersection le long des chemins :
+	\begin{itemize}
+		\item $\p{A \cap B} = \p{A} \times \pc{A}{B} = 0{,}4 \times 0{,}3 = 0{,}12$ ;
+		\item $\p{A \cap \bar{B}} = \p{A} \times \pc{A}{\bar{B}} = 0{,}4 \times 0{,}7 = 0{,}28$ ;
+		\item $\p{\bar{A} \cap \bar{B}} = \p{\bar{A}} \times \pc{\bar{A}}{\bar{B}} = 0{,}6 \times 0{,}8 = 0{,}48$.
+	\end{itemize}
+\end{ex}
+
+\begin{meth}[Lire et exploiter un arbre pondéré]
+	\nline
+	\begin{wrapstuff}[r]
+		\begin{tikzpicture}[grow=right, sloped, >=Stealth,
+				level 1/.style={level distance=2.5cm, sibling distance=2.2cm},
+				level 2/.style={level distance=2.6cm, sibling distance=1.1cm},
+				edge from parent/.style={draw, thick}]
+			\node {}
+			child {
+					node {$A$}
+					child { node {$\bar{B}$} edge from parent node[below] {$0{,}7$} }
+					child { node {$B$} edge from parent node[above, text=gray] {$0{,}3$} }
+					edge from parent node[below, text=gray] {$0{,}4$}
+				}
+			child {
+					node {$\bar{A}$}
+					child { node {$\bar{B}$} edge from parent node[below, text=gray] {$0{,}8$} }
+					child { node {$B$} edge from parent node[above] {$0{,}2$} }
+					edge from parent node[above] {$0{,}6$}
+				};
+		\end{tikzpicture}
+	\end{wrapstuff}
+
+	À l'aide de l'arbre pondéré ci-contre :
+
+	\begin{enumerate}
+		\item On lit directement :
+		      \[
+			      \p{\bar{A}} = 0{,}6\qquad\pc{A}{\bar{B}} = 0{,}7\qquad\pc{\bar{A}}{B} = 0{,}2
+		      \]
+
+		\item On en déduit :
+		      \[
+			      \begin{array}{lclclcl}
+				      \p{A}                 & = & 1 - \p{\bar{A}}              & = & 1 - 0{,}6          & = & 0{,}4  \\[6pt]
+				      \pc{\bar{A}}{\bar{B}} & = & 1 - \pc{\bar{A}}{B}          & = & 1 - 0{,}2          & = & 0{,}8  \\[6pt]
+				      \p{A \cap \bar{B}}    & = & \p{A} \times \pc{A}{\bar{B}} & = & 0{,}4 \times 0{,}7 & = & 0{,}28
+			      \end{array}
+		      \]
+	\end{enumerate}
+\end{meth}
+
+\begin{prop}[Formule des probabilités totales]
+	\nline
+	\begin{wrapstuff}[r]
+		\begin{tikzpicture}[grow=right, sloped, >=Stealth,
+				level 1/.style={level distance=2.5cm, sibling distance=2cm},
+				level 2/.style={level distance=2.8cm, sibling distance=1cm},
+				edge from parent/.style={draw, thick}]
+			\node {}
+			child {
+					node {$A$}
+					child { node {$\bar{B}$} edge from parent node[below] {} }
+					child { node {$B$} edge from parent node[above] {$\pc{A}{B}$} }
+					edge from parent node[below] {$\p{A}$}
+				}
+			child {
+					node {$\bar{A}$}
+					child { node {$\bar{B}$} edge from parent node[below] {} }
+					child { node {$B$} edge from parent node[above] {$\pc{\bar{A}}{B}$} }
+					edge from parent node[above] {$\p{\bar{A}}$}
+				};
+		\end{tikzpicture}
+	\end{wrapstuff}
+
+	Soient $A$ et $B$ deux événements d'une expérience aléatoire tels que $\p{A} \ne 0$ et $\p{\bar{A}} \ne 0$.
+
+	On a alors :
+	\[
+		\def\arraystretch{1.5}
+		\begin{array}{rclcl}
+			\p{B} & = & \p{A \cap B}           & + & \p{\bar{A} \cap B}                 \\
+			      & = & \p{A} \times \pc{A}{B} & + & \p{\bar{A}} \times \pc{\bar{A}}{B}
+		\end{array}
+	\]
+
+	\rule{0mm}{5mm}
+\end{prop}
+
+\begin{meth}[Calculer une probabilité avec la formule des probabilités totales]
+
+	Dans un lycée, $70\,\%$ des élèves révisent avec des fiches ($M$), les autres non ($\bar{M}$).
+	\begin{itemize}
+		\item Parmi ceux qui utilisent des fiches, $85\,\%$ réussissent l'interrogation ($R$).
+		\item Parmi les autres, $40\,\%$ réussissent l'interrogation.
+	\end{itemize}
+
+	\begin{center}
+		\begin{tikzpicture}[grow=right, sloped, >=Stealth,
+				level 1/.style={level distance=2.5cm, sibling distance=2.2cm},
+				level 2/.style={level distance=2.6cm, sibling distance=1.1cm},
+				edge from parent/.style={draw, thick}]
+			\node {}
+			child {
+					node {$M$}
+					child { node {$\bar{R}$} edge from parent }
+					child { node {$R$} edge from parent node[above] {$0{,}85$} }
+					edge from parent node[below] {$0{,}7$}
+				}
+			child {
+					node {$\bar{M}$}
+					child { node {$\bar{R}$} edge from parent }
+					child { node {$R$} edge from parent node[above] {$0{,}4$} }
+					edge from parent node[above] {$0{,}3$}
+				};
+		\end{tikzpicture}
+	\end{center}
+
+	Calculer la probabilité $\p{R}$ qu'un élève choisi au hasard réussisse l'interrogation.
+
+	\begin{correction}
+		D'après la formule des probabilités totales :
+		\[
+			\def\arraystretch{1.5}
+			\begin{array}{lclcll}
+				\p{R} & = & \p{M \cap R}           & + & \p{\bar{M} \cap R}                 &           \\
+				      & = & \p{M} \times \pc{M}{R} & + & \p{\bar{M}} \times \pc{\bar{M}}{R} &           \\
+				      & = & 0{,}7 \times 0{,}85    & + & 0{,}3 \times 0{,}4                 &           \\
+				      & = & 0{,}595                & + & 0{,}12                             & = 0{,}715
+			\end{array}
+		\]
+
+		La probabilité qu'un élève choisi au hasard réussisse l'interrogation est donc $0{,}715$ (soit $71{,}5\,\%$).
+	\end{correction}
+\end{meth}
+
+\section{Indépendance de deux événements}
+
+\begin{definition}[Événements indépendants]
+	On dit que deux événements $A$ et $B$ de probabilité non nulle sont \textbf{indépendants} lorsque :
+	\[
+		\pc{A}{B} = \p{B} \qquad \text{ou} \qquad \pc{B}{A} = \p{A}.
+	\]
+
+\end{definition}
+
+\begin{prop}[Caractérisation par l'intersection]
+	Deux événements $A$ et $B$ de probabilité non nulle sont indépendants si et seulement si :
+	\[
+		\p{A \cap B} = \p{A} \times \p{B}.
+	\]
+
+\end{prop}
+
+\begin{attention}
+	Il ne faut jamais supposer que deux événements sont indépendants parce qu'ils semblent \og n'avoir rien à voir \fg{} : l'indépendance se vérifie toujours par le calcul.
+\end{attention}
+
+\begin{meth}[Démontrer que deux événements sont indépendants]
+	\nline
+	\begin{enumerate}
+		\item On tire une carte au hasard dans un jeu de $32$ cartes.
+
+		      Soit :
+		      \begin{itemize}
+			      \item $R$ l'événement \og On tire un roi \fg{}
+			      \item $T$ l'événement \og On tire un trèfle \fg{}
+		      \end{itemize}
+
+		      Les événements $R$ et $T$ sont-ils indépendants ?
+
+		\item Reprendre la question précédente après avoir ajouté deux jokers au jeu de cartes.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item On a $\p{R} = \dfrac{4}{32} = \dfrac{1}{8}$.
+
+			      Par ailleurs, $\pc{T}{R}$ est la probabilité de tirer un roi parmi les $8$ trèfles, donc $\pc{T}{R} = \dfrac{1}{8}$.
+
+			      Ainsi, $\pc{T}{R} = \p{R}$ : les événements $R$ et $T$ sont \textbf{indépendants}.
+			\item Avec les deux jokers, le jeu contient $34$ cartes.
+
+			      On a $\p{R} = \dfrac{4}{34} = \dfrac{2}{17}$, tandis que $\pc{T}{R} = \dfrac{1}{8}$.
+
+			      Ainsi, $\pc{T}{R} \ne \p{R}$ : les événements $R$ et $T$ \textbf{ne sont pas indépendants}.
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\begin{remarque}
+	Lorsque l'on effectue des tirages successifs dans une urne :
+	\begin{itemize}
+		\item \textbf{avec remise}, le contenu de l'urne reste identique à chaque étape : les tirages sont indépendants ;
+		\item \textbf{sans remise}, le contenu de l'urne change : les tirages ne sont pas indépendants.
+	\end{itemize}
+\end{remarque}
+
+\section{Épreuves de Bernoulli}
+
+\subsection{Définition}
+
+\begin{definition}[Épreuve de Bernoulli]
+	Une \textbf{épreuve de Bernoulli} est une expérience aléatoire à exactement deux issues :
+	\begin{itemize}
+		\item l'une appelée \textbf{succès} (notée $S$), de probabilité $p$ ;
+		\item l'autre appelée \textbf{échec} (notée $\bar{S}$), de probabilité $\pa{1 - p}$.
+	\end{itemize}
+	\begin{center}
+		\begin{tikzpicture}[grow=right, sloped, >=Stealth,
+				level 1/.style={level distance=3cm, sibling distance=1.8cm},
+				edge from parent/.style={draw, thick}]
+			\node {}
+			child {
+					node {$\bar{S}$ (échec)}
+					edge from parent node[below] {${1 - p}$}
+				}
+			child {
+					node {$S$ (succès)}
+					edge from parent node[above] {$p$}
+				};
+		\end{tikzpicture}
+	\end{center}
+\end{definition}
+
+\begin{ex}[Pile ou face]
+	Au jeu de pile ou face avec une pièce équilibrée, il n'y a que deux issues.
+
+	On choisit comme succès l'événement \og obtenir pile \fg{} :
+	\begin{itemize}
+		\item l'échec correspond donc à \og obtenir face \fg{} ;
+		\item la probabilité de succès est $p = \dfrac{1}{2}$.
+	\end{itemize}
+\end{ex}
+
+\begin{ex}[Lancer de dé équilibré]
+	On lance un dé équilibré à $6$ faces. On ne s'intéresse qu'à l'obtention ou non d'un $6$.
+
+	On choisit comme succès l'événement \og obtenir $6$ \fg{} :
+	\begin{itemize}
+		\item l'échec correspond donc à \og ne pas obtenir $6$ \fg{} (obtenir $1$, $2$, $3$, $4$ ou $5$) ;
+		\item la probabilité de succès est $p = \dfrac{1}{6}$ (et celle d'échec est $\pa{1 - p} = \dfrac{5}{6}$).
+	\end{itemize}
+\end{ex}
+
+\begin{ex}[Tirage dans une urne]
+	Une urne contient $3$ boules rouges et $7$ boules bleues, indiscernables au toucher.
+
+	On tire une boule au hasard.
+
+	On choisit comme succès l'événement \og tirer une boule rouge \fg{} :
+	\begin{itemize}
+		\item l'échec correspond donc à \og tirer une boule bleue \fg{} ;
+		\item la probabilité de succès est $p = \dfrac{3}{10} = 0{,}3$ (et celle d'échec est $\pa{1 - p} = 0{,}7$).
+	\end{itemize}
+\end{ex}
+
+\begin{ex}[Contrôle qualité en usine]
+	Une entreprise fabrique des pièces électroniques dont $4\,\%$ présentent un défaut.
+
+	On prélève une pièce au hasard.
+
+	On choisit comme succès l'événement \og la pièce est défectueuse \fg{} :
+	\begin{itemize}
+		\item l'échec correspond donc à \og la pièce est conforme \fg{} ;
+		\item la probabilité de succès est $p = 0{,}04$ (et celle d'échec est $\pa{1 - p} = 0{,}96$).
+	\end{itemize}
+\end{ex}
+\subsection{Répétition d'épreuves de Bernoulli identiques et indépendantes}
+
+\begin{prop}
+	Plusieurs expériences aléatoires sont \textbf{identiques et indépendantes} si elles ont les mêmes issues et si chaque issue possède la même probabilité à chaque répétition.
+
+	Dans un arbre pondéré représentant la répétition de $n$ épreuves de Bernoulli identiques et indépendantes, les branches portent donc les mêmes probabilités $p$ et $1-p$ à chaque niveau.
+	\begin{center}
+		\begin{tikzpicture}[grow=right, sloped, >=Stealth,
+				level 1/.style={level distance=2.5cm, sibling distance=2.4cm},
+				level 2/.style={level distance=2.8cm, sibling distance=1.2cm},
+				edge from parent/.style={draw, thick}]
+			\node {}
+			child {
+					node {$\bar{S}$}
+					child { node {$\bar{S}$} edge from parent node[below] {$1-p$} }
+					child { node {$S$} edge from parent node[above] {$p$} }
+					edge from parent node[below] {$1-p$}
+				}
+			child {
+					node {$S$}
+					child { node {$\bar{S}$} edge from parent node[below] {$1-p$} }
+					child { node {$S$} edge from parent node[above] {$p$} }
+					edge from parent node[above] {$p$}
+				};
+		\end{tikzpicture}
+	\end{center}
+\end{prop}
+
+\begin{ex}[Lancers d'une pièce équilibrée]
+	On lance $3$ fois de suite une pièce de monnaie équilibrée, de manière indépendante.
+
+	À chaque lancer, on considère :
+	\begin{itemize}
+		\item le succès $S$ : \og obtenir pile \fg{}, de probabilité $p = \dfrac{1}{2} = 0{,}5$ ;
+		\item l'échec $\bar{S}$ : \og obtenir face \fg{}, de probabilité $\pa{1 - p} = 0{,}5$.
+	\end{itemize}
+
+	Il s'agit bien de la répétition de $3$ épreuves de Bernoulli identiques et indépendantes : l'arbre pondéré conserve les mêmes probabilités $0{,}5$ et $0{,}5$ à chaque niveau.
+	\begin{center}
+		\begin{tikzpicture}[grow=right, sloped, >=Stealth,
+				level 1/.style={level distance=2.5cm, sibling distance=3.0cm},
+				level 2/.style={level distance=2.5cm, sibling distance=1.5cm},
+				level 3/.style={level distance=2.5cm, sibling distance=0.75cm},
+				edge from parent/.style={draw, thick},
+				every node/.style={font=\small}]
+			\node {}
+			child {
+					node {$\bar{S}$}
+					child {
+							node {$\bar{S}$}
+							child { node {$\bar{S}$} edge from parent node[below] {$0{,}5$} }
+							child { node {$S$} edge from parent node[above] {$0{,}5$} }
+							edge from parent node[below] {$0{,}5$}
+						}
+					child {
+							node {$S$}
+							child { node {$\bar{S}$} edge from parent node[below] {$0{,}5$} }
+							child { node {$S$} edge from parent node[above] {$0{,}5$} }
+							edge from parent node[above] {$0{,}5$}
+						}
+					edge from parent node[below] {$0{,}5$}
+				}
+			child {
+					node {$S$}
+					child {
+							node {$\bar{S}$}
+							child { node {$\bar{S}$} edge from parent node[below] {$0{,}5$} }
+							child { node {$S$} edge from parent node[above] {$0{,}5$} }
+							edge from parent node[below] {$0{,}5$}
+						}
+					child {
+							node {$S$}
+							child { node {$\bar{S}$} edge from parent node[below] {$0{,}5$} }
+							child { node {$S$} edge from parent node[above] {$0{,}5$} }
+							edge from parent node[above] {$0{,}5$}
+						}
+					edge from parent node[above] {$0{,}5$}
+				};
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{ex}[QCM]
+	Un élève répond au hasard à un QCM de $4$ questions indépendantes, chacune proposant $5$ réponses dont une seule exacte.
+
+	À chaque question, on considère :
+	\begin{itemize}
+		\item le succès $S$ : \og répondre juste \fg{}, de probabilité $p = \dfrac{1}{5} = 0{,}2$ ;
+		\item l'échec $\bar{S}$ : \og se tromper \fg{}, de probabilité $\pa{1 - p} = 0{,}8$.
+	\end{itemize}
+
+	On retrouve bien la répétition de $4$ épreuves de Bernoulli identiques et indépendantes.
+
+	\begin{center}
+		\begin{tikzpicture}[
+				grow=right, sloped, >=Stealth,
+				edge from parent/.style={draw, thin},
+				every node/.style={font=\small, inner sep=2pt},
+				lbl/.style={font=\footnotesize, inner sep=2pt}
+			]
+			\coordinate (n0-0) at (0,0);
+			\foreach \k [evaluate=\k as \dx using {2.6*\k},
+				evaluate=\k as \nb using {int(2^\k)},
+				evaluate=\k as \prev using {int(\k-1)}] in {1,...,4} {
+					\pgfmathsetmacro{\step}{8.0/(2^\k)}
+					\foreach \i in {0,...,\numexpr\nb-1\relax} {
+							\pgfmathsetmacro{\y}{(2^\k - 1 - 2*\i) * \step / 2}
+							\pgfmathsetmacro{\pidx}{int(floor(\i/2))}
+							\ifodd\i
+								\node (n\k-\i) at (\dx,\y) {$\bar{S}$};
+								\draw[thin] (n\prev-\pidx) -- (n\k-\i) node[midway, below, lbl, text=red] {$0{,}8$};
+							\else
+								\node (n\k-\i) at (\dx,\y) {$S$};
+								\draw[thin] (n\prev-\pidx) -- (n\k-\i) node[midway, above, lbl, text=green!60!black] {$0{,}2$};
+							\fi
+						}
+				}
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{meth}[Calculer des probabilités lors de la répétition d'épreuves de Bernoulli]
+	Une urne contient $3$ boules blanches et $2$ boules rouges.
+
+	On tire au hasard une boule et on la remet dans l'urne.
+
+	On considère comme succès $S$ : \og obtenir une boule blanche \fg{}.
+
+	On répète l'expérience trois fois de suite.
+
+	À l'aide d'un arbre pondéré, calculer la probabilité d'obtenir exactement deux succès.
+
+	\begin{correction}
+		On répète trois fois de suite une épreuve de Bernoulli de paramètre $p = \p{S} = \dfrac{3}{5} = 0{,}6$.
+
+		La probabilité d'un échec est $\p{\bar{S}} = 1 - 0{,}6 = 0{,}4$.
+
+		Les tirages se faisant avec remise, les trois expériences sont identiques et indépendantes.
+
+		\begin{center}
+			\begin{tikzpicture}[grow=right, sloped, >=Stealth,
+					level 1/.style={level distance=2.2cm, sibling distance=3.4cm},
+					level 2/.style={level distance=2.2cm, sibling distance=1.7cm},
+					level 3/.style={level distance=2.2cm, sibling distance=0.85cm},
+					level 4/.style={level distance=1.5cm, sibling distance=0.85cm,
+							edge from parent/.style={draw, ->, thin, gray}},
+					edge from parent/.style={draw, thick},
+					winbox/.style={draw=bleu, thin, inner sep=3pt, text=bleu}]
+				\node {}
+				child {
+						node {$\bar{S}$}
+						child {
+								node {$\bar{S}$}
+								child {
+										node {$\bar{S}$}
+										child { node {$\bar{S}\bar{S}\bar{S}$} }
+										edge from parent node[below, font=\small] {$0{,}4$}
+									}
+								child {
+										node {$S$}
+										child { node {$\bar{S}\bar{S}S$} }
+										edge from parent node[above, font=\small] {$0{,}6$}
+									}
+								edge from parent node[below, font=\small] {$0{,}4$}
+							}
+						child {
+								node {$S$}
+								child {
+										node {$\bar{S}$}
+										child { node {$\bar{S}S\bar{S}$} }
+										edge from parent node[below, font=\small] {$0{,}4$}
+									}
+								child {
+										node[text=bleu] {$S$}
+										child { node[winbox] {$\bar{S}SS$} }
+										edge from parent node[above, font=\small] {$0{,}6$}
+									}
+								edge from parent node[above, font=\small] {$0{,}6$}
+							}
+						edge from parent node[below, font=\small] {$0{,}4$}
+					}
+				child {
+						node {$S$}
+						child {
+								node {$\bar{S}$}
+								child {
+										node {$\bar{S}$}
+										child { node {$S\bar{S}\bar{S}$} }
+										edge from parent node[below, font=\small] {$0{,}4$}
+									}
+								child {
+										node[text=bleu] {$S$}
+										child { node[winbox] {$S\bar{S}S$} }
+										edge from parent node[above, font=\small] {$0{,}6$}
+									}
+								edge from parent node[below, font=\small] {$0{,}4$}
+							}
+						child {
+								node {$S$}
+								child {
+										node[text=bleu] {$\bar{S}$}
+										child { node[winbox] {$SS\bar{S}$} }
+										edge from parent node[below, font=\small] {$0{,}4$}
+									}
+								child {
+										node {$S$}
+										child { node {$SSS$} }
+										edge from parent node[above, font=\small] {$0{,}6$}
+									}
+								edge from parent node[above, font=\small] {$0{,}6$}
+							}
+						edge from parent node[above, font=\small] {$0{,}6$}
+					};
+			\end{tikzpicture}
+		\end{center}
+
+		Trois chemins comportent exactement deux succès : $SS\bar{S}$, $S\bar{S}S$ et $\bar{S}SS$.
+
+		Chacun a la même probabilité :
+		\[
+			0{,}6 \times 0{,}6 \times 0{,}4 = 0{,}6^2 \times 0{,}4.
+		\]
+
+		La probabilité d'obtenir exactement deux succès est donc :
+		\[
+			\def\arraystretch{1.3}
+			\begin{array}{rl}
+				\p{\text{2 succès}} & = \pa{0{,}6 \times 0{,}6 \times 0{,}4} + \pa{0{,}6 \times 0{,}4 \times 0{,}6} + \pa{0{,}4 \times 0{,}6 \times 0{,}6} \\
+				                    & = 3 \times 0{,}6^2 \times 0{,}4                                                                                      \\
+				                    & = 0{,}432
+			\end{array}
+		\]
+
+	\end{correction}
+\end{meth}
+
+\begin{ex}[Un QCM au hasard]
+	Un élève répond au hasard à $3$ questions ayant chacune $4$ réponses possibles, dont une seule juste.
+
+	Il s'agit d'une répétition de $n = 3$ épreuves de Bernoulli identiques et indépendantes. On considère :
+	\begin{itemize}
+		\item le nombre de répétitions (nombre de questions) : $n = 3$ ;
+		\item le succès $S$ : \og répondre juste \fg{}, de probabilité $p = \frac{1}{4} = 0{,}25$ ;
+		\item l'échec $\bar{S}$ : \og se tromper \fg{}, de probabilité $\pa{1 - p} = 0{,}75$.
+	\end{itemize}
+
+	\begin{center}
+		\begin{tikzpicture}[grow=right, sloped, >=Stealth,
+				level 1/.style={level distance=2.2cm, sibling distance=3.4cm},
+				level 2/.style={level distance=2.2cm, sibling distance=1.7cm},
+				level 3/.style={level distance=2.2cm, sibling distance=0.85cm},
+				level 4/.style={level distance=1.5cm, sibling distance=0.85cm,
+						edge from parent/.style={draw, ->, thin, gray}},
+				edge from parent/.style={draw, thick}]
+			\node {}
+			child {
+					node {$\bar{S}$}
+					child {
+							node {$\bar{S}$}
+							child {
+									node {$\bar{S}$}
+									child { node {$\bar{S}\bar{S}\bar{S}$} }
+									edge from parent node[below, font=\small] {$0{,}75$}
+								}
+							child {
+									node {$S$}
+									child { node {$\bar{S}\bar{S}S$} }
+									edge from parent node[above, font=\small] {$0{,}25$}
+								}
+							edge from parent node[below, font=\small] {$0{,}75$}
+						}
+					child {
+							node {$S$}
+							child {
+									node {$\bar{S}$}
+									child { node {$\bar{S}S\bar{S}$} }
+									edge from parent node[below, font=\small] {$0{,}75$}
+								}
+							child {
+									node {$S$}
+									child { node {$\bar{S}SS$} }
+									edge from parent node[above, font=\small] {$0{,}25$}
+								}
+							edge from parent node[above, font=\small] {$0{,}25$}
+						}
+					edge from parent node[below, font=\small] {$0{,}75$}
+				}
+			child {
+					node {$S$}
+					child {
+							node {$\bar{S}$}
+							child {
+									node {$\bar{S}$}
+									child { node {$S\bar{S}\bar{S}$} }
+									edge from parent node[below, font=\small] {$0{,}75$}
+								}
+							child {
+									node {$S$}
+									child { node {$S\bar{S}S$} }
+									edge from parent node[above, font=\small] {$0{,}25$}
+								}
+							edge from parent node[below, font=\small] {$0{,}75$}
+						}
+					child {
+							node {$S$}
+							child {
+									node {$\bar{S}$}
+									child { node {$SS\bar{S}$} }
+									edge from parent node[below, font=\small] {$0{,}75$}
+								}
+							child {
+									node {$S$}
+									child { node {$SSS$} }
+									edge from parent node[above, font=\small] {$0{,}25$}
+								}
+							edge from parent node[above, font=\small] {$0{,}25$}
+						}
+					edge from parent node[above, font=\small] {$0{,}25$}
+				};
+		\end{tikzpicture}
+	\end{center}
+
+	\begin{itemize}
+		\item \textbf{Trois bonnes réponses :}
+
+		      Un seul chemin ($SSS$), donc :
+		      \[
+			      \p{\text{3 succès}} = \np{0,25}^3 = \np{0,015625}.
+		      \]
+		\item \textbf{Exactement une bonne réponse :}
+
+		      $3$ chemins ($S\bar{S}\bar{S}$, $\bar{S}S\bar{S}$ et $\bar{S}\bar{S}S$), chacun de probabilité $\np{0,25} \times \np{0,75} \times \np{0,75} = \np{0,140625}$, donc :
+		      \[
+			      \p{\text{1 succès}} = 3 \times \np{0,25} \times \np{0,75}^2 = 3 \times \np{0,140625} = \np{0,421875}.
+		      \]
+		\item \textbf{Au moins une bonne réponse :}
+
+		      C'est l'événement contraire d'\og aucune bonne réponse \fg{} ($\bar{S}\bar{S}\bar{S}$), donc :
+		      \[
+			      \p{\text{au moins 1 succès}} = 1 - \p{\text{0 succès}} = 1 - \np{0,75}^3 = 1 - \np{0,421875} = \np{0,578125}.
+		      \]
+	\end{itemize}
+\end{ex}
+
+\newpage
+
+\section{Récapitulatif}
+
+\begin{center}
+	\begin{tblr}{ width = \linewidth, colspec = {Q[l, m, font=\bfseries] X[l, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 8pt }
+		Notion                     & À retenir                                                                                                    \\
+		Probabilité conditionnelle & $\pc{A}{B} = \dfrac{\card{A \cap B}}{\card{A}} = \dfrac{\p{A \cap B}}{\p{A}}$ (probabilité de $B$ parmi $A$) \\
+		Tableau croisé             & Diviser par le total de la ligne ou de la colonne de $A$                                                     \\
+		Arbre pondéré              & {
+				\textbf{Produit} sur un chemin pour calculer la probabilité de l'intersection :
+				\[
+					\p{A \cap B} = \p{A} \times \pc{A}{B}
+				\]
+		\\
+				\textbf{Probabilités totales} : somme des chemins menant au même événement :
+				\[
+					\p{B} = \p{A \cap B} + \p{\bar{A} \cap B}
+				\]
+		}                                                                                                                                         \\
+		Indépendance               & $\pc{B}{A} = \p{A}$, soit $\p{A \cap B} = \p{A} \times \p{B}$                                                \\
+		Épreuve de Bernoulli       & Deux issues : succès ($p$) et échec ($1 - p$)                                                                \\
+		Répétition d'épreuves      & Mêmes branches à chaque niveau ; compter les chemins                                                         \\
+		\og Au moins un \fg{}      & $\p{\text{au moins un}} = 1 - \p{\text{aucun}}$                                                              \\
+	\end{tblr}
+\end{center}
+
