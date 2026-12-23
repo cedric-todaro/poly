@@ -245,7 +245,7 @@ print(v)
 	\begin{itemize}
 		\item Certaines suites ne sont ni croissantes, ni décroissantes : leurs termes peuvent monter puis descendre, ou alterner d'un rang à l'autre (par exemple $1$ ; $-1$ ; $1$ ; $-1$ ; \dots).
 
-		      Par exemple, la suite $(u_n)$ la suite définie pour tout entier naturel $n$ par $u_n = (-1)^n$.
+		      Par exemple, la suite $(u_n)$ définie pour tout entier naturel $n$ par $u_n = (-1)^n$.
 
 		      Les premiers termes sont $u_0 = 1$, $u_1 = -1$, $u_2 = 1$ et $u_3 = -1$.
 
@@ -305,4 +305,18 @@ print(v)
 
 	Donc $v_{n+1} > v_n$ pour tout $n$ : la suite $(v_n)$ est croissante.
 \end{ex}
+
+\section{Récapitulatif}
+
+\begin{center}
+	\begin{tblr}{ width = \linewidth, colspec = {Q[l, m, font=\bfseries] X[l, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 8pt }
+		Notion                   & À retenir                                                                                                                                                  \\
+		Suite numérique          & {Liste ordonnée de nombres associant à chaque entier $n$ un terme $u_n$.                                                                                   \\ Ne pas confondre la suite $(u_n)$ et le terme $u_n$ ; de $u_0$ à $u_n$, il y a $n+1$ termes.} \\
+		Forme explicite          & Formule donnant directement $u_n$ en fonction de $n$ (ex. $u_n = 3n + 2$).                                                                                 \\
+		Relation de récurrence   & Premier terme (souvent $u_0$) et règle donnant $u_{n+1}$ en fonction de $u_n$ (ex. $v_{n+1} = 1{,}03 v_n$). Calcul des rangs élevés via tableur ou Python. \\
+		Représentation graphique & Nuage de points isolés de coordonnées $\coordl{n}{u_n}$ : on ne relie jamais les points entre eux.                                                         \\
+		Sens de variation        & La suite $\pa{u_n}$ est croissante si $u_{n+1} \geq u_n$ pour tout $n$ ; décroissante si $u_{n+1} \leq u_n$ pour tout $n$ ; constante si $u_{n+1} = u_n$.  \\
+		Méthodes d'étude         & Signe de $\pa{u_{n+1} - u_n}$ (cas général) ou comparaison de $\dfrac{u_{n+1}}{u_n}$ à $1$ (si tous les termes sont strictement positifs).                 \\
+	\end{tblr}
+\end{center}
 

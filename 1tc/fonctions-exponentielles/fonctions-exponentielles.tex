@@ -383,7 +383,7 @@ La fonction exponentielle permet de \og relier les points\fg{} de la suite géom
 		\def\arraystretch{2}
 		\begin{array}{rcl}
 			\pa{1 + \dfrac{t_m}{100}}^n = \text{CM} & \iff & 1 + \dfrac{t_m}{100} = \text{CM}^{\pa{\frac{1}{n}}}   \\
-			                                        & \iff & t_m = \pa{\text{CM}^{\pa{\frac{1}{n}} - 1}}\times 100
+			                                        & \iff & t_m = \pa{\text{CM}^{\pa{\frac{1}{n}}} - 1}\times 100
 		\end{array}
 	\]
 
@@ -430,15 +430,21 @@ La fonction exponentielle permet de \og relier les points\fg{} de la suite géom
 \section{Récapitulatif}
 
 \begin{center}
-	\begin{tblr}{ colspec = {Q[l, m, 4.4cm] X[l, m]}, hlines, vlines, row{1} = {bg=bleu!15, font=\bfseries}, rowsep = 5pt }
+	\begin{tblr}{
+			colspec = {Q[l, m, 4.4cm] X[l, m]},
+			hlines,
+			vlines,
+			row{1} = {bg=bleu!15, font=\bfseries},
+			rowsep = 6pt,
+			colsep = 8pt}
 		Notion                                       & À retenir                                                                                                                                          \\
 		Fonction exponentielle de base $a$ ($a > 0$) & Définie par $x \mapsto a^x$ (prolonge la suite géométrique $n \mapsto a^n$).                                                                       \\
 		Valeurs particulières                        & $a^0 = 1$ ; $a^1 = a$ ; pour tout $x$, $a^x > 0$ ; la courbe passe par $\coordl{0}{1}$.                                                            \\
 		Exposant $\dfrac{1}{n}$ ($n \ge 1$)          & $\pa{a^{\frac{1}{n}}}^n = a$ ; en particulier $a^{\frac{1}{2}} = \sqrt{a}$. De plus, $x^n = a \iff x = a^{\frac{1}{n}}$ (pour $x > 0$).            \\
 		Règles de calcul                             & $a^x \times a^y = a^{x+y}$ \quad ; \quad $\dfrac{a^x}{a^y} = a^{x-y}$ \quad ; \quad $\pa{a^x}^y = a^{xy}$ \quad ; \quad $a^x \times b^x = (ab)^x$. \\
 		Sens de variation                            & Si $a > 1$ : strictement croissante. \quad Si $0 < a < 1$ : strictement décroissante.                                                              \\
-		Modèle à taux constant $t$                   & $V(x) = V_0 \times (1 + t)^x$ (croissance si $t > 0$, décroissance si $-1 < t < 0$).                                                               \\
-		Taux moyen sur $n$ périodes                  & $1 + t_m = \text{CM}^{\frac{1}{n}}$, soit $t_m = \text{CM}^{\frac{1}{n}} - 1$.                                                                     \\
+		Modèle à taux constant $t$                   & $V(x) = V_0 \times \pa{1 + \dfrac{t}{100}}^x$ (croissance si $t > 0$, décroissance si $-1 < t < 0$).                                               \\
+		Taux moyen sur $n$ périodes                  & $1 + \dfrac{t_m}{100} = \text{CM}^{\frac{1}{n}}$, soit $t_m = \pa{\text{CM}^{\frac{1}{n}} - 1}\times 100$.                                         \\
 	\end{tblr}
 \end{center}
 

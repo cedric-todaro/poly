@@ -682,11 +682,11 @@ print(n)
 			colspec = {Q[l, 3.5cm, m] X[l, m] X[l, m]},
 			hlines,
 			vlines,
-			row{1} = {bg=bleu!15, font=\bfseries, c},
-			column{1} = {bg=grisLeger, font=\bfseries},
-			rowsep = 6pt
-		}
-		                                       & Suite arithmétique                                   & Suite géométrique                                                    \\
+			row{1} = {bg=bleu!15, font=\bfseries},
+			column{1} = {font=\bfseries},
+			rowsep = 6pt,
+			colsep = 8pt}
+		Notion                                 & Suite arithmétique                                   & Suite géométrique                                                    \\
 		On passe d'un terme au suivant en\dots & \textbf{ajoutant} toujours $r$ : $u_{n+1} = u_n + r$ & \textbf{multipliant} toujours par $q > 0$ : $u_{n+1} = q \times u_n$ \\
 		Évolution                              & Même quantité à chaque étape                         & Même pourcentage à chaque étape ($q = 1 + t$)                        \\
 		Terme général                          & $u_n = u_0 + n \times r$                             & $u_n = u_0 \times q^n$                                               \\

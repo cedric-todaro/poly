@@ -413,16 +413,16 @@
 				edge from parent/.style={draw, thick}]
 			\node {}
 			child {
-					node {$A$}
-					child { node {$\bar{B}$} edge from parent node[below] {} }
-					child { node {$B$} edge from parent node[above] {$\pc{A}{B}$} }
-					edge from parent node[below] {$\p{A}$}
-				}
-			child {
 					node {$\bar{A}$}
 					child { node {$\bar{B}$} edge from parent node[below] {} }
-					child { node {$B$} edge from parent node[above] {$\pc{\bar{A}}{B}$} }
+					child { node {$B$} edge from parent node[above] {$\pc{A}{B}$} }
 					edge from parent node[above] {$\p{\bar{A}}$}
+				}
+			child {
+					node {$A$}
+					child { node {$\bar{B}$} edge from parent node[below] {} }
+					child { node {$B$} edge from parent node[above] {$\pc{\bar{A}}{B}$} }
+					edge from parent node[below] {$\p{A}$}
 				};
 		\end{tikzpicture}
 	\end{wrapstuff}

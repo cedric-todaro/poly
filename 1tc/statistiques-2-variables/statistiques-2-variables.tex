@@ -500,19 +500,15 @@ Deux variables quantitatives $x$ et $y$ peuvent présenter une forte \textbf{cor
 \section{Récapitulatif}
 
 \begin{center}
-	\begin{tblr}{
-			width = \linewidth,
-			colspec = {Q[l, m, font=\bfseries] X[l, m] X[l, m]},
-			hlines,
-			vlines,
-			row{1} = {bg=bleu!10, font=\bfseries},
-			rowsep = 6pt,
-			colsep = 8pt
-		}
-		Partie                        & Notions clés                                                                                   & Résultats / méthodes à retenir                                                                                                 \\
-		Fonctions du second degré     & Formes $ax^2 + bx + c$, $a(x-\alpha)^2 + \beta$, forme factorisée ; parabole et sommet         & Signe de $a$ pour les variations ; résolution de $x^2 = k$ ; tableaux de signes et lectures graphiques                         \\
-		Fonctions exponentielles      & Suites/fonctions de base $a > 0$ ($x \mapsto a^x$) ; taux d'évolution moyen et taux équivalent & Croissante si $a > 1$, décroissante si $0 < a < 1$ ; modélisation de croissances ou décroissances répétées                     \\
-		Statistiques à deux variables & Nuage de points, point moyen $G$, interpolation / extrapolation, corrélation et causalité      & Droite de Mayer $(G_1 G_2)$, droite des moindres carrés à la calculatrice (TI, Casio, NumWorks), vigilance sur l'extrapolation \\
+	\begin{tblr}{ width = \linewidth, colspec = {Q[l, m, font=\bfseries] X[l, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 8pt }
+		Notion                          & À retenir                                                                                                                                                                                                          \\
+		Tableau croisé d'effectifs      & Répartit une population selon deux caractères qualitatifs. Pour comparer des sous-groupes de tailles différentes, on utilise des \textbf{fréquences} (proportions) en divisant par le total du sous-groupe étudié. \\
+		Nuage de points                 & Ensemble des points $M_i\coordl{x_i}{y_i}$ représentant une série statistique à deux variables quantitatives dans un repère.                                                                                       \\
+		Point moyen $G$                 & Coordonnées $G\coordl{\overline{x}}{\overline{y}}$, où $\overline{x} = \dfrac{x_1 + \dots + x_n}{n}$ et $\overline{y} = \dfrac{y_1 + \dots + y_n}{n}$.                                                             \\
+		Interpolation et extrapolation  & \textbf{Interpolation} : estimation \emph{à l'intérieur} du domaine d'étude. \newline \textbf{Extrapolation} : estimation \emph{en dehors} du domaine d'étude (à interpréter avec prudence).                       \\
+		Droite de Mayer (points moyens) & On partage la série ordonnée en deux moitiés, on calcule les points moyens $G_1$ et $G_2$, puis on trace la droite $(G_1 G_2)$.                                                                                    \\
+		Droite des moindres carrés      & Droite $y = ax + b$ minimisant la somme des carrés des écarts verticaux $\pa{y_i - (ax_i + b)}^2$. Elle passe par $G$ et s'obtient à la calculatrice (\textsc{RegLin} / \textsc{Stat} / \textsc{Régressions}).     \\
+		Corrélation et causalité        & Une forte corrélation entre deux variables ne prouve jamais un lien de causalité (coïncidence, variable cachée ou inversion du sens de la relation).                                                               \\
 	\end{tblr}
 \end{center}
 
