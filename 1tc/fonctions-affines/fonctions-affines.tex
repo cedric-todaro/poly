@@ -1,0 +1,409 @@
+\chapter{Fonctions affines}
+
+\section{Définitions, image et antécédent}
+
+\subsection{Définitions}
+
+\begin{definition}[Fonction affine, linéaire et constante]
+	Une \textbf{fonction affine} $f$ est une fonction définie sur $\R$ par :
+	\[
+		f(x) = ax + b
+	\]
+
+	où $a$ et $b$ sont deux nombres réels.
+	\begin{itemize}
+		\item $a$ est appelé le \textbf{coefficient directeur}.
+		\item $b$ est appelé l'\textbf{ordonnée à l'origine}.
+	\end{itemize}
+	Cas particuliers :
+	\begin{itemize}
+		\item Lorsque $b = 0$, la fonction $f(x) = ax$ est appelée \textbf{fonction linéaire}.
+
+		      Elle traduit une situation de proportionnalité de coefficient $a$.
+		\item Lorsque $a = 0$, la fonction $f(x) = b$ est appelée \textbf{fonction constante}.
+	\end{itemize}
+\end{definition}
+
+\begin{ex}
+	\nline
+	\begin{itemize}
+		\item $f(x) = -x + 6$ est une fonction affine avec $a = -1$ et $b = 6$.
+		\item $g(x) = \dfrac{-2}{7}x$ est une fonction linéaire avec $a = \dfrac{-2}{7}$ (et $b = 0$).
+		\item Une course en VTC coûte $5$~\texteuro{} de prise en charge, puis $2$~\texteuro{} par kilomètre.
+
+		      Pour $x$ kilomètres parcourus, le prix payé est modélisé par la fonction affine :
+		      \[
+			      p(x) = 2x + 5 \qquad \text{avec}\quad a = 2\ \text{ et }\ b = 5
+		      \]
+	\end{itemize}
+\end{ex}
+
+\subsection{Image et antécédent}
+
+\begin{definition}[Image et antécédent]
+	Si $f(x) = y$, on dit que $y$ est l'\textbf{image} de $x$ par $f$, et que $x$ est un \textbf{antécédent} de $y$ par $f$.
+
+	Pour une fonction affine non constante ($a \neq 0$), chaque nombre réel admet un unique antécédent.
+\end{definition}
+
+\begin{methode}[Calculer une image et un antécédent]
+	Soit $f$ une fonction affine définie sur $\R$ par $f(x) = ax + b$.
+	\begin{itemize}
+		\item \textbf{Pour calculer l'image d'un nombre $x_0$} : on remplace $x$ par $x_0$ dans l'expression de $f(x)$ et on effectue le calcul.
+		\item \textbf{Pour calculer l'antécédent d'un nombre $y_0$} (avec $a \neq 0$) : on résout l'équation $f(x) = y_0$.
+	\end{itemize}
+
+	\begin{enumerate}
+		\item \textbf{Calcul d'image :}
+
+		      Soit $f$ la fonction affine définie sur $\R$ par $f(x) = -3x + 8$.
+		      \begin{itemize}
+			      \item $f(2) = -3 \times 2 + 8 = -6 + 8 = 2$. L'image de $2$ est $2$.
+			      \item $f(-5) = -3 \times (-5) + 8 = 15 + 8 = 23$. L'image de $-5$ est $23$.
+		      \end{itemize}
+		\item \textbf{Calcul d'antécédent :}
+
+		      Soit $f$ la fonction affine définie sur $\R$ par $f(x) = 4x - 7$.
+
+		      On cherche l'antécédent de $9$ par $f$ :
+		      \[
+			      \begin{array}{rcl}
+				      f(x) = 9 & \iff & 4x - 7 = 9 \\
+				               & \iff & 4x = 16    \\
+				               & \iff & x = 4
+			      \end{array}
+		      \]
+		      L'antécédent de $9$ par $f$ est $4$.
+	\end{enumerate}
+\end{methode}
+
+\section{Représentation graphique et lecture}
+
+\begin{prop}[Représentation graphique d'une fonction affine]
+	\nline
+	\begin{wrapstuff}[r]
+		\begin{tikzpicture}[>=Stealth, scale=0.9]
+			\def\xmin{-2}\def\xmax{5}
+			\def\ymin{-0.5}\def\ymax{4.3}
+			\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+			\draw[step=1, gray!35, dashed] (\xmin,\ymin) grid (\xmax,\ymax);
+			\draw[->, thick] (\xmin,0) -- (\xmax,0) node[below left] {$x$};
+			\draw[->, thick] (0,\ymin) -- (0,\ymax) node[below left] {$y$};
+			\node[below left] at (0,0) {$0$};
+			% Droite y = 0.8x + 1 (exemple général a > 0)
+			\draw[domain=-2:4.5, smooth, variable=\x, line width=1.5pt, blue] plot ({\x}, {0.8*\x + 1});
+			\node[blue, below right] at (3.8, 4.1) {$\mathcal{C}_f$};
+			% Ordonnée à l'origine (0, b)
+			\fill[red!80!black] (0, 1) circle (2.5pt) node[above left, black] {$b$};
+			% Escalier pour le coefficient directeur a
+			\draw[->, thick, green!50!black] (1, 1.8) -- (2, 1.8) node[midway, below, fill=white, inner sep=1pt] {$+1$};
+			\draw[->, thick, green!50!black] (2, 1.8) -- (2, 2.6) node[midway, right, fill=white, inner sep=1pt] {$a$};
+			\fill[black] (1, 1.8) circle (2pt);
+			\fill[black] (2, 2.6) circle (2pt);
+		\end{tikzpicture}
+	\end{wrapstuff}
+	Dans un repère, la représentation graphique d'une fonction affine $f(x) = ax + b$ est une \textbf{droite} d'équation réduite $y = ax + b$ :
+
+	\begin{itemize}
+		\item Elle coupe l'axe des ordonnées au point de coordonnées $\coordl{0}{b}$ ($b$ est l'ordonnée à l'origine).
+		\item Lorsque l'abscisse $x$ augmente de $1$, l'ordonnée $f(x)$ varie de $a$ (on monte si $a > 0$, on descend si $a < 0$).
+		\item Dans le cas d'une fonction linéaire ($b = 0$), la droite passe par l'origine du repère $\coordl{0}{0}$.
+	\end{itemize}
+
+\end{prop}
+
+\begin{methode}[Tracer la droite d'une fonction affine]
+	Pour tracer la droite représentant une fonction affine $f(x) = ax + b$ :
+	\begin{enumerate}
+		\item Calculer les coordonnées de deux points distincts de la droite (par exemple en prenant $x = 0$ puis une autre valeur entière pratique).
+		\item Placer ces deux points dans le repère et tracer la droite qui les relie.
+	\end{enumerate}
+\end{methode}
+
+\begin{ex}[Tracer des droites et lire une équation réduite]
+	On considère les fonctions $f$ et $g$ définies sur $\R$ par :
+	\[
+		f(x) = 2x - 2 \qquad \text{et} \qquad g(x) = -0{,}5x - 1
+	\]
+
+	Pour tracer les droites $(d)$ et $(d')$ représentant respectivement $f$ et $g$, on calcule deux images pour chacune :
+
+	\begin{itemize}
+		\item \textbf{Pour la droite $(d)$ représentant $f$ :}
+		      \begin{itemize}
+			      \item $f(0) = 2 \times 0 - 2 = -2$
+			      \item $f(2) = 2 \times 2 - 2 = 4 - 2 = 2$
+		      \end{itemize}
+
+		      La droite $(d)$ passe donc par les points $\coordl{0}{-2}$ et $\coordl{2}{2}$.
+
+		\item \textbf{Pour la droite $(d')$ représentant $g$ :}
+		      \begin{itemize}
+			      \item $g(0) = -0{,}5 \times 0 - 1 = -1$
+			      \item $g(2) = -0{,}5 \times 2 - 1 = -1 - 1 = -2$
+		      \end{itemize}
+
+		      La droite $(d')$ passe donc par les points $\coordl{0}{-1}$ et $\coordl{2}{-2}$.
+	\end{itemize}
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, scale=0.9]
+			\def\xmin{-3.5}\def\xmax{4.5}
+			\def\ymin{-3.5}\def\ymax{2.9}
+			\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+			\draw[step=1, gray!40, dashed] (\xmin,\ymin) grid (\xmax,\ymax);
+			\draw[->, thick] (\xmin,0) -- (\xmax,0) node[below left] {$x$};
+			\draw[->, thick] (0,\ymin) -- (0,\ymax) node[below left] {$y$};
+			\node[below left] at (0,0) {$0$};
+			\draw[domain=-1:3, smooth, variable=\x, line width=1.5pt, blue] plot ({\x}, {2*\x - 2});
+			\node[blue, left] at (2.2, 2.5) {$(d)$};
+			\draw[domain=-3.5:4.5, smooth, variable=\x, line width=1.5pt, red!80!black] plot ({\x}, {-0.5*\x - 1});
+			\node[red!80!black, above] at (-2.5, 0.4) {$(d')$};
+			\draw[->, thick, green!50!black] (1, 0) -- (2, 0) node[midway, below, fill=white] {$+1$};
+			\draw[->, thick, green!50!black] (1, 0) -- (2, 0);
+			\draw[->, thick, green!50!black] (1, 0) -- (2, 0) node[midway, below, fill=white] {$+1$};
+			\draw[->, thick, green!50!black] (1, 0) -- (2, 0);
+			\draw[->, thick, green!50!black] (2, 0) -- (2, 2) node[midway, right, fill=white] {$+2$};
+			\draw[->, thick, green!50!black] (2, 0) -- (2, 2);
+			\draw[->, thick, orange!80!black] (2, -2) -- (3, -2) node[midway, above, fill=white] {$+1$};
+			\draw[->, thick, orange!80!black] (2, -2) -- (3, -2);
+			\draw[->, thick, orange!80!black] (3, -2) -- (3, -2.5) node[midway, right, fill=white] {$-0{,}5$};
+			\draw[->, thick, orange!80!black] (3, -2) -- (3, -2.5);
+			\draw[domain=-3.5:4.5, smooth, variable=\x, line width=1.5pt, red!80!black] plot ({\x}, {-0.5*\x - 1});
+			\fill[blue] (2, 2) circle (2.5pt);
+			\fill[blue] (0, -2) circle (2.5pt);
+			\fill[red!80!black] (0, -1) circle (2.5pt);
+			\fill[red!80!black] (2, -2) circle (2.5pt);
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{rem}
+	Inversement, on peut lire graphiquement l'expression de $f$ à partir de $(d)$ :
+	\begin{itemize}
+		\item La droite coupe l'axe des ordonnées en $-2$, donc $b = -2$.
+		\item En avançant de $1$ unité sur l'axe des abscisses (par exemple depuis $\coordl{1}{0}$), on monte de $2$ unités pour retrouver la droite, donc $a = 2$.
+	\end{itemize}
+\end{rem}
+
+\section{Sens de variation et taux d'accroissement}
+
+\subsection{Sens de variation}
+
+\begin{prop}[Sens de variation d'une fonction affine]
+	Soit $f$ une fonction affine définie sur $\R$ par $f(x) = ax + b$.
+	\begin{itemize}
+		\item Si $a > 0$, alors $f$ est \textbf{croissante} sur $\R$.
+		\item Si $a < 0$, alors $f$ est \textbf{décroissante} sur $\R$.
+		\item Si $a = 0$, alors $f$ est \textbf{constante} sur $\R$.
+	\end{itemize}
+\end{prop}
+
+\begin{ex}
+	\nline
+	\begin{itemize}
+		\item $f(x) = 3x + 2$ : $a = 3 > 0$, donc $f$ est croissante sur $\R$.
+		\item $g(x) = 7 - 6x = -6x + 7$ : $a = -6 < 0$, donc $g$ est décroissante sur $\R$.
+		\item $h(x) = -x = -1x$ : $a = -1 < 0$, donc $h$ est décroissante sur $\R$.
+	\end{itemize}
+\end{ex}
+
+\subsection{Taux d'accroissement et détermination par le calcul}
+
+\begin{prop}[Propriété des accroissements]
+	Soit $f$ une fonction définie sur $\R$ par $f(x) = ax + b$, et soient $x_A$ et $x_B$ deux nombres réels distincts ($x_A \neq x_B$).
+
+	Alors :
+	\[
+		a = \dfrac{f(x_B) - f(x_A)}{x_B - x_A}
+	\]
+
+	Graphiquement, si la droite représentant $f$ passe par les points $A\coordl{x_A}{y_A}$ et $B\coordl{x_B}{y_B}$ (avec $x_A \neq x_B$), le coefficient directeur est :
+	\[
+		a = \dfrac{y_B - y_A}{x_B - x_A}
+	\]
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, scale=0.95]
+			\def\xmin{-1.5}\def\xmax{6.5}
+			\def\ymin{-1}\def\ymax{5}
+			\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+			% \draw[step=1, gray!35, dashed] (\xmin,\ymin) grid (\xmax,\ymax);
+			\draw[->, thick] (\xmin,0) -- (\xmax,0) node[below left] {$x$};
+			\draw[->, thick] (0,\ymin) -- (0,\ymax) node[below left] {$y$};
+			\node[below left] at (0,0) {$0$};
+			% Droite y = 0.6x + 0.8
+			\draw[domain=-1:6.2, smooth, variable=\x, line width=1.5pt, blue] plot ({\x}, {0.6*\x + 0.8});
+			\node[blue, above left] at (5.8, 4.3) {$\mathcal{C}_f$};
+			% Coordonnées des points A et B
+			\coordinate (A) at (1.5, 1.7);
+			\coordinate (B) at (4.5, 3.5);
+			\coordinate (C) at (4.5, 1.7);
+			% Projections sur les axes
+			\draw[dashed, gray!60!black, thick] (A) -- (1.5, 0) node[below, black] {$x_A$};
+			\draw[dashed, gray!60!black, thick] (A) -- (0, 1.7) node[left, black] {$y_A$};
+			\draw[dashed, gray!60!black, thick] (B) -- (4.5, 0) node[below, black] {$x_B$};
+			\draw[dashed, gray!60!black, thick] (B) -- (0, 3.5) node[left, black] {$y_B$};
+			% Flèches d'accroissement
+			\draw[->, thick, green!50!black] (A) -- (C) node[midway, below, fill=white] {$x_B - x_A$};
+			\draw[->, thick, red!80!black] (C) -- (B) node[midway, right, fill=white] {$y_B - y_A$};
+			% Points A et B
+			\fill[black] (A) circle (2.5pt) node[above left] {$A$};
+			\fill[black] (B) circle (2.5pt) node[above left] {$B$};
+		\end{tikzpicture}
+	\end{center}
+\end{prop}
+
+\begin{ex}[Calculer un coefficient directeur]
+	Soit $f$ une fonction affine dont la droite représentative passe par les points $A\coordl{1}{4}$ et $B\coordl{4}{13}$.
+
+	D'après la propriété des accroissements, son coefficient directeur est :
+	\[
+		a = \dfrac{y_B - y_A}{x_B - x_A} = \dfrac{13 - 4}{4 - 1} = \dfrac{9}{3} = 3
+	\]
+\end{ex}
+
+\begin{meth}[Déterminer une fonction affine par le calcul]
+	Déterminons l'expression de la fonction affine $f(x) = ax + b$ telle que $f(-2) = 4$ et $f(3) = 1$.
+	\begin{enumerate}
+		\item \textbf{Calcul du coefficient directeur $a$ :}
+		      \[
+			      a = \dfrac{f(3) - f(-2)}{3 - (-2)} = \dfrac{1 - 4}{3 + 2} = \dfrac{-3}{5}
+		      \]
+
+		      Donc $f(x) = \dfrac{-3}{5}x + b$.
+		\item \textbf{Calcul de l'ordonnée à l'origine $b$ :}
+
+		      On sait que $f(3) = 1$, donc :
+		      \[
+			      \def\arraystretch{2}
+			      \begin{array}{rcl}
+				      \dfrac{-3}{5} \times 3 + b = 1 & \iff & \dfrac{-9}{5} + b = 1                           \\
+				                                     & \iff & b = 1 + \dfrac{9}{5}                            \\
+				                                     & \iff & b = \dfrac{5}{5} + \dfrac{9}{5} = \dfrac{14}{5}
+			      \end{array}
+		      \]
+
+	\end{enumerate}
+
+	On en conclut que $f(x) = \dfrac{-3}{5}x + \dfrac{14}{5}$.
+\end{meth}
+
+\section{Signe d'une fonction affine}
+
+\begin{prop}[Signe de $ax+b$]
+	Soit $f$ une fonction affine définie sur $\R$ par $f(x) = ax + b$ avec $a \neq 0$.
+
+	L'expression $ax + b$ s'annule pour une unique valeur :
+	\[
+		x = \dfrac{-b}{a}
+	\]
+
+	\begin{itemize}
+		\item Si $a > 0$, $ax + b$ est négatif pour $x < \dfrac{-b}{a}$ et positif pour $x > \dfrac{-b}{a}$.
+		\item Si $a < 0$, $ax + b$ est positif pour $x < \dfrac{-b}{a}$ et négatif pour $x > \dfrac{-b}{a}$.
+	\end{itemize}
+
+	Dans le tableau de signes, on place toujours le signe de $a$ \textbf{à droite du zéro}.
+\end{prop}
+
+\begin{remarque}
+	Pour compléter le tableau de signes de $f(x) = ax + b$, on peut aussi résoudre l'inéquation $f(x) > 0$ (ou $f(x) < 0$) afin de déterminer directement pour quelles valeurs de $x$ l'expression est positive (ou négative).
+\end{remarque}
+
+\begin{meth}[Dresser le tableau de signes d'une fonction affine]
+	\nline
+	\begin{enumerate}
+		\item Soit $f(x) = 3x - 12$.
+
+		      On résout $3x - 12 = 0 \iff 3x = 12 \iff x = 4$.
+
+		      Comme $a = 3 > 0$ :
+
+		      \begin{center}
+			      \begin{tikzpicture}[baseline=(current bounding box.center)]
+				      \tkzTabInit[lgt=1.5, espcl=2.5]{$x$ / 0.75, $f(x)$ / 0.75}{$-\infty$, $4$, $+\infty$}
+				      \tkzTabLine{, -, z, +, }
+			      \end{tikzpicture}
+			      \hspace{1cm}
+			      \begin{tikzpicture}[>=Stealth, baseline=(current bounding box.center), scale=0.75]
+				      \draw[->, thick] (-0.5,0) -- (4.5,0) node[right] {$x$};
+				      \draw[domain=0.5:3.5, line width=1.5pt, blue] plot ({\x}, {0.8*(\x - 2)});
+				      \fill[black] (2,0) circle (2.5pt) node[above left] {$4$};
+				      \node[red!80!black, draw, rounded corners=1.5pt, minimum size=1.3em, inner sep=1pt, fill=white] at (0.8, -0.75) {$-\vphantom{+}$};
+				      \node[green!50!black, draw, rounded corners=1.5pt, minimum size=1.3em, inner sep=1pt, fill=white] at (3.2, 0.75) {$+$};
+			      \end{tikzpicture}
+		      \end{center}
+
+		\item Soit $g(x) = -5x + 2$.
+
+		      On résout $-5x + 2 = 0 \iff -5x = -2 \iff x = 0{,}4$.
+
+		      Comme $a = -5 < 0$ :
+		      \begin{center}
+			      \begin{tikzpicture}[baseline=(current bounding box.center)]
+				      \tkzTabInit[lgt=1.5, espcl=2.5]{$x$ / 0.75, $g(x)$ / 0.75}{$-\infty$, $0{,}4$, $+\infty$}
+				      \tkzTabLine{, +, z, -, }
+			      \end{tikzpicture}
+			      \hspace{1cm}
+			      \begin{tikzpicture}[>=Stealth, baseline=(current bounding box.center), scale=0.75]
+				      \draw[->, thick] (-0.5,0) -- (4.5,0) node[right] {$x$};
+				      \draw[domain=0.5:3.5, line width=1.5pt, blue] plot ({\x}, {-0.8*(\x - 2)});
+				      \fill[black] (2,0) circle (2.5pt) node[above right] {$0{,}4$};
+				      \node[green!50!black, draw, rounded corners=1.5pt, minimum size=1.3em, inner sep=1pt, fill=white] at (0.8, 0.75) {$+$};
+				      \node[red!80!black, draw, rounded corners=1.5pt, minimum size=1.3em, inner sep=1pt, fill=white] at (3.2, -0.75) {$-\vphantom{+}$};
+			      \end{tikzpicture}
+		      \end{center}
+	\end{enumerate}
+\end{meth}
+
+\section{Modélisation et comparaison de deux fonctions affines}
+
+\begin{methode}[Comparer deux offres modélisées par des fonctions affines]
+	Pour comparer deux fonctions affines $f(x) = ax + b$ et $g(x) = cx + d$ (par exemple deux tarifs) :
+	\begin{enumerate}
+		\item Traduire chaque situation par son expression algébrique.
+		\item Résoudre l'équation $f(x) = g(x)$ pour trouver la valeur d'égalité (abscisse du point d'intersection des deux droites).
+		\item Comparer graphiquement la position relative des deux droites ou étudier le signe de $f(x) - g(x)$ pour conclure dans le contexte.
+	\end{enumerate}
+\end{methode}
+
+\begin{ex}[Comparer deux tarifs de location]
+	Une agence loue une camionnette à la journée selon deux tarifs :
+	\begin{itemize}
+		\item \textbf{Tarif A} : $20$~\texteuro{} de forfait, plus $0{,}50$~\texteuro{} par kilomètre, soit $f(x) = 0{,}5x + 20$.
+		\item \textbf{Tarif B} : $80$~\texteuro{} de forfait, plus $0{,}20$~\texteuro{} par kilomètre, soit $g(x) = 0{,}2x + 80$.
+	\end{itemize}
+	Cherchons la distance $x$ pour laquelle les deux tarifs sont égaux :
+	\[
+		\begin{array}{rcl}
+			f(x) = g(x) & \iff & 0{,}5x + 20 = 0{,}2x + 80   \\
+			            & \iff & 0{,}3x = 60                 \\
+			            & \iff & x = \dfrac{60}{0{,}3} = 200
+		\end{array}
+	\]
+
+	Pour $200$ km, les deux tarifs coûtent $f(200) = 0{,}5 \times 200 + 20 = 120$~\texteuro{}.
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, x=0.22mm, y=0.3mm]
+			\def\xmin{0}\def\xmax{340}
+			\def\ymin{0}\def\ymax{190}
+			\draw[xstep=50, ystep=40, gray!40, dashed] (\xmin,\ymin) grid (\xmax,\ymax);
+			\node[blue, above left, fill=white] at (310, 175) {Tarif A};
+			\node[red!80!black, below right, fill=white] at (280, 136) {Tarif B};
+			\draw[->, thick] (\xmin,0) -- (\xmax,0) node[right, fill=white] {$x$ (en km)};
+			\draw[->, thick] (0,\ymin) -- (0,\ymax) node[right, fill=white] {$y$ (en \eur)};
+			\foreach \x in {100,200,300} \draw (\x,2) -- (\x,-2) node[below] {$\x$};
+			\foreach \y in {40,80,120,160} \draw (2,\y) -- (-2,\y) node[left] {$\y$};
+			\draw[domain=0:320, smooth, variable=\x, line width=1.5pt, blue] plot ({\x}, {0.5*\x + 20});
+			\draw[domain=0:320, smooth, variable=\x, line width=1.5pt, red!80!black] plot ({\x}, {0.2*\x + 80});
+			\draw[dashed, gray!60!black, thick] (200, 120) -- (200, 0);
+			\draw[dashed, gray!60!black, thick] (200, 120) -- (0, 120);
+			\fill[black] (200, 120) circle (2.5pt);
+		\end{tikzpicture}
+	\end{center}
+
+	On conclut que pour moins de $200$ km, le tarif A est le plus avantageux ; au-delà de $200$ km, c'est le tarif B.
+\end{ex}
+
