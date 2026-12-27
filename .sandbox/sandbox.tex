@@ -5,5 +5,473 @@
 \date{\today}
 \begin{document}
 \tableofcontents
-\lipsum
+\chapter{Suites numériques}
+
+\section{Rappels de première : suites arithmétiques et géométriques}
+
+\begin{prop}[Suites arithmétiques et géométriques]
+	\nline
+	\begin{itemize}
+		\item Une suite $(u_n)$ est \textbf{arithmétique} s'il existe un réel $r$ (appelé \textbf{raison}) tel que, pour tout $n \in \N$ :
+		      \[
+			      u_{n+1} = u_n + r \qquad \text{(relation de récurrence)}.
+		      \]
+		      Pour tout $n \in \N$, on a $u_n = u_0 + nr$ et, plus généralement, $u_n = u_p + (n-p)r$.
+		\item Une suite $(v_n)$ est \textbf{géométrique} s'il existe un réel $q$ (appelé \textbf{raison}) tel que, pour tout $n \in \N$ :
+		      \[
+			      v_{n+1} = q \times v_n \qquad \text{(relation de récurrence)}.
+		      \]
+		      Pour tout $n \in \N$, on a $v_n = v_0 \times q^n$ et, plus généralement, $v_n = v_p \times q^{n-p}$.
+	\end{itemize}
+\end{prop}
+
+\begin{remarque}
+	\nline
+	\begin{itemize}
+		\item Pour montrer qu'une suite $(u_n)$ est arithmétique, on calcule $u_{n+1} - u_n$ : si le résultat est une constante indépendante de $n$, la suite est arithmétique.
+		\item Pour montrer qu'une suite $(v_n)$ est géométrique, on écrit $v_{n+1}$ sous la forme $q \times v_n$ avec $q$ constant (ou, si les termes ne sont pas nuls, on vérifie que $\dfrac{v_{n+1}}{v_n}$ est constant).
+		\item Un contre-exemple suffit pour montrer qu'une suite n'est ni arithmétique ni géométrique (deux écarts ou deux quotients différents entre termes consécutifs).
+	\end{itemize}
+\end{remarque}
+
+\begin{meth}[Modéliser une évolution par une suite arithmétique ou géométrique]
+	Une association de covoiturage compte $400$ membres en 2026. On compare deux modèles pour l'année $2026 + n$ :
+	\begin{itemize}
+		\item selon le modèle A, elle gagne $30$ membres par an ($a_n$ membres) ;
+		\item selon le modèle B, le nombre de membres augmente de $6\,\%$ par an ($b_n$ membres).
+	\end{itemize}
+	On a donc $a_0 = b_0 = 400$.
+	\begin{enumerate}
+		\item Exprimer $a_{n+1}$ en fonction de $a_n$ et $b_{n+1}$ en fonction de $b_n$ ; en déduire la nature de chaque suite.
+		\item Exprimer $a_n$ et $b_n$ en fonction de $n$.
+		\item Selon chaque modèle, combien l'association aura-t-elle de membres en 2036 ?
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item \begin{itemize}
+				      \item Pour tout $n \in \N$, $a_{n+1} = a_n + 30$ : la suite $(a_n)$ est arithmétique de raison $30$ et de premier terme $a_0 = 400$.
+				      \item Augmenter de $6\,\%$ revient à multiplier par $1{,}06$, donc $b_{n+1} = 1{,}06\,b_n$ : la suite $(b_n)$ est géométrique de raison $1{,}06$ et de premier terme $b_0 = 400$.
+			      \end{itemize}
+			\item On en déduit : $a_n = 400 + 30n$ et $b_n = 400 \times 1{,}06^n$.
+			\item En 2036, $n = 10$ :
+			      \[
+				      a_{10} = 400 + 30 \times 10 = 700 \qquad \text{et} \qquad b_{10} = 400 \times 1{,}06^{10} \approx 716{,}3.
+			      \]
+			      En 2036, l'association comptera $700$ membres selon le modèle A et environ $716$ membres selon le modèle B.
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\section{Limite d'une suite}
+
+\subsection{Limite infinie et recherche de seuil}
+
+\begin{definition}[Limite infinie]
+	On dit que la suite $(u_n)$ admet pour limite $+\infty$ si les termes $u_n$ deviennent aussi grands que l'on veut à partir d'un certain rang (c'est-à-dire dépassent n'importe quel seuil $A$, aussi grand soit-il, et ne redescendent plus en dessous). On note :
+	\[
+		\lim_{n \to +\infty} u_n = +\infty.
+	\]
+	De même, on dit que $(u_n)$ admet pour limite $-\infty$ si les termes $u_n$ deviennent aussi petits (négativement) que l'on veut à partir d'un certain rang, et on note $\lim_{n \to +\infty} u_n = -\infty$.
+\end{definition}
+
+\begin{ex}
+	La suite $(u_n)$ définie pour tout $n \in \N$ par $u_n = n^2$ a pour limite $+\infty$. On a par exemple :
+	\[
+		u_{100} = 100^2 = \np{10000} \qquad \text{et} \qquad u_{1000} = \np{1000}^2 = \np{1000000}.
+	\]
+\end{ex}
+
+\begin{meth}[Algorithme de recherche de seuil]
+	On considère la suite $(u_n)$ définie par $u_0 = 2$ et, pour tout entier $n \in \N$, $u_{n+1} = 4u_n$. Cette suite est croissante et tend vers $+\infty$.
+
+	Pour déterminer le plus petit entier $n$ tel que $u_n \ge A$ (pour un réel $A$ donné), on utilise une boucle \og tant que \fg{} :
+
+	\begin{lstlisting}[language=Python]
+def seuil(a):
+    n = 0
+    u = 2
+    while u < a:
+        n = n + 1
+        u = 4 * u
+    return n
+\end{lstlisting}
+
+	En exécutant \texttt{seuil(100)}, on obtient $n = 3$ (en effet, $u_2 = 32 < 100$ et $u_3 = 128 \ge 100$). À partir du rang $3$, tous les termes de la suite dépassent $100$.
+\end{meth}
+
+\subsection{Limite finie et suite convergente}
+
+\begin{definition}[Limite finie et convergence]
+	On dit que la suite $(u_n)$ admet pour limite le réel $\ell$ si les termes $u_n$ deviennent aussi proches de $\ell$ que l'on veut à partir d'un certain rang (tout intervalle ouvert contenant $\ell$ contient tous les termes $u_n$ à partir d'un certain rang). On note :
+	\[
+		\lim_{n \to +\infty} u_n = \ell.
+	\]
+	Une telle suite est dite \textbf{convergente}. Si elle existe, la limite est unique.
+\end{definition}
+
+\begin{ex}
+	La suite $(u_n)$ définie pour tout $n \in \N^*$ par $u_n = 1 + \dfrac{1}{n^2}$ converge vers $1$. On a par exemple :
+	\[
+		u_{100} = 1 + \dfrac{1}{100^2} = 1{,}0001 \qquad \text{et} \qquad u_{1000} = 1 + \dfrac{1}{\np{1000}^2} = 1{,}000001.
+	\]
+	\begin{center}
+		\begin{tikzpicture}[x=10mm, y=10mm, >=Stealth]
+			\draw[->, thick] (-0.4,0) -- (7.4,0) node[above, font=\small] {$n$};
+			\draw[->, thick] (0,-0.4) -- (0,3.6) node[left, font=\small] {$u_n$};
+			\draw[dotted, thick, rouge] (0,1) -- (7.2,1);
+			\node[left, font=\small, text=rouge] at (0,1) {$1$};
+			\foreach \x/\y in {1/3.1, 2/1.9, 3/1.45} {
+					\fill[noir] (\x,\y) circle (2.2pt);
+				}
+			\foreach \x/\y in {4/1.25, 5/1.16, 6/1.11, 7/1.08} {
+					\fill[rouge] (\x,\y) circle (2.2pt);
+				}
+			\draw[dashed, thick, vert] (4,0) -- (4,1.25);
+			\node[below, font=\footnotesize\bfseries, text=vert] at (4,0) {$N$};
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{definition}[Suite divergente]
+	Une suite qui n'est pas convergente est dite \textbf{divergente}.
+\end{definition}
+
+\begin{remarque}
+	Une suite divergente n'admet pas nécessairement une limite infinie : la suite de terme général $w_n = (-1)^n$ prend alternativement les valeurs $1$ et $-1$. Elle n'admet ni limite finie ni limite infinie ; elle est donc divergente.
+\end{remarque}
+
+\subsection{Limites des suites usuelles}
+
+\begin{prop}[Limites usuelles]
+	Pour tout entier $k \ge 1$ :
+
+	\noindent\begin{tblr}{
+			width = \linewidth,
+			colspec = {*{4}{X[c, m]}},
+			hlines,
+			vlines,
+			row{1} = {bg=bleu!10, font=\bfseries},
+			rowsep = 8pt,
+			colsep = 6pt
+		}
+		$\lim\limits_{n \to +\infty} n = +\infty$      & $\lim\limits_{n \to +\infty} n^2 = +\infty$      & $\lim\limits_{n \to +\infty} n^k = +\infty$      & $\lim\limits_{n \to +\infty} \sqrt{n} = +\infty$      \\
+		$\lim\limits_{n \to +\infty} \dfrac{1}{n} = 0$ & $\lim\limits_{n \to +\infty} \dfrac{1}{n^2} = 0$ & $\lim\limits_{n \to +\infty} \dfrac{1}{n^k} = 0$ & $\lim\limits_{n \to +\infty} \dfrac{1}{\sqrt{n}} = 0$ \\
+	\end{tblr}
+\end{prop}
+
+\begin{prop}[Limites usuelles]
+	Pour tout entier $k \ge 1$ :
+	\[
+		\lim_{n \to +\infty} n = +\infty, \qquad \lim_{n \to +\infty} n^2 = +\infty, \qquad \lim_{n \to +\infty} n^k = +\infty, \qquad \lim_{n \to +\infty} \sqrt{n} = +\infty.
+	\]
+	\[
+		\lim_{n \to +\infty} \dfrac{1}{n} = 0, \qquad \lim_{n \to +\infty} \dfrac{1}{n^2} = 0, \qquad \lim_{n \to +\infty} \dfrac{1}{n^k} = 0, \qquad \lim_{n \to +\infty} \dfrac{1}{\sqrt{n}} = 0.
+	\]
+	Une suite constante égale à $c$ converge vers $c$.
+\end{prop}
+
+\section{Opérations sur les limites}
+
+Dans les tableaux suivants, $\ell$ et $\ell'$ désignent des nombres réels, $\infty$ désigne $+\infty$ ou $-\infty$, et le signe du résultat suit la règle des signes. Les cases \textbf{F.I.} correspondent aux \textbf{formes indéterminées} (cas où les tableaux ne permettent pas de conclure directement).
+
+\begin{prop}[Somme, produit et quotient]
+	\nline
+	\begin{center}
+		\begin{tblr}{
+				width = \linewidth,
+				colspec = {Q[l, m, font=\bfseries] *{6}{Q[c, m]}},
+				hlines,
+				vlines,
+				row{1} = {bg=bleu!10, font=\bfseries},
+				rowsep = 4pt,
+				colsep = 5pt
+			}
+			Somme           &              &           &           &           &           &           \\
+			$\lim u_n$      & $\ell$       & $\ell$    & $\ell$    & $+\infty$ & $-\infty$ & $+\infty$ \\
+			$\lim v_n$      & $\ell'$      & $+\infty$ & $-\infty$ & $+\infty$ & $-\infty$ & $-\infty$ \\
+			$\lim(u_n+v_n)$ & $\ell+\ell'$ & $+\infty$ & $-\infty$ & $+\infty$ & $-\infty$ & F.I.      \\
+		\end{tblr}
+	\end{center}
+
+	\begin{center}
+		\begin{tblr}{
+				width = \linewidth,
+				colspec = {Q[l, m, font=\bfseries] *{4}{Q[c, m]}},
+				hlines,
+				vlines,
+				row{1} = {bg=bleu!10, font=\bfseries},
+				rowsep = 4pt,
+				colsep = 6pt
+			}
+			Produit                &                     &              &          &          \\
+			$\lim u_n$             & $\ell$              & $\ell \ne 0$ & $\infty$ & $0$      \\
+			$\lim v_n$             & $\ell'$             & $\infty$     & $\infty$ & $\infty$ \\
+			$\lim(u_n \times v_n)$ & $\ell \times \ell'$ & $\infty$     & $\infty$ & F.I.     \\
+		\end{tblr}
+	\end{center}
+
+	\begin{center}
+		\begin{tblr}{
+				width = \linewidth,
+				colspec = {Q[l, m, font=\bfseries] *{6}{Q[c, m]}},
+				hlines,
+				vlines,
+				row{1} = {bg=bleu!10, font=\bfseries},
+				rowsep = 4pt,
+				colsep = 5pt
+			}
+			Quotient              &                      &          &                          &               &          &      \\
+			$\lim u_n$            & $\ell$               & $\ell$   & $\ell \ne 0$ ou $\infty$ & $\infty$      & $\infty$ & $0$  \\
+			$\lim v_n$            & $\ell' \ne 0$        & $\infty$ & $0$ ($v_n$ signe cst.)   & $\ell' \ne 0$ & $\infty$ & $0$  \\
+			$\lim\frac{u_n}{v_n}$ & $\frac{\ell}{\ell'}$ & $0$      & $\infty$                 & $\infty$      & F.I.     & F.I. \\
+		\end{tblr}
+	\end{center}
+\end{prop}
+
+\begin{remarque}
+	Les quatre formes indéterminées se retiennent, par abus d'écriture, sous la forme :
+	\[
+		\text{\og } +\infty - \infty \text{ \fg{}}, \qquad \text{\og } 0 \times \infty \text{ \fg{}}, \qquad \text{\og } \dfrac{\infty}{\infty} \text{ \fg{}} \qquad \text{et} \qquad \text{\og } \dfrac{0}{0} \text{ \fg{}}.
+	\]
+\end{remarque}
+
+\begin{meth}[Calculer une limite par opérations]
+	Déterminer les limites des suites suivantes :
+	\begin{enumerate}
+		\item $u_n = n^2 + n$ ;
+		\item $v_n = \pa{\dfrac{1}{\sqrt{n}} + 1}(n^2 + 3)$ ;
+		\item $w_n = \dfrac{2}{-n^2 - 3}$.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item $\lim_{n \to +\infty} n^2 = +\infty$ et $\lim_{n \to +\infty} n = +\infty$, donc par somme $\lim_{n \to +\infty} u_n = +\infty$.
+			\item $\lim_{n \to +\infty} \dfrac{1}{\sqrt{n}} = 0$, donc $\lim_{n \to +\infty} \pa{\dfrac{1}{\sqrt{n}} + 1} = 1$. Par ailleurs, $\lim_{n \to +\infty} n^2 = +\infty$, donc $\lim_{n \to +\infty} (n^2 + 3) = +\infty$. Par produit, $\lim_{n \to +\infty} v_n = +\infty$.
+			\item $\lim_{n \to +\infty} n^2 = +\infty$, donc $\lim_{n \to +\infty} (-n^2 - 3) = -\infty$. Par quotient, $\lim_{n \to +\infty} w_n = 0$.
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\section{Limites et comparaisons}
+
+\begin{thm}[Théorèmes de comparaison]
+	Soit $(u_n)$ et $(v_n)$ deux suites telles que, à partir d'un certain rang, $u_n \le v_n$.
+	\begin{itemize}
+		\item Si $\lim_{n \to +\infty} u_n = +\infty$, alors $\lim_{n \to +\infty} v_n = +\infty$.
+		\item Si $\lim_{n \to +\infty} v_n = -\infty$, alors $\lim_{n \to +\infty} u_n = -\infty$.
+	\end{itemize}
+\end{thm}
+
+\begin{meth}[Déterminer une limite infinie par comparaison]
+	Déterminer la limite de la suite $(u_n)$ définie pour tout $n \in \N$ par $u_n = n^2 + (-1)^n$.
+
+	\begin{correction}
+		Pour tout $n \in \N$, on a $(-1)^n \ge -1$, donc $n^2 + (-1)^n \ge n^2 - 1$.
+
+		Or $\lim_{n \to +\infty} (n^2 - 1) = +\infty$. Par comparaison, $\lim_{n \to +\infty} u_n = +\infty$.
+	\end{correction}
+\end{meth}
+
+\begin{thm}[Théorème des gendarmes (ou d'encadrement)]
+	Soit $(u_n)$, $(v_n)$ et $(w_n)$ trois suites telles que, à partir d'un certain rang, $u_n \le v_n \le w_n$.
+
+	Si $\lim_{n \to +\infty} u_n = \ell$ et $\lim_{n \to +\infty} w_n = \ell$ (avec $\ell \in \R$), alors $\lim_{n \to +\infty} v_n = \ell$.
+\end{thm}
+
+\begin{meth}[Déterminer une limite finie par encadrement]
+	Déterminer la limite de la suite $(u_n)$ définie pour tout $n \in \N^*$ par $u_n = 3 + \dfrac{2 \times (-1)^n}{n}$.
+
+	\begin{correction}
+		Pour tout $n \in \N^*$, on a $-1 \le (-1)^n \le 1$, donc en multipliant par $2 > 0$ puis en divisant par $n > 0$ :
+		\[
+			-\dfrac{2}{n} \le \dfrac{2 \times (-1)^n}{n} \le \dfrac{2}{n},
+		\]
+		d'où, en ajoutant $3$ :
+		\[
+			3 - \dfrac{2}{n} \le u_n \le 3 + \dfrac{2}{n}.
+		\]
+		Or $\lim_{n \to +\infty} \dfrac{2}{n} = 0$, donc $\lim_{n \to +\infty} \pa{3 - \dfrac{2}{n}} = \lim_{n \to +\infty} \pa{3 + \dfrac{2}{n}} = 3$.
+
+		D'après le théorème des gendarmes, $\lim_{n \to +\infty} u_n = 3$.
+	\end{correction}
+\end{meth}
+
+\chapter{Suites géométriques et arithmético-géométriques}
+
+\section{Comportement à l'infini des suites géométriques}
+
+\subsection{Limite de $q^n$}
+
+\begin{prop}[Limite de $q^n$]
+	Soit $q$ un nombre réel.
+	\begin{center}
+		\begin{tblr}{
+				width = \linewidth,
+				colspec = {Q[l, m, font=\bfseries] *{4}{Q[c, m]}},
+				hlines,
+				vlines,
+				row{1} = {bg=bleu!10, font=\bfseries},
+				rowsep = 5pt,
+				colsep = 8pt
+			}
+			$q$                        & $q \le -1$    & $-1 < q < 1$ & $q = 1$ & $q > 1$   \\
+			$\lim_{n \to +\infty} q^n$ & pas de limite & $0$          & $1$     & $+\infty$ \\
+		\end{tblr}
+	\end{center}
+\end{prop}
+
+\begin{ex}
+	\nline
+	\begin{itemize}
+		\item $\lim_{n \to +\infty} 4^n = +\infty$ car $4 > 1$.
+		\item $\lim_{n \to +\infty} \pa{\dfrac{1}{3}}^n = 0$ car $-1 < \dfrac{1}{3} < 1$.
+		\item $\lim_{n \to +\infty} (1 + 0{,}5^n) = 1$ car $\lim_{n \to +\infty} 0{,}5^n = 0$.
+	\end{itemize}
+\end{ex}
+
+\subsection{Somme des termes d'une suite géométrique et limite}
+
+\begin{prop}[Somme de termes consécutifs d'une suite géométrique]
+	Pour tout entier naturel $n$ et tout réel $q \ne 1$, on a :
+	\[
+		1 + q + q^2 + \dots + q^n = \dfrac{1 - q^{n+1}}{1 - q}.
+	\]
+	Plus généralement, pour une suite géométrique $(u_n)$ de raison $q \ne 1$ :
+	\[
+		u_0 + u_1 + \dots + u_n = u_0 \times \dfrac{1 - q^{n+1}}{1 - q}.
+	\]
+	Si $-1 < q < 1$, alors $\lim_{n \to +\infty} q^{n+1} = 0$, donc :
+	\[
+		\lim_{n \to +\infty} \pa{1 + q + \dots + q^n} = \dfrac{1}{1 - q}.
+	\]
+\end{prop}
+
+\begin{attention}
+	La somme $1 + q + q^2 + \dots + q^n$ comporte $n + 1$ termes (d'où l'exposant $n + 1$). La limite $\dfrac{1}{1 - q}$ n'est valable que si $-1 < q < 1$ ; si $q > 1$, la somme tend vers $+\infty$.
+\end{attention}
+
+\begin{meth}[Calculer la limite d'une somme de termes géométriques]
+	Soit $(u_n)$ la suite géométrique de raison $0{,}2$ et de premier terme $u_0 = 4$. On note $S_n = u_0 + u_1 + \dots + u_n$. Calculer la limite de la suite $(S_n)$.
+
+	\begin{correction}
+		On a :
+		\[
+			S_n = 4(1 + 0{,}2 + 0{,}2^2 + \dots + 0{,}2^n) = 4 \times \dfrac{1 - 0{,}2^{n+1}}{1 - 0{,}2} = 5(1 - 0{,}2^{n+1}).
+		\]
+		Or $\lim_{n \to +\infty} 0{,}2^{n+1} = 0$ car $-1 < 0{,}2 < 1$. Par somme puis par produit, $\lim_{n \to +\infty} S_n = 5$.
+	\end{correction}
+\end{meth}
+
+\section{Suites arithmético-géométriques}
+
+\begin{definition}[Suite arithmético-géométrique]
+	Une suite $(u_n)$ est dite \textbf{arithmético-géométrique} s'il existe deux réels $a$ et $b$ tels que, pour tout $n \in \N$ :
+	\[
+		u_{n+1} = au_n + b.
+	\]
+\end{definition}
+
+\begin{prop}[Suite auxiliaire géométrique]
+	Soit $(u_n)$ une suite vérifiant, pour tout $n \in \N$, $u_{n+1} = au_n + b$ avec $a \ne 1$. Soit $c = \dfrac{b}{1 - a}$ la solution constante vérifiant $c = ac + b$.
+
+	Alors la suite $(v_n)$ définie pour tout $n \in \N$ par $v_n = u_n - c$ est géométrique de raison $a$, et :
+	\[
+		u_n = (u_0 - c) \times a^n + c.
+	\]
+	Si $-1 < a < 1$, la suite $(u_n)$ converge vers $c$.
+\end{prop}
+
+\begin{meth}[Étudier une suite arithmético-géométrique]
+	Un investisseur dépose $\np{5000}\eur$ sur un compte rémunéré à $3\,\%$ par an. Chaque année suivante, il dépose $300\eur$ de plus. On note $u_n$ la somme épargnée à l'année $n$. On a $u_0 = \np{5000}$ et $u_{n+1} = 1{,}03\,u_n + 300$.
+	\begin{enumerate}
+		\item Démontrer que la suite constante $(c_n)$ définie par $c_n = -\np{10000}$ vérifie la même relation de récurrence.
+		\item Prouver que la suite $(v_n)$ définie par $v_n = u_n - c_n = u_n + \np{10000}$ est géométrique ; préciser sa raison et son premier terme.
+		\item En déduire l'expression de $u_n$ en fonction de $n$, puis déterminer la limite de $(u_n)$.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item $1{,}03\,c_n + 300 = 1{,}03 \times (-\np{10000}) + 300 = -\np{10300} + 300 = -\np{10000} = c_{n+1}$.
+			\item Pour tout $n \in \N$ :
+			      \[
+				      \def\arraystretch{1.4}
+				      \begin{array}{rl}
+					      v_{n+1} & = u_{n+1} + \np{10000} = 1{,}03\,u_n + 300 + \np{10000} \\
+					              & = 1{,}03\,u_n + \np{10300} = 1{,}03(u_n + \np{10000})   \\
+					              & = 1{,}03\,v_n.
+				      \end{array}
+			      \]
+			      Donc $(v_n)$ est géométrique de raison $1{,}03$ et de premier terme $v_0 = \np{5000} + \np{10000} = \np{15000}$.
+			\item On en déduit $v_n = \np{15000} \times 1{,}03^n$, puis $u_n = \np{15000} \times 1{,}03^n - \np{10000}$.
+
+			      Comme $1{,}03 > 1$, $\lim_{n \to +\infty} 1{,}03^n = +\infty$, donc $\lim_{n \to +\infty} u_n = +\infty$.
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\section{Représentation graphique d'une suite $u_{n+1} = f(u_n)$}
+
+\begin{thm}[Point fixe et limite]
+	Soit $f$ une fonction définie et continue sur un intervalle $I$ et $(u_n)$ une suite telle que, pour tout $n \in \N$, $u_n \in I$ et $u_{n+1} = f(u_n)$.
+
+	Si $(u_n)$ converge vers un réel $\ell \in I$, alors $f(\ell) = \ell$.
+\end{thm}
+
+\begin{meth}[Représenter une suite définie par récurrence et conjecturer sa limite]
+	Soit $(u_n)$ la suite définie par $u_0 = 0$ et, pour tout $n \in \N$, $u_{n+1} = f(u_n)$, où $f(x) = 0{,}5x + 2$.
+
+	Pour représenter graphiquement les premiers termes, on trace la droite d'équation $y = x$ et la courbe $\Cf$ de $f$. On place $u_0$ sur l'axe des abscisses, on monte verticalement jusqu'à $\Cf$ (pour lire $u_1 = f(u_0)$), puis on se déplace horizontalement jusqu'à la droite $y = x$ pour reporter $u_1$ en abscisse. On répète le procédé pour $u_2$ et $u_3$.
+
+	\begin{center}
+		\begin{tikzpicture}[x=12mm, y=12mm, >=Stealth]
+			\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=1] (5,5);
+			\draw[->, thick] (-0.2,0) -- (5.3,0) node[above, font=\small] {$x$};
+			\draw[->, thick] (0,-0.2) -- (0,5.3) node[left, font=\small] {$y$};
+			\foreach \x in {1,2,3,4} { \draw (\x,0.08) -- (\x,-0.08) node[below, font=\footnotesize] {$\x$}; }
+			\foreach \y in {1,2,3,4} { \draw (0.08,\y) -- (-0.08,\y) node[left, font=\footnotesize] {$\y$}; }
+			\draw[thick, gris, domain=0:5, samples=2] plot (\x, {\x}) node[left, font=\footnotesize] {$y = x$};
+			\draw[thick, bleu, domain=0:5, samples=2] plot (\x, {0.5*\x + 2});
+			\node[above left, font=\small, text=bleu] at (1.5,2.9) {$\Cf$};
+			% Escalier : u0=0 -> u1=2 -> u2=3 -> u3=3.5
+			\draw[thick, rouge] (0,0) -- (0,2) -- (2,2) -- (2,3) -- (3,3) -- (3,3.5) -- (3.5,3.5);
+			\draw[dashed, rouge] (2,2) -- (2,0);
+			\draw[dashed, rouge] (3,3) -- (3,0);
+			\draw[dashed, rouge] (3.5,3.5) -- (3.5,0);
+			\foreach \x/\lab in {0/u_0, 2/u_1, 3/u_2, 3.5/u_3} {
+					\node[rouge, font=\normalsize] at (\x,0) {$\times$};
+					\node[below, font=\footnotesize\bfseries, text=rouge, yshift=-3pt] at (\x,0) {$\lab$};
+				}
+		\end{tikzpicture}
+	\end{center}
+
+	On conjecture que la suite $(u_n)$ est croissante et converge vers $4$, abscisse du point d'intersection des deux droites. En supposant la convergence, la limite $\ell$ vérifie $0{,}5\ell + 2 = \ell$, soit $0{,}5\ell = 2$, d'où $\ell = 4$.
+\end{meth}
+
+\section{Récapitulatif du chapitre}
+
+\begin{center}
+	\nline
+	\begin{tblr}{
+			width = \linewidth,
+			colspec = {Q[l, m, font=\bfseries] X[l, m]},
+			hlines,
+			vlines,
+			row{1} = {bg=bleu!10, font=\bfseries},
+			rowsep = 6pt,
+			colsep = 8pt
+		}
+		Notion                   & À retenir                                                                                         \\
+		Modèles de référence     & Arithmétique : $u_n = u_0 + nr$ ; géométrique : $u_n = u_0 q^n$                                   \\
+		Limites usuelles         & $n, n^2, \sqrt{n} \to +\infty$ ; $\dfrac{1}{n}, \dfrac{1}{n^2}, \dfrac{1}{\sqrt{n}} \to 0$        \\
+		Comparaison / Gendarmes  & Limite infinie par comparaison ; limite finie par encadrement                                     \\
+		Limite de $q^n$          & $0$ si $-1 < q < 1$ ; $1$ si $q = 1$ ; $+\infty$ si $q > 1$ ; pas de limite si $q \le -1$         \\
+		Somme géométrique        & $1 + q + \dots + q^n = \dfrac{1 - q^{n+1}}{1 - q}$ ; tend vers $\dfrac{1}{1 - q}$ si $-1 < q < 1$ \\
+		Arithmético-géométrique  & $u_{n+1} = au_n + b$ : $c = \dfrac{b}{1-a}$, $v_n = u_n - c$ géométrique de raison $a$            \\
+		Suite $u_{n+1} = f(u_n)$ & Escalier entre $\Cf$ et $y = x$ ; limite éventuelle solution de $f(\ell) = \ell$                  \\
+	\end{tblr}
+\end{center}
 \end{document}
