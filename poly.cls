@@ -112,6 +112,7 @@
 \nc{\lt}{\ifmmode{<}\else\textless\fi}
 \nc{\gt}{\ifmmode{>}\else\textgreater\fi}
 \nc{\dint}{\displaystyle\int}
+\nc{\dlim}{\displaystyle\lim}
 \nc{\dx}{\mathrm{d}x}
 \nc{\dy}{\mathrm{d}y}
 \nc{\dz}{\mathrm{d}z}

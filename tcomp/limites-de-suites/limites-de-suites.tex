@@ -1,0 +1,471 @@
+\chapter{Limites et comparaisons de suites}
+
+\section{Limite d'une suite}
+
+\subsection{Limite infinie}
+
+\begin{defin}[Limite infinie]
+	On dit que $(u_n)$ admet pour \textbf{limite} $+\infty$ si $u_n$ devient aussi grand que l'on veut à partir d'un certain rang.
+
+	On note :
+	\[
+		\dlim_{n \to +\infty} u_n = +\infty
+	\]
+
+	De même, on note $\dlim_{n \to +\infty} u_n = -\infty$ lorsque $u_n$ devient négatif de plus en plus grand en valeur absolue à partir d'un certain rang.
+\end{defin}
+
+\begin{ex}
+	La suite $(u_n)$ définie par $u_n = n^2$ a pour limite $+\infty$.
+
+	Par exemple :
+	\[
+		u_{100} = \np{10000}, \qquad u_{1000} = \np{1000000}
+	\]
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick]
+			\draw[->] (0,0) -- (6.2,0) node[above] {$n$};
+			\draw[->] (0,0) -- (0,4.2) node[right] {$u_n$};
+			\draw[dotted, vert, domain=0:5.3] plot (\x , {0.14*\x*\x});
+			\foreach \n in {0,1,2,3,4,5} {
+					\pgfmathsetmacro{\y}{0.14*\n*\n}
+					\draw (\n,0.08) -- (\n,-0.08) node[below, font=\small] {$\n$};
+					\fill[bleu] (\n,\y) circle (2pt);
+				}
+			\draw[dashed, rouge] (0,3.3) -- (5.8,3.3);
+			\node[left, font=\small] at (0,3.3) {$A$};
+			\node[above right, font=\small, text=bleu] at (4.3,1.6) {$u_n = n^2$};
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{meth}[Déterminer un rang de seuil par algorithme]
+
+	On considère la suite $(u_n)$ définie par $u_0 = 2$ et $u_{n+1} = 4u_n$. Elle est croissante et admet pour limite $+\infty$.
+
+	À l'aide de la fonction Python ci-dessous, déterminer le plus petit entier $n$ tel que $u_n \ge 100$ (et expliquer ce que renvoie \texttt{seuil(100)}).
+
+	\begin{lstlisting}
+def seuil(a):
+    n = 0
+    u = 2
+    while u < a:
+        n = n + 1
+        u = 4 * u
+    return n
+\end{lstlisting}
+
+	\begin{correction}
+		Pour $a = 100$, la boucle s'exécute tant que $u < 100$ :
+		\begin{multicols}{2}
+			\begin{itemize}
+				\item départ : $n = 0$, $u = 2 < 100$ ;
+				\item tour 1 : $n = 1$, $u = 8 < 100$ ;
+				\item tour 2 : $n = 2$, $u = 32 < 100$ ;
+				\item tour 3 : $n = 3$, $u = 128 \ge 100$ (la boucle s'arrête).
+			\end{itemize}
+		\end{multicols}
+
+		L'appel \texttt{seuil(100)} renvoie donc $n = 3$ : à partir du rang $3$, tous les termes de la suite sont supérieurs ou égaux à $100$.
+		\begin{lstlisting}
+>>> seuil(100)
+3
+\end{lstlisting}
+	\end{correction}
+\end{meth}
+
+\subsection{Limite finie}
+
+\begin{defin}[Suite convergente et suite divergente]
+	On dit que la suite $(u_n)$ admet pour \textbf{limite} le réel $L$ si $u_n$ est aussi proche de $L$ que l'on veut à partir d'un certain rang.
+
+	On note :
+	\[
+		\dlim_{n \to +\infty} u_n = L
+	\]
+
+	Une telle suite est dite \textbf{convergente}.
+
+	Toute suite qui n'est pas convergente est dite \textbf{divergente}.
+\end{defin}
+
+\begin{rem}
+	Une suite divergente n'admet pas nécessairement de limite infinie.
+
+	Par exemple, la suite de terme général $(-1)^n$ prend alternativement les valeurs $-1$ et $1$ : elle n'a ni limite finie ni limite infinie.
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick]
+			\draw[->] (-0.4,0) -- (8.5,0) node[right] {$n$};
+			\draw[->] (0,-1.6) -- (0,1.6) node[above] {$u_n$};
+			\draw[dashed, rouge] (0,1) -- (8.2,1) node[right, font=\small] {$y = 1$};
+			\draw[dashed, rouge] (0,-1) -- (8.2,-1) node[right, font=\small] {$y = -1$};
+			\foreach \n in {0,1,2,3,4,5,6,7,8} {
+					\pgfmathsetmacro{\y}{(-1)^\n}
+					\fill[bleu] (\n,\y) circle (2pt);
+					\ifnum\n>0
+						\draw (\n,0.08) -- (\n,-0.08) node[below, font=\small] {$\n$};
+					\fi
+				}
+			\node[left, font=\small] at (0,1) {$1$};
+			\node[left, font=\small] at (0,-1) {$-1$};
+			\node[above, font=\small, text=bleu] at (4,1.15) {$u_n = (-1)^n$};
+		\end{tikzpicture}
+	\end{center}
+\end{rem}
+
+\begin{ex}
+	Pour $u_n = 1 + \dfrac{1}{n^2}$ ($n \ge 1$), on a $u_{100} = \np{1.0001}$ et $u_{\np{1000}} = \np{1.000001}$, donc $\dlim_{n \to +\infty} u_n = 1$.
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick]
+			\draw[->] (-0.4,0) -- (8.5,0) node[right] {$n$};
+			\draw[->] (0,-0.3) -- (0,4.2) node[above] {$u_n$};
+			\draw[dashed, rouge] (0,2.2) -- (8.2,2.2) node[right, font=\small] {$y = 1$};
+			\foreach \n in {1,2,3,4,5,6,7,8} {
+					\pgfmathsetmacro{\y}{2.2 + 1.8/(\n*\n)}
+					\fill[bleu] (\n,\y) circle (2pt);
+					\draw (\n,0.08) -- (\n,-0.08) node[below, font=\small] {$\n$};
+				}
+			\node[above right, font=\small, text=bleu] at (2.2,3.4) {$u_n = 1 + \frac{1}{n^2}$ ($C_2$)};
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\subsection{Limites des suites usuelles}
+
+\begin{prop}[Limites usuelles]
+	Pour tout entier $k \ge 1$ :
+	\begin{center}
+		\begin{tblr}{ width = \linewidth, colspec = {*{4}{X[c, m]}}, hlines, vlines, rowsep = 5pt, colsep = 2pt }
+			$\dlim_{n \to +\infty} n = +\infty$     & $\dlim_{n \to +\infty} n^2 = +\infty$     & $\dlim_{n \to +\infty} n^k = +\infty$     & $\dlim_{n \to +\infty} \sqrt{n} = +\infty$     \\
+			$\dlim_{n \to +\infty} \frac{1}{n} = 0$ & $\dlim_{n \to +\infty} \frac{1}{n^2} = 0$ & $\dlim_{n \to +\infty} \frac{1}{n^k} = 0$ & $\dlim_{n \to +\infty} \frac{1}{\sqrt{n}} = 0$ \\
+		\end{tblr}
+	\end{center}
+\end{prop}
+
+\section{Opérations sur les limites}
+
+\subsection{Propriétés opératoires}
+
+\begin{prop}[Somme, produit et quotient]
+	\nline
+	\begin{center}
+		\begin{tblr}{ width = \linewidth, colspec = {Q[r, m, bg=gray!20, font=\bfseries] *{6}{X[c, m]}}, hlines, vlines, rowsep = 6pt, colsep = 4pt }
+			\SetCell[c=7]{c, bg=bleu!10, font=\bfseries} Somme &        &           &           &           &           &              \\
+			$\lim u_n$                                         & $L$    & $L$       & $L$       & $+\infty$ & $-\infty$ & $+\infty$    \\
+			$\lim v_n$                                         & $L'$   & $+\infty$ & $-\infty$ & $+\infty$ & $-\infty$ & $-\infty$    \\
+			$\lim (u_n+v_n)$                                   & $L+L'$ & $+\infty$ & $-\infty$ & $+\infty$ & $-\infty$ & F.I.$^{(*)}$ \\
+		\end{tblr}
+	\end{center}
+
+	\begin{center}
+		\begin{tblr}{ width = \linewidth, colspec = {Q[r, m, bg=gray!20, font=\bfseries] *{4}{X[c, m]}}, hlines, vlines, rowsep = 6pt, colsep = 4pt }
+			\SetCell[c=5]{c, bg=bleu!10, font=\bfseries} Produit &               &                &                &          \\
+			$\lim u_n$                                           & $L$           & $L$            & $\infty$       & $0$      \\
+			$\lim v_n$                                           & $L'$          & $\infty$       & $\infty$       & $\infty$ \\
+			$\lim (u_n \times v_n)$                              & $L \times L'$ & $\infty^{(*)}$ & $\infty^{(*)}$ & F.I.     \\
+		\end{tblr}
+	\end{center}
+
+	\begin{center}
+		\begin{tblr}{ width = \linewidth, colspec = {Q[r, m, bg=gray!20, font=\bfseries] *{6}{X[c, m]}}, hlines, vlines, rowsep = 6pt, colsep = 4pt }
+			\SetCell[c=7]{c, bg=bleu!10, font=\bfseries} Quotient &                 &                &          &                &          &      \\
+			$\lim u_n$                                            & $L$             & $L \neq 0$     & $L$      & $\infty$       & $\infty$ & $0$  \\
+			$\lim v_n$                                            & $L' \neq 0$     & $0$            & $\infty$ & $L$            & $\infty$ & $0$  \\
+			$\lim \dfrac{u_n}{v_n}$                               & $\dfrac{L}{L'}$ & $\infty^{(*)}$ & $0$      & $\infty^{(*)}$ & F.I.     & F.I. \\
+		\end{tblr}
+	\end{center}
+\end{prop}
+
+\begin{rem}
+	Les astérisques ${(*)}$ signalent qu'il faut appliquer la règle des signes.
+
+	Les quatre \textbf{formes indéterminées} (F.I.) à connaître sont :
+	\[
+		\infty - \infty \qquad 0 \times \infty \qquad \dfrac{\infty}{\infty} \qquad \dfrac{0}{0}
+	\]
+\end{rem}
+
+\begin{meth}[Calculer une limite par opérations]
+
+	Déterminer les limites suivantes :
+	\begin{enumerate}
+		\item $\dlim_{n \to +\infty} (n^2 + n)$ ;
+		\item $\dlim_{n \to +\infty} \pa{\dfrac{1}{\sqrt{n}} + 1}(n^2 + 3)$ ;
+		\item $\dlim_{n \to +\infty} \dfrac{2}{-n^2 - 3}$.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item On cherche $\dlim_{n \to +\infty} (n^2 + n)$.
+
+			      On a : $\begin{cases}
+					      \dlim_{n \to +\infty} n^2 = +\infty \\[4pt]
+					      \dlim_{n \to +\infty} n = +\infty
+				      \end{cases}$
+
+			      \ms
+
+			      D'après la propriété donnant la limite d'une \textbf{somme} :
+			      \[
+				      \lim_{n \to +\infty} (n^2 + n) = +\infty
+			      \]
+
+			\item On cherche $\dlim_{n \to +\infty} \pa{\dfrac{1}{\sqrt{n}} + 1}(n^2 + 3)$.
+
+			      On a : $\begin{cases}
+					      \dlim_{n \to +\infty} \dfrac{1}{\sqrt{n}} = 0 \quad \text{donc} \quad \dlim_{n \to +\infty} \pa{\dfrac{1}{\sqrt{n}} + 1} = 1 \\[8pt]
+					      \dlim_{n \to +\infty} n^2 = +\infty \quad \text{donc} \quad \dlim_{n \to +\infty} (n^2 + 3) = +\infty
+				      \end{cases}$
+
+			      \ms
+
+			      D'après la propriété donnant la limite d'un \textbf{produit} :
+			      \[
+				      \lim_{n \to +\infty} \pa{\dfrac{1}{\sqrt{n}} + 1}(n^2 + 3) = +\infty
+			      \]
+
+			\item On cherche $\dlim_{n \to +\infty} \dfrac{2}{\pa{-n^2 - 3}}$.
+
+			      On a :
+			      \[
+				      \lim_{n \to +\infty} n^2 = +\infty
+				      \implies \lim_{n \to +\infty} (-n^2) = -\infty
+				      \implies \lim_{n \to +\infty} (-n^2 - 3) = -\infty
+			      \]
+
+			      D'après la propriété donnant la limite d'un \textbf{quotient} (numérateur constant égal à $2$ et dénominateur tendant vers $-\infty$) :
+			      \[
+				      \lim_{n \to +\infty} \dfrac{2}{\pa{-n^2 - 3}} = 0
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\subsection{Lever une indétermination par factorisation}
+\begin{meth}[Factoriser par le terme dominant]
+	Déterminer les limites suivantes :
+	\begin{enumerate}
+		\item $\dlim_{n \to +\infty} (n - 3\sqrt{n})$
+		\item $\dlim_{n \to +\infty} (n^2 - 5n + 1)$
+		\item $\dlim_{n \to +\infty} \dfrac{3n^2 + 1}{n^2 + 4}$
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item On cherche $\dlim_{n \to +\infty} (n - 3\sqrt{n})$.
+
+			      On a : $\begin{cases}
+					      \dlim_{n \to +\infty} n = +\infty \\[4pt]
+					      \dlim_{n \to +\infty} (-3\sqrt{n}) = -\infty
+				      \end{cases}$
+
+			      \ms
+
+			      Il s'agit d'une forme indéterminée du type $\infty - \infty$.
+
+			      On lève l'indétermination en factorisant par $n$ (pour $n \ge 1$) :
+			      \[
+				      n - 3\sqrt{n} = n\pa{1 - \dfrac{3\sqrt{n}}{n}} = n\pa{1 - \dfrac{3}{\sqrt{n}}}
+			      \]
+
+			      Or, on a : $\begin{cases}
+					      \dlim_{n \to +\infty} n = +\infty \\[6pt]
+					      \dlim_{n \to +\infty} \dfrac{3}{\sqrt{n}} = 0 \quad \text{donc} \quad \dlim_{n \to +\infty} \pa{1 - \dfrac{3}{\sqrt{n}}} = 1
+				      \end{cases}$
+
+			      \ms
+
+			      D'après la propriété donnant la limite d'un \textbf{produit} :
+			      \[
+				      \lim_{n \to +\infty} (n - 3\sqrt{n}) = +\infty
+			      \]
+
+			\item On cherche $\dlim_{n \to +\infty} (n^2 - 5n + 1)$.
+
+			      On a : $\begin{cases}
+					      \dlim_{n \to +\infty} n^2 = +\infty \\[4pt]
+					      \dlim_{n \to +\infty} (-5n + 1) = -\infty
+				      \end{cases}$
+
+			      \ms
+
+			      Il s'agit d'une forme indéterminée du type $\infty - \infty$.
+
+			      On lève l'indétermination en factorisant par $n^2$, le terme de plus haut degré (pour $n \ge 1$) :
+			      \[
+				      n^2 - 5n + 1 = n^2\pa{1 - \dfrac{5n}{n^2} + \dfrac{1}{n^2}} = n^2\pa{1 - \dfrac{5}{n} + \dfrac{1}{n^2}}
+			      \]
+
+			      Or, on a : $\begin{cases}
+					      \dlim_{n \to +\infty} \dfrac{5}{n} = 0 \\[6pt]
+					      \dlim_{n \to +\infty} \dfrac{1}{n^2} = 0
+				      \end{cases}
+				      \quad \text{donc par somme} \quad
+				      \dlim_{n \to +\infty} \pa{1 - \dfrac{5}{n} + \dfrac{1}{n^2}} = 1.$
+
+			      \ms
+
+			      Comme de plus $\dlim_{n \to +\infty} n^2 = +\infty$, d'après la propriété donnant la limite d'un \textbf{produit} :
+			      \[
+				      \lim_{n \to +\infty} (n^2 - 5n + 1) = +\infty
+			      \]
+
+			\item On cherche $\dlim_{n \to +\infty} \dfrac{3n^2 + 1}{n^2 + 4}$.
+
+			      On a : $\begin{cases}
+					      \dlim_{n \to +\infty} (3n^2 + 1) = +\infty \\[4pt]
+					      \dlim_{n \to +\infty} (n^2 + 4) = +\infty
+				      \end{cases}$
+
+			      \ms
+
+			      Il s'agit d'une forme indéterminée du type $\dfrac{\infty}{\infty}$.
+
+			      On lève l'indétermination en factorisant le numérateur et le dénominateur par $n^2$ (pour $n \ge 1$) :
+			      \[
+				      \dfrac{3n^2 + 1}{n^2 + 4} = \dfrac{n^2\pa{3 + \dfrac{1}{n^2}}}{n^2\pa{1 + \dfrac{4}{n^2}}} = \dfrac{3 + \dfrac{1}{n^2}}{1 + \dfrac{4}{n^2}}
+			      \]
+
+			      Or, on a : $\begin{cases}
+					      \dlim_{n \to +\infty} \pa{3 + \dfrac{1}{n^2}} = 3 \\[8pt]
+					      \dlim_{n \to +\infty} \pa{1 + \dfrac{4}{n^2}} = 1
+				      \end{cases}$
+
+			      \ms
+
+			      D'après la propriété donnant la limite d'un \textbf{quotient} :
+			      \[
+				      \lim_{n \to +\infty} \dfrac{3n^2 + 1}{n^2 + 4} = \dfrac{3}{1} = 3
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\section{Limites et comparaison}
+
+\subsection{Théorèmes de comparaison}
+
+\begin{thm}[Comparaison vers l'infini]
+	\nline
+	\begin{wrapstuff}[r]
+		\begin{tikzpicture}[>=Stealth, thick, x=7mm, y=7mm]
+			\draw[->] (-0.3,0) -- (6.8,0) node[right] {$n$};
+			\draw[->] (0,-0.2) -- (0,4.5) node[above] {valeurs};
+			\draw[bleu, domain=0:6.2, samples=30] plot (\x,{0.11*\x*\x}) node[right] {$u_n$};
+			\draw[rouge, dashed, domain=0:6.2, samples=30] plot (\x,{0.11*\x*\x + 0.8}) node[right] {$v_n$};
+		\end{tikzpicture}
+	\end{wrapstuff}
+
+	Soit $(u_n)$ et $(v_n)$ deux suites.
+
+	\begin{itemize}
+		\item Si, à partir d'un certain rang, $u_n \le v_n$ et $\dlim_{n \to +\infty} u_n = +\infty$, alors :
+		      \[
+			      \dlim_{n \to +\infty} v_n = +\infty
+		      \]
+		\item Si, à partir d'un certain rang, $u_n \ge v_n$ et $\dlim_{n \to +\infty} u_n = -\infty$, alors :
+		      \[
+			      \dlim_{n \to +\infty} v_n = -\infty
+		      \]
+	\end{itemize}
+\end{thm}
+
+\newpage
+
+\begin{meth}[Déterminer une limite par comparaison]
+	Calculer $\dlim_{n \to +\infty} \pa{n^2 + (-1)^n}$.
+
+	\begin{correction}
+		On cherche $\dlim_{n \to +\infty} \pa{n^2 + (-1)^n}$
+
+		\ms
+
+		Comme la suite $\pa{(-1)^n}$ n'a pas de limite, on ne peut pas utiliser les opérations sur les limites.
+
+		On sait que pour tout entier naturel $n$ :
+		\[
+			-1 \le (-1)^n \le 1
+		\]
+
+		En particulier, pour tout $n \in \N$, on a $(-1)^n \ge -1$, d'où :
+		\[
+			n^2 + (-1)^n \ge n^2 - 1
+		\]
+
+		\ms
+
+		Or, $\dlim_{n \to +\infty} n^2 = +\infty$, donc par somme : $\dlim_{n \to +\infty} (n^2 - 1) = +\infty$
+
+		\ms
+
+		D'après le \textbf{théorème de comparaison}, on en déduit que :
+		\[
+			\lim_{n \to +\infty} \pa{n^2 + (-1)^n} = +\infty
+		\]
+	\end{correction}
+\end{meth}
+
+\subsection{Théorème d'encadrement (des gendarmes)}
+
+\begin{thm}[Théorème des gendarmes / du sandwich]
+	Soit $(u_n)$, $(v_n)$ et $(w_n)$ trois suites.
+
+	Si, à partir d'un certain rang, $u_n \le v_n \le w_n$ et $\dlim_{n \to +\infty} u_n = \dlim_{n \to +\infty} w_n = L$, alors $\dlim_{n \to +\infty} v_n = L$.
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=15mm, y=15mm]
+			\draw[->] (-0.3,0) -- (6.5,0) node[right] {$n$};
+			\draw[->] (0,-0.2) -- (0,4.0) node[above] {valeurs};
+			\foreach \n in {1,2,...,6} { \draw (\n,0.06) -- (\n,-0.06) node[below, font=\small] {$\n$}; }
+			\draw[dashed, gray] (6.4,2.2) -- (0,2.2) node[left] {$L$};
+			\draw[bleu!55, densely dotted, domain=0.4:6.6, samples=60] plot (\x,{2.2 + 1.4/(\x+0.4)});
+			\draw[vert!55, densely dotted, domain=0.4:6.6, samples=60] plot (\x,{2.2 - 1.4/(\x+0.4)});
+			\draw[rouge!45, densely dotted, domain=0.4:6.6, samples=160] plot (\x,{2.2 + 1.1*cos(180*\x)/(\x+0.5)});
+			\node[vert, below right, fill=white] at (6.15,{2.3 - 1.4/6.4}) {$u_n$};
+			\node[rouge, right, fill=white] at (6.15,{2.1 + 1.1*cos(180*6)/6.5}) {$v_n$};
+			\node[bleu, above right] at (6.15,{2.2 + 1.4/6.4}) {$w_n$};
+			\foreach \n in {1,2,...,6} { \fill[bleu] (\n,{2.2 + 1.4/(\n+0.4)}) circle (1.5pt); }
+			\foreach \n in {1,2,...,6} { \fill[vert] (\n,{2.2 - 1.4/(\n+0.4)}) circle (1.5pt); }
+			\foreach \n in {1,2,...,6} { \fill[rouge] (\n,{2.2 + 1.1*cos(180*\n)/(\n+0.5)}) circle (1.5pt); }
+		\end{tikzpicture}
+	\end{center}
+\end{thm}
+
+\begin{meth}[Déterminer une limite par encadrement]
+	Calculer $\dlim_{n \to +\infty} \pa{1 + \dfrac{\sin n}{n}}$.
+
+	\begin{correction}
+		On cherche $\dlim_{n \to +\infty} \pa{1 + \dfrac{\sin n}{n}}$.
+
+		\ms
+
+		Comme la suite $\pa{\sin n}$ n'a pas de limite, on ne peut pas conclure directement par opérations sur les limites.
+
+		On sait que pour tout entier naturel $n > 0$ :
+		\[
+			-1 \le \sin n \le 1 \iff \dfrac{-1}{n} \le \dfrac{\sin n}{n} \le \dfrac{1}{n}
+		\]
+
+		Or, on a : $\begin{cases}
+				\dlim_{n \to +\infty} \pa{\dfrac{-1}{n}} = 0 \\[8pt]
+				\dlim_{n \to +\infty} \dfrac{1}{n} = 0
+			\end{cases}$
+
+		D'après le \textbf{théorème des gendarmes} (ou théorème d'encadrement), on en déduit que :
+		\[
+			\lim_{n \to +\infty} \dfrac{\sin n}{n} = 0
+		\]
+
+		Enfin, d'après la propriété donnant la limite d'une \textbf{somme} :
+		\[
+			\lim_{n \to +\infty} \pa{1 + \dfrac{\sin n}{n}} = 1 + 0 = 1
+		\]
+	\end{correction}
+\end{meth}
+
+\begin{rem}
+	On privilégie la comparaison pour une limite infinie et l'encadrement pour une limite finie.
+\end{rem}
+
