@@ -469,3 +469,16 @@ def seuil(a):
 	On privilégie la comparaison pour une limite infinie et l'encadrement pour une limite finie.
 \end{rem}
 
+\section{Récapitulatif}
+
+\begin{center}
+	\begin{tblr}{ width = \linewidth, colspec = {Q[l, m, font=\bfseries] X[l, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 8pt}
+		Notion                      & À retenir                                                                                                                                                                           \\
+		Convergence / Divergence    & Convergente si $\dlim_{n \to +\infty} u_n = L$ ($L \in \R$) ; divergente sinon (limite $\pm\infty$ ou absence de limite, comme $(-1)^n$)                                            \\
+		Suites usuelles             & $\dlim_{n \to +\infty} n^k = +\infty$ et $\dlim_{n \to +\infty} \sqrt{n} = +\infty$ ; $\dlim_{n \to +\infty} \dfrac{1}{n^k} = 0$ et $\dlim_{n \to +\infty} \dfrac{1}{\sqrt{n}} = 0$ \\
+		Formes indéterminées (F.I.) & $\infty - \infty$, \quad $0 \times \infty$, \quad $\dfrac{\infty}{\infty}$, \quad $\dfrac{0}{0}$                                                                                    \\
+		Factorisation               & Pour lever une F.I. (polynôme, quotient de polynômes, racine), factoriser par le terme dominant                                                                                     \\
+		Comparaison                 & Si $u_n \le v_n$ et $\dlim u_n = +\infty$, alors $\dlim v_n = +\infty$ (idem avec $\ge$ et $-\infty$ pour une limite infinie)                                                       \\
+		Encadrement (gendarmes)     & Si $u_n \le v_n \le w_n$ et $\dlim u_n = \dlim w_n = L$, alors $\dlim v_n = L$ (à privilégier pour une limite finie)                                                                \\
+	\end{tblr}
+\end{center}
