@@ -469,6 +469,62 @@ def seuil(a):
 	On privilégie la comparaison pour une limite infinie et l'encadrement pour une limite finie.
 \end{rem}
 
+\section{Suite récurrente et point fixe}
+
+\begin{thm}[Théorème du point fixe (admis)]
+	Soit $f$ une fonction continue sur un intervalle $I$ et soit $(u_n)$ une suite à valeurs dans $I$ définie par une relation de récurrence :
+	\[
+		u_{n+1} = f(u_n)
+	\]
+
+	Si la suite $(u_n)$ \textbf{converge} vers un réel $\ell \in I$, alors $\ell$ est solution de l'équation :
+	\[
+		f(\ell) = \ell
+	\]
+	On dit que $\ell$ est un \textbf{point fixe} de la fonction $f$.
+\end{thm}
+
+\begin{meth}[Déterminer la limite éventuelle d'une suite récurrente]
+	Soit $(u_n)$ la suite définie, pour tout $n\in\N$, par :
+	\[
+		\pa{u_n}:\begin{cases}u_0=1\\u_{n+1} = \np{0.5}\,u_n + 2\end{cases}
+	\]
+
+	En admettant que la suite $(u_n)$ converge vers un réel $\ell$, déterminer la valeur de $\ell$.
+
+	\begin{correction}
+		\nline
+		\begin{itemize}
+			\item Le calcul des premiers termes $u_{n+1} = \np{0.5}\,u_n + 2$, nous donne :
+
+			      \begin{center}
+				      \begin{tblr}{ width = \linewidth, colspec = {Q[c, m, bg=gray!20, font=\bfseries] *{6}{Q[c, m]}}, hlines, vlines, rowsep = 4pt, colsep = 6pt }
+					      $n$   & $0$ & $1$        & $2$         & $3$          & $4$           & $5$            \\
+					      $u_n$ & $1$ & $\np{2.5}$ & $\np{3.25}$ & $\np{3.625}$ & $\np{3.8125}$ & $\np{3.90625}$ \\
+				      \end{tblr}
+			      \end{center}
+
+			      Les termes semblent se rapprocher progressivement de $4$ : on conjecture que $\dlim_{n \to +\infty} u_n = 4$.
+			\item On considère la fonction $f$ définie sur $\R$ par $f(x) = \np{0.5}x + 2$.
+
+			      La fonction $f$ est affine, donc continue sur $\R$, et pour tout $n \in \N$, on a $u_{n+1} = f(u_n)$.
+
+			      Comme la suite $(u_n)$ converge vers un réel $\ell$, d'après le \textbf{théorème du point fixe}, $\ell$ vérifie $f(\ell) = \ell$.
+
+			      On résout alors cette équation :
+			      \[
+				      \np{0.5}\ell + 2 = \ell \iff 2 = \np{0.5}\ell \iff \ell = 4
+			      \]
+
+			      La limite de la suite $(u_n)$ est donc $\ell = 4$.
+		\end{itemize}
+	\end{correction}
+\end{meth}
+
+\begin{attention}
+	Le théorème du point fixe ne prouve \textbf{jamais} qu'une suite converge : il permet uniquement de calculer la valeur de la limite \textbf{si l'on sait déjà} que la suite est convergente.
+\end{attention}
+
 \section{Récapitulatif}
 
 \begin{center}
@@ -480,5 +536,6 @@ def seuil(a):
 		Factorisation               & Pour lever une F.I. (polynôme, quotient de polynômes, racine), factoriser par le terme dominant                                                                                     \\
 		Comparaison                 & Si $u_n \le v_n$ et $\dlim u_n = +\infty$, alors $\dlim v_n = +\infty$ (idem avec $\ge$ et $-\infty$ pour une limite infinie)                                                       \\
 		Encadrement (gendarmes)     & Si $u_n \le v_n \le w_n$ et $\dlim u_n = \dlim w_n = L$, alors $\dlim v_n = L$ (à privilégier pour une limite finie)                                                                \\
+		Point fixe                  & Si $f$ est continue sur $I$, $u_{n+1} = f(u_n)$ et $(u_n)$ converge vers $\ell \in I$, alors $f(\ell) = \ell$                                                                       \\
 	\end{tblr}
 \end{center}

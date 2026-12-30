@@ -1,0 +1,476 @@
+\chapter{Suites géométriques et arithmético-géométriques}
+
+\section{Comportement à l'infini des suites géométriques}
+
+\begin{prop}[Rappel : suite géométrique]
+	Pour une suite géométrique $(u_n)$ de premier terme $u_0$ et de raison $q$, pour tout entier naturel $n$ :
+	\[
+		u_{n+1} = q \times u_n\qquad \text{et} \qquad u_n = u_0 \times q^n
+	\]
+\end{prop}
+
+\begin{ex}
+	Pour une suite géométrique de premier terme $5$ et de raison $-3$, on a pour tout $n \in \N$ :
+	\[
+		\pa{u_n}:\begin{cases}u_0=5\\u_{n+1} = -3\times u_n\end{cases} \qquad \text{et} \qquad u_n = 5 \times (-3)^n
+	\]
+\end{ex}
+
+\subsection{Limite de $q^n$}
+
+\begin{prop}[Limite de $q^n$ pour $q > 0$]
+	\nline
+	\begin{center}
+		\begin{tblr}{ colspec = {Q[c, m, bg=gray!40, font=\bfseries] *{3}{Q[c, m]}}, hlines, vlines, rowsep = 6pt, colsep = 8pt }
+			$q$                         & $0 < q < 1$ & $q = 1$ & $q > 1$   \\
+			$\dlim_{n \to +\infty} q^n$ & $0$         & $1$     & $+\infty$ \\
+		\end{tblr}
+	\end{center}
+
+	\begin{tikzpicture}[>=Stealth, thick]
+		\begin{scope}[x=0.38cm, y=0.14cm]
+			\draw[->] (-0.5,0) -- (11,0) node[right] {$n$};
+			\draw[->] (0,-1) -- (0,17) node[above] {$q^n$};
+			\foreach \nn in {0,...,10} { \fill[rouge] (\nn,{1.3^\nn}) circle (2pt); }
+		\end{scope}
+		\begin{scope}[xshift=5.3cm, x=0.38cm, y=0.48cm]
+			\draw[->] (-0.5,0) -- (11,0) node[right] {$n$};
+			\draw[->] (0,-0.2) -- (0,3) node[above] {$q^n$};
+			\foreach \nn in {0,...,10} { \fill[bleu] (\nn,1) circle (2pt); }
+		\end{scope}
+		\begin{scope}[xshift=10.6cm, x=0.38cm, y=1.4cm]
+			\draw[->] (-0.5,0) -- (11,0) node[right] {$n$};
+			\draw[->] (0,-0.1) -- (0,1.3) node[above] {$q^n$};
+			\foreach \nn in {0,...,10} { \fill[vert] (\nn,{0.7^\nn}) circle (2pt); }
+		\end{scope}
+		\node[font=\small] at (2.1, -0.4) {$q = \np{1.3}$};
+		\node[font=\small] at (7.4, -0.4) {$q = 1$};
+		\node[font=\small] at (12.7, -0.4) {$q = \np{0.7}$};
+	\end{tikzpicture}
+\end{prop}
+
+\begin{ex}
+	\nline
+	\begin{center}
+		\begin{tblr}{ width = \linewidth, colspec = {Q[l, m] X[l, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 8pt }
+			Limite                                                     & Justification                                                                 \\
+			$\dlim_{n \to +\infty} 4^n = +\infty$                      & $4 > 1$                                                                       \\
+			$\dlim_{n \to +\infty} \pa{\dfrac{1}{3}}^n = 0$            & $0 < \dfrac{1}{3} < 1$                                                        \\
+			$\dlim_{n \to +\infty} \pa{1 + \np{0.5}^n} = 1$            & $0 < \np{0.5} < 1$ donc $\dlim_{n \to +\infty} \np{0.5}^n = 0$                \\
+			$\dlim_{n \to +\infty} \dfrac{2^n}{3} = +\infty$           & $2 > 1$ donc $\dlim_{n \to +\infty} 2^n = +\infty$, et $\dfrac{1}{3} > 0$     \\
+			$\dlim_{n \to +\infty} \pa{1 + 3 \pa{\dfrac{1}{5}}^n} = 1$ & $0 < \dfrac{1}{5} < 1$ donc $\dlim_{n \to +\infty} 3 \pa{\dfrac{1}{5}}^n = 0$ \\
+		\end{tblr}
+	\end{center}
+\end{ex}
+
+\subsection{Somme géométrique et limite}
+
+\begin{prop}[Somme de termes consécutifs]
+	Pour tout entier naturel $n$ et tout réel $q \neq 1$ :
+	\[
+		1 + q + q^2 + \dots + q^n = \dfrac{1 - q^{n+1}}{1 - q} \qquad \text{et} \qquad u_0 + u_1 + \dots + u_n = u_0 \times \dfrac{1 - q^{n+1}}{1 - q}
+	\]
+\end{prop}
+
+\begin{demo}
+	Soit $S = 1 + q + q^2 + \dots + q^n$.
+
+	Par soustraction terme à terme :
+	\begin{center}
+		\begin{tblr}{ colspec = {Q[r, m] *{12}{Q[c, m]}}, hline{3} = {solid, 1pt}, rowsep = 5pt, colsep = 3pt }
+			$S$        & $=$ & $1$ & $+$ & $q$ & $+$ & $q^2$ & $+$ & $\dots$ & $+$ & $q^n$ &     &           \\
+			$qS$       & $=$ &     &     & $q$ & $+$ & $q^2$ & $+$ & $\dots$ & $+$ & $q^n$ & $+$ & $q^{n+1}$ \\
+			$(1 - q)S$ & $=$ & $1$ &     &     &     &       &     &         &     &       & $-$ & $q^{n+1}$ \\
+		\end{tblr}
+	\end{center}
+	Comme $q \neq 1$, on a $1 - q \neq 0$, donc en divisant par $1 - q$ :
+	\[
+		S = \dfrac{1 - q^{n+1}}{1 - q}
+	\]
+\end{demo}
+
+\begin{prop}[Limite de la somme pour $0 < q < 1$]
+	Si $q \in \intoo{0}{1}$, alors :
+	\[
+		\dlim_{n \to +\infty} \pa{1 + q + \dots + q^n} = \dfrac{1}{1 - q} \qquad \text{et} \qquad \dlim_{n \to +\infty} \pa{u_0 + u_1 + \dots + u_n} = \dfrac{u_0}{1 - q}
+	\]
+\end{prop}
+
+\begin{attention}
+	La somme $1 + q + \dots + q^n$ contient $\pa{n + 1}$ termes ; la limite finie n'existe que pour $0 < q < 1$.
+\end{attention}
+
+\begin{meth}[Calculer la limite d'une somme géométrique]
+	Soit $(u_n)$ une suite géométrique de raison $q = \np{0.2}$ et de premier terme $u_0 = 4$.
+
+	Calculer $\dlim_{n \to +\infty} S_n$ où $S_n = u_0 + u_1 + \dots + u_n$.
+
+	\begin{correction}
+		On cherche $\dlim_{n \to +\infty} S_n$ avec $S_n = u_0 + u_1 + \dots + u_n$.
+
+		\ms
+
+		Comme $(u_n)$ est géométrique de raison $q = \np{0.2} \neq 1$ et de premier terme $u_0 = 4$, on applique la formule de la somme de termes consécutifs :
+		\[
+			S_n = 4 \times \dfrac{1 - \np{0.2}^{n+1}}{1 - \np{0.2}} = 4 \times \dfrac{1 - \np{0.2}^{n+1}}{\np{0.8}} = 5\pa{1 - \np{0.2}^{n+1}}
+		\]
+
+		\ms
+
+		Or, on a $0 < \np{0.2} < 1$, donc :
+		\[
+			\lim_{n \to +\infty} \np{0.2}^{n+1} = 0
+			\implies \lim_{n \to +\infty} \pa{1 - \np{0.2}^{n+1}} = 1
+		\]
+
+		\ms
+
+		Par produit, on en déduit que :
+		\[
+			\lim_{n \to +\infty} S_n = 5 \times 1 = 5
+		\]
+	\end{correction}
+\end{meth}
+
+\begin{ex}[Investissement mensuel dégressif]
+	Un entrepreneur injecte initialement $\np{20000}\eur$, puis chaque mois une somme diminuant de $30\,\%$ par rapport au mois précédent.
+
+	On modélise cette situation par la suite $(u_n)$ où $u_n$ représente la somme (en euros) injectée au bout de $n$ mois (ainsi, $u_0$ correspond au versement initial).
+
+	\begin{itemize}
+		\item \textbf{Nature et définition par récurrence de $(u_n)$ :}
+
+		      Le premier terme est $u_0 = \np{20000}$.
+
+		      Diminuer une quantité de $30\,\%$ revient à la multiplier par $1 - \dfrac{30}{100} = \np{0.7}$.
+
+		      Ainsi, pour tout entier naturel $n$ :
+		      \[
+			      u_{n+1} = \np{0.7}\,u_n
+		      \]
+		      La suite $(u_n)$ est donc une \textbf{suite géométrique} de premier terme $u_0 = \np{20000}$ et de raison $q = \np{0.7}$.
+
+		\item \textbf{Somme cumulée après $n+1$ versements :}
+
+		      On définit la somme $S_n = u_0 + u_1 + \dots + u_n$, qui correspond au montant total investi après $n+1$ versements.
+
+		      Comme $q = \np{0.7} \neq 1$, d'après la propriété sur la somme des termes consécutifs d'une suite géométrique :
+		      \[
+			      S_n = u_0 \times \dfrac{1 - q^{n+1}}{1 - q} = \np{20000} \times \dfrac{1 - \np{0.7}^{n+1}}{1 - \np{0.7}}
+		      \]
+
+		\item \textbf{Total à la fin de la première année :}
+
+		      Une année compte $12$ versements, de $u_0$ à $u_{11}$ (donc $n = 11$). On calcule $S_{11}$ :
+		      \[
+			      S_{11} = u_0 + u_1 + \dots + u_{11} = \np{20000} \times \dfrac{1 - \np{0.7}^{12}}{1 - \np{0.7}} \approx \np{65744}\eur
+		      \]
+
+		\item \textbf{Comportement à long terme :}
+
+		      Comme $0 < \np{0.7} < 1$, on a : $\dlim_{n \to +\infty} \np{0.7}^{n+1} = 0$.
+
+		      D'après la propriété sur la limite d'une somme géométrique :
+		      \[
+			      \lim_{n \to +\infty} S_n = \dfrac{u_0}{1 - q} = \dfrac{\np{20000}}{1 - \np{0.7}} = \dfrac{\np{20000}}{\np{0.3}} \approx \np{66666.67}\eur
+		      \]
+	\end{itemize}
+\end{ex}
+
+\section{Suites arithmético-géométriques}
+
+\begin{defin}[Suite arithmético-géométrique]
+	Une suite $(u_n)$ est \textbf{arithmético-géométrique} s'il existe deux réels $a$ et $b$ tels que, pour tout $n\in\N$ :
+	\[
+		u_{n+1} = a\,u_n + b
+	\]
+\end{defin}
+
+\begin{prop}[Suite auxiliaire et convergence]
+	Pour $a \neq 1$, en posant $c = \dfrac{b}{1 - a}$ et $v_n = u_n - c$, la suite $(v_n)$ est géométrique de raison $a$, et pour tout $n \in \N$ :
+	\[
+		u_n = (u_0 - c)a^n + c
+	\]
+
+	Si $0 < a < 1$, la suite $(u_n)$ converge vers $c$ ; si $a > 1$ et $u_0 \neq c$, elle diverge.
+\end{prop}
+
+\begin{demo}
+	Soit $(u_n)$ une suite arithmético-géométrique définie pour tout $n \in \N$ par $u_{n+1} = a\,u_n + b$, avec $a \neq 1$.
+
+	\begin{itemize}
+		\item \textbf{Existence du point fixe $c$ :}
+
+		      Si la suite $(u_n)$ converge vers un réel $\ell$, alors, d'après le théorème du point fixe appliqué à la fonction affine continue $f(x) = ax + b$, cette limite vérifie $\ell = a\ell + b$.
+
+		      Comme $a \neq 1$, on a $1 - a \neq 0$ et cette équation admet une unique solution :
+		      \[
+			      c = ac + b \iff c(1 - a) = b \iff c = \dfrac{b}{1 - a}
+		      \]
+
+		      On pose alors la suite auxiliaire $v_n = u_n - c$ pour mesurer l'écart entre $u_n$ et cette limite potentielle $c$.
+
+		\item \textbf{Nature géométrique de la suite auxiliaire $(v_n)$ :}
+
+		      Pour tout entier naturel $n$, on pose $v_n = u_n - c$. On calcule alors $v_{n+1}$ :
+		      \[
+			      \begin{array}{rcll}
+				      v_{n+1} & = & u_{n+1} - c             &          \\
+				              & = & (a\,u_n + b) - (ac + b) &          \\
+				              & = & a\,u_n - ac             &          \\
+				              & = & a(u_n - c)              & = a\,v_n
+			      \end{array}
+		      \]
+
+		      Ainsi, la suite $(v_n)$ est \textbf{géométrique} de raison $a$ et de premier terme $v_0 = u_0 - c$.
+
+		\item \textbf{Expression explicite de $u_n$ :}
+
+		      D'après la formule explicite d'une suite géométrique, pour tout $n \in \N$ :
+		      \[
+			      v_n = v_0 \times a^n = (u_0 - c)a^n
+		      \]
+
+		      Or $v_n = u_n - c$, donc $u_n = v_n + c$, ce qui donne :
+		      \[
+			      u_n = (u_0 - c)a^n + c
+		      \]
+
+		\item \textbf{Étude de la convergence :}
+
+		      \begin{itemize}
+			      \item Si $0 < a < 1$, alors $\dlim_{n \to +\infty} a^n = 0$. Par produit puis par somme :
+			            \[
+				            \lim_{n \to +\infty} u_n = (u_0 - c) \times 0 + c = c
+			            \]
+
+			            La suite $(u_n)$ converge donc vers $c$.
+
+			      \item Si $a > 1$ et $u_0 \neq c$, alors $\dlim_{n \to +\infty} a^n = +\infty$ et $u_0 - c \neq 0$.
+
+			            Par produit puis par somme, $\dlim_{n \to +\infty} u_n = +\infty$ (si $u_0 > c$) ou $-\infty$ (si $u_0 < c$) : dans les deux cas, la suite $(u_n)$ diverge.
+		      \end{itemize}
+	\end{itemize}
+\end{demo}
+
+\begin{meth}[Modéliser et étudier une suite arithmético-géométrique convergente]
+	Une bibliothèque municipale possède $\np{5000}$ livres. Chaque année, $20\,\%$ des ouvrages sont retirés car trop abîmés, et la commune en achète $400$ nouveaux.
+
+	On note $u_n$ le nombre de livres présents dans la bibliothèque au bout de $n$ années ($u_0 = \np{5000}$).
+
+	Justifier que, pour tout $n \in \N$, $u_{n+1} = \np{0.8}\,u_n + 400$, puis exprimer $u_n$ en fonction de $n$ et étudier sa limite.
+
+	\begin{correction}
+		Chaque année, retirer $20\,\%$ des ouvrages revient à multiplier le stock par $1 - \dfrac{20}{100} = \np{0.8}$.
+
+		En ajoutant les $400$ nouveaux livres, on obtient bien, pour tout $n \in \N$ :
+		\[
+			u_{n+1} = \np{0.8}\,u_n + 400
+		\]
+
+		On cherche le réel $c$ solution de l'équation $c = \np{0.8}c + 400$ :
+		\[
+			c - \np{0.8}c = 400
+			\iff \np{0.2}c = 400
+			\iff c = \dfrac{400}{\np{0.2}} = \np{2000}
+		\]
+
+		On pose alors, pour tout $n \in \N$, $v_n = u_n - c = u_n - \np{2000}$.
+
+		On calcule $v_{n+1}$ :
+		\[
+			\begin{array}{rcll}
+				v_{n+1} & = & u_{n+1} - \np{2000}             &                 \\
+				        & = & \np{0.8}\,u_n + 400 - \np{2000} &                 \\
+				        & = & \np{0.8}\,u_n - \np{1600}       &                 \\
+				        & = & \np{0.8}\pa{u_n - \np{2000}}    & = \np{0.8}\,v_n
+			\end{array}
+		\]
+
+		La suite $(v_n)$ est donc géométrique de raison $q = \np{0.8}$ et de premier terme :
+		\[
+			v_0 = u_0 - \np{2000} = \np{5000} - \np{2000} = \np{3000}
+		\]
+
+		On en déduit que pour tout $n \in \N$, $v_n = \np{3000} \times \np{0.8}^n$, puis comme $u_n = v_n + \np{2000}$ :
+		\[
+			u_n = \np{3000} \times \np{0.8}^n + \np{2000}
+		\]
+
+		\ms
+
+		Comme $0 < \np{0.8} < 1$, on a $\dlim_{n \to +\infty} \np{0.8}^n = 0$, d'où par produit puis par somme :
+		\[
+			\lim_{n \to +\infty} u_n = \np{2000}
+		\]
+
+		À long terme, le nombre de livres dans la bibliothèque tend à se stabiliser autour de $\np{2000}$ ouvrages.
+	\end{correction}
+\end{meth}
+
+\begin{ex}[Évolution d'une population de bactéries]
+	Une culture en laboratoire contient initialement $\np{10000}$ bactéries. Chaque heure, sous l'effet d'un traitement, $40\,\%$ de la population disparaît, puis $\np{2000}$ nouvelles bactéries sont introduites par contamination.
+
+	On note $u_n$ le nombre de bactéries au bout de $n$ heures ($u_0 = \np{10000}$).
+
+	\begin{itemize}
+		\item \textbf{Modélisation par récurrence :}
+
+		      Disparaître à hauteur de $40\,\%$ revient à multiplier par $1 - \dfrac{40}{100} = \np{0.6}$.
+
+		      En ajoutant $\np{2000}$ bactéries, on obtient pour tout $n \in \N$ :
+		      \[
+			      u_{n+1} = \np{0.6}\,u_n + \np{2000}
+		      \]
+
+		\item \textbf{Recherche du point fixe et suite auxiliaire :}
+
+		      On résout $c = \np{0.6}c + \np{2000}$ :
+		      \[
+			      \np{0.4}c = \np{2000} \iff c = \dfrac{\np{2000}}{\np{0.4}} = \np{5000}
+		      \]
+
+		      On pose alors, pour tout $n \in \N$, $v_n = u_n - \np{5000}$. On calcule $v_{n+1}$ :
+		      \[
+			      \begin{array}{rcll}
+				      v_{n+1} & = & u_{n+1} - \np{5000}                   &                 \\
+				              & = & \np{0.6}\,u_n + \np{2000} - \np{5000} &                 \\
+				              & = & \np{0.6}\,u_n - \np{3000}             &                 \\
+				              & = & \np{0.6}\pa{u_n - \np{5000}}          & = \np{0.6}\,v_n
+			      \end{array}
+		      \]
+
+		      La suite $(v_n)$ est donc géométrique de raison $q = \np{0.6}$ et de premier terme $v_0 = \np{10000} - \np{5000} = \np{5000}$.
+
+		\item \textbf{Terme général et limite :}
+
+		      Pour tout $n \in \N$, $v_n = \np{5000} \times \np{0.6}^n$, d'où :
+		      \[
+			      u_n = \np{5000} \times \np{0.6}^n + \np{5000}
+		      \]
+
+		      Comme $0 < \np{0.6} < 1$, on a $\dlim_{n \to +\infty} \np{0.6}^n = 0$, donc :
+		      \[
+			      \lim_{n \to +\infty} u_n = \np{5000}
+		      \]
+
+		      À long terme, la population de bactéries se stabilise autour de $\np{5000}$ individus.
+	\end{itemize}
+\end{ex}
+
+\newpage
+
+\section{Représentation graphique d'une suite $u_{n+1} = f(u_n)$}
+
+\begin{thm}[Point fixe (admis)]
+	Si $f$ est continue sur un intervalle $I$, si la suite $(u_n)$ est à valeurs dans $I$, vérifie $u_{n+1} = f(u_n)$ et converge vers $\ell \in I$, alors :
+	\[
+		f(\ell) = \ell
+	\]
+\end{thm}
+
+\begin{meth}[Construire les premiers d'une suite logistique]
+	Soit $(u_n)$ la suite définie sur $\N$ par :
+	\[
+		\pa{u_n} : \begin{cases} u_0 = \np{0.1} \\ u_{n+1} = \np{2.5}\,u_n(1 - u_n) \end{cases}
+	\]
+
+	Représenter graphiquement les premiers termes de la suite $(u_n)$ et conjecturer sa limite.
+
+	\begin{correction}
+		On définit la fonction $f$ sur $\intff{0}{1}$ par $f(x) = \np{2.5}x(1 - x)$, de sorte que, pour tout $n\in\N$, on a : $u_{n+1} = f(u_n)$
+
+		On calcule les premiers termes de la suite :
+		\begin{center}
+			\begin{tblr}{ width = \linewidth, colspec = {Q[c, m, bg=gray!20, font=\bfseries] *{7}{Q[c, m]}}, hlines, vlines, rowsep = 4pt, colsep = 5pt }
+				$n$   & $0$        & $1$          & $2$          & $3$          & $4$          & $5$          & $6$          \\
+				$u_n$ & $\np{0.1}$ & $\np{0.225}$ & $\np{0.436}$ & $\np{0.615}$ & $\np{0.592}$ & $\np{0.604}$ & $\np{0.598}$ \\
+			\end{tblr}
+		\end{center}
+
+		\ms
+
+		Les abscisses $\ell \in \intff{0}{1}$ des points d'intersection entre la parabole $\Cf$ et la droite d'équation $y = x$ vérifient :
+		\[
+			\def\arraystretch{1.4}
+			\begin{array}{rcl}
+				\np{2.5}\ell(1 - \ell) = \ell & \iff & \np{2.5}\ell(1 - \ell) - \ell = 0                                   \\
+				                              & \iff & \ell\pa{\np{2.5}(1 - \ell) - 1} = 0                                 \\
+				                              & \iff & \ell\pa{\np{1.5} - \np{2.5}\ell} = 0                                \\
+				                              & \iff & \ell = 0 \quad \text{ou} \quad \np{1.5} - \np{2.5}\ell = 0          \\
+				                              & \iff & \ell = 0 \quad \text{ou} \quad \ell = \dfrac{-1.5}{-2.5} = \np{0.6}
+			\end{array}
+		\]
+
+		On obtient deux points fixes : $\ell_1 = 0$ et $\ell_2 = \np{0.6}$.
+
+		\begin{center}
+			\begin{tikzpicture}[x=10cm, y=10cm, >=Stealth, thick]
+				\draw[very thin, gray!30] (0,0) grid[xstep=0.1, ystep=0.1] (1.0,0.7);
+				\draw[->] (-0.04,0) -- (1.06,0) node[above] {$x$};
+				\draw[->] (0,-0.04) -- (0,0.74) node[right] {$y$};
+				\fill[black] (0.6,0.6) circle (0.6pt) node[right, fill=white, xshift=1mm, font=\small] {$A\coordl{0.6}{0.6}$};
+				\foreach \n in {0.2,0.4,0.6,0.8,1.0} { \draw (\n,0.012) -- (\n,-0.012) node[below, font=\small] {$\np{\n}$}; }
+				\foreach \n in {0.2,0.4,0.6} { \draw (0.012,\n) -- (-0.012,\n) node[left, font=\small] {$\np{\n}$}; }
+				\draw[bleu, domain=0:0.7, samples=2] plot (\x,\x) node[above left, font=\small] {$y=x$};
+				\draw[rouge, domain=0:0.95, samples=100] plot (\x,{2.5*\x*(1-\x)}) node[right, font=\small] {$\Cf$};
+				\draw[vert] (0.1,0) -- (0.1,0.225) -- (0.225,0.225) -- (0.225,0.436) -- (0.436,0.436) -- (0.436,0.615) -- (0.615,0.615) -- (0.615,0.592) -- (0.592,0.592) -- (0.592,0.604) -- (0.604,0.604) -- (0.604,0.598) -- (0.598,0.598);
+				\fill[black] (0.6,0.6) circle (1pt);
+			\end{tikzpicture}
+		\end{center}
+
+		Graphiquement, la construction s'enroule en escargot autour du point $A$ : on conjecture que la suite $(u_n)$ converge vers $\ell = \np{0.6}$.
+	\end{correction}
+\end{meth}
+
+\begin{ex}[Construire les premiers termes d'une suite arithmético-géométrique]
+	Soit $(u_n)$ la suite définie sur $\N$ par :
+	\[
+		\pa{u_n} : \begin{cases} u_0 = 1 \\ u_{n+1} = \np{0.6}\,u_n + 2 \end{cases}
+	\]
+
+	Représentons graphiquement les premiers termes de la suite $(u_n)$ afin de conjecturer sa limite.
+
+	On définit la fonction $f$ sur $\R$ par $f(x) = \np{0.6}x + 2$, de sorte que, pour tout $n \in \N$, on a : $u_{n+1} = f(u_n)$.
+
+	L'abscisse $\ell$ du point d'intersection $A$ entre la droite $\Cf$ et la droite d'équation $y = x$ vérifie :
+	\[
+		\def\arraystretch{1.4}
+		\begin{array}{rcl}
+			\np{0.6}\ell + 2 = \ell & \iff & \np{0.6}\ell - \ell = -2         \\
+			                        & \iff & -\np{0.4}\ell = -2               \\
+			                        & \iff & \ell = \dfrac{-2}{-\np{0.4}} = 5
+		\end{array}
+	\]
+
+	On obtient l'unique point fixe : $\ell = 5$.
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick]
+			\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=1] (6,6);
+			\draw[->] (-0.3,0) -- (6.4,0) node[above] {$x$};
+			\draw[->] (0,-0.3) -- (0,6.4) node[right] {$y$};
+			\foreach \n in {1,2,3,4,5,6} { \draw (\n,0.08) -- (\n,-0.08) node[below, font=\small] {$\n$}; }
+			\foreach \n in {1,2,3,4,5,6} { \draw (0.08,\n) -- (-0.08,\n) node[left, font=\small] {$\n$}; }
+			\draw[bleu, domain=0:6, samples=2] plot (\x,\x) node[above left, font=\small] {$y=x$};
+			\draw[rouge, domain=0:6, samples=2] plot (\x,{0.6*\x+2}) node[right, font=\small] {$\Cf$};
+			\draw[vert] (1,0) -- (1,2.6) -- (2.6,2.6) -- (2.6,3.56) -- (3.56,3.56) -- (3.56,4.136) -- (4.136,4.136) -- (4.136,4.482) -- (4.482,4.482) -- (4.482,4.689) -- (4.689,4.689);
+			\fill[black] (5,5) circle (1.5pt) node[above left, fill=white, yshift=1mm, font=\small] {$A\coordl{5}{5}$};
+		\end{tikzpicture}
+	\end{center}
+
+	Graphiquement, la construction se fait en escalier et se rapproche du point $A$ : on conjecture que $(u_n)$ est croissante et converge vers $\ell = 5$.
+\end{ex}
+\section{Récapitulatif}
+
+\begin{center}
+	\begin{tblr}{ width = \linewidth, colspec = {Q[l, m, font=\bfseries] X[l, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 8pt }
+		Notion                    & À retenir                                                                                                                \\
+		Limite de $q^n$ ($q > 0$) & $0$ si $0 < q < 1$ ; $1$ si $q = 1$ ; $+\infty$ si $q > 1$                                                               \\
+		Somme géométrique         & $1 + q + \dots + q^n = \dfrac{1 - q^{n+1}}{1 - q}$ ; limite $\dfrac{1}{1 - q}$ si $0 < q < 1$                            \\
+		Arithmético-géométrique   & $u_{n+1} = a\,u_n + b$ ($a \neq 1$) ; avec $c = \dfrac{b}{1 - a}$, $v_n = u_n - c$ géométrique, $u_n = (u_0 - c)a^n + c$ \\
+		Convergence               & Si $0 < a < 1$, $u_n \to c$ ; si $a > 1$ et $u_0 \neq c$, $(u_n)$ diverge                                                \\
+		Représentation            & Escalier entre $\Cf$ et $y = x$ ; toute limite éventuelle $\ell$ vérifie $f(\ell) = \ell$                                \\
+	\end{tblr}
+\end{center}
+
