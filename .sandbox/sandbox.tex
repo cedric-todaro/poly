@@ -5,5 +5,391 @@
 \date{\today}
 \begin{document}
 \tableofcontents
-\lipsum
+\chapter{Limites de fonctions}
+
+\section{Limite d'une fonction à l'infini}
+
+\subsection{Limite infinie en $\infty$}
+
+\begin{defin}[Limite infinie en $+\infty$]
+	On dit que la fonction $f$ admet pour \textbf{limite} $+\infty$ en $+\infty$ si $f(x)$ est aussi grand que l'on veut pourvu que $x$ soit suffisamment grand.
+
+	On note :
+	\[
+		\dlim_{x \to +\infty} f(x) = +\infty
+	\]
+
+	On a une définition analogue en $-\infty$ et pour une limite égale à $-\infty$.
+\end{defin}
+
+\begin{ex}
+	La fonction $f(x) = x^2$ a pour limite $+\infty$ lorsque $x$ tend vers $+\infty$.
+
+	Par exemple :
+	\[
+		f(100) = \np{10000}, \qquad f(\np{1000}) = \np{1000000}
+	\]
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=0.9cm, y=0.75cm]
+			\draw[->] (-0.3,0) -- (5.5,0) node[right] {$x$};
+			\draw[->] (0,-0.2) -- (0,4.2) node[above] {$y$};
+			\draw[bleu, domain=0:4.8, samples=60] plot (\x, {0.16*\x*\x}) node[right, font=\small] {$\Cf$};
+			\draw[dashed, rouge] (0,2.8) -- (5.2,2.8);
+			\fill[rouge] (4.18,2.8) circle (2pt);
+			\node[left, rouge, font=\small] at (0,2.8) {$A$};
+			\draw[dashed, gray] (4.18,0) -- (4.18,2.8);
+			\node[below, font=\small] at (4.18,0) {$x_0$};
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{rem}
+	\nline
+	\begin{itemize}
+		\item Une fonction qui tend vers $+\infty$ lorsque $x$ tend vers $+\infty$ n'est pas nécessairement croissante (elle peut osciller tout en augmentant).
+		\item Certaines fonctions n'admettent pas de limite en $+\infty$, comme les fonctions trigonométriques $\sin\pa{x}$ et $\cos\pa{x}$.
+	\end{itemize}
+\end{rem}
+
+\subsection{Limite finie en $\infty$ et asymptote horizontale}
+
+\begin{defin}[Limite finie et asymptote horizontale]
+	On dit que la fonction $f$ admet pour \textbf{limite} le réel $L$ en $+\infty$ si $f(x)$ est aussi proche de $L$ que l'on veut pourvu que $x$ soit suffisamment grand.
+
+	On note :
+	\[
+		\dlim_{x \to +\infty} f(x) = L
+	\]
+
+	Dans ce cas, la droite d'équation $y = L$ est appelée \textbf{asymptote horizontale} à $\Cf$ en $+\infty$.
+
+	On a une définition analogue en $-\infty$.
+\end{defin}
+
+\newpage
+
+\begin{ex}
+	La fonction définie sur $\R^*$ par $f(x) = 2 + \dfrac{1}{x}$ vérifie $f(100) = \np{2.01}$ et $f(\np{10000}) = \np{2.0001}$.
+
+	Ainsi, $\dlim_{x \to +\infty} f(x) = 2$ : la droite d'équation $y = 2$ est asymptote horizontale à $\Cf$ en $+\infty$.
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=0.8cm, y=0.75cm]
+			\draw[very thin, gray!30] (0,0) grid[xstep=1, ystep=1] (7.3,4.3);
+			\draw[->] (-0.3,0) -- (7.5,0) node[right] {$x$};
+			\draw[->] (0,-0.2) -- (0,4.2) node[above] {$y$};
+			\foreach \n in {1,2,3,4,5,6,7} { \draw (\n,0.08) -- (\n,-0.08) node[below, font=\small] {$\n$}; }
+			\foreach \n in {1,2,3,4} { \draw (0.08,\n) -- (-0.08,\n) node[left, font=\small] {$\n$}; }
+			\draw[dashed, rouge] (0,2) -- (7.2,2) node[right, font=\small] {$y = 2$};
+			\draw[bleu, domain=0.55:7.1, samples=80] plot (\x, {2 + 1/\x}) node[above, font=\small, fill=white] {$\Cf$};
+			\draw[bleu, domain=0.55:7.1, samples=80] plot (\x, {2 + 1/\x});
+		\end{tikzpicture}
+	\end{center}
+
+\end{ex}
+
+\subsection{Limites des fonctions de référence}
+
+\begin{prop}[Limites usuelles]
+	\nline
+	\begin{center}
+		\begin{tblr}{ width = \linewidth, colspec = {*{2}{Q[c, m]} *{2}{Q[c, m]}}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 4pt }
+			$x \to +\infty$                            & $x \to -\infty$                       & $x \to +\infty$                          & $x \to -\infty$                          \\
+			$\dlim_{x \to +\infty} x^2 = +\infty$      & $\dlim_{x \to -\infty} x^2 = +\infty$ & $\dlim_{x \to +\infty} \dfrac{1}{x} = 0$ & $\dlim_{x \to -\infty} \dfrac{1}{x} = 0$ \\
+			$\dlim_{x \to +\infty} x^3 = +\infty$      & $\dlim_{x \to -\infty} x^3 = -\infty$ & $\dlim_{x \to +\infty} \e^x = +\infty$   & $\dlim_{x \to -\infty} \e^x = 0$         \\
+			$\dlim_{x \to +\infty} \sqrt{x} = +\infty$ &                                       &                                          &                                          \\
+		\end{tblr}
+	\end{center}
+\end{prop}
+
+\begin{representation}
+	\nline
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=10mm, y=8mm]
+			\draw[very thin, gray!30] (-3.5,-4.5) grid[xstep=1, ystep=1] (3.5,5.5);
+			\draw[->] (-3.5,0) -- (3.5,0) node[above] {$x$};
+			\draw[->] (0,-4.5) -- (0,5.8) node[left] {$y$};
+			\foreach \n in {-3,-2,-1,1,2,3} { \draw (\n,0.08) -- (\n,-0.08) node[below, font=\scriptsize] {$\n$}; }
+			\foreach \n in {-4,-3,-2,-1,1,2,3,4,5} { \draw (0.08,\n) -- (-0.08,\n) node[left, font=\scriptsize] {$\n$}; }
+			\begin{scope}
+				\clip (-3.5,-4.5) rectangle (3.5,5.5);
+				\draw[bleu, domain=-2.5:2.5, samples=80] plot (\x, {\x*\x});
+				\draw[vert, dashed, domain=-1.8:1.85, samples=80] plot (\x, {\x*\x*\x});
+				\draw[orange!85!black, very thick, domain=0:3.5, samples=100] plot (\x, {sqrt(\x)});
+				\draw[rouge, dash dot, domain=-3.5:1.8, samples=80] plot (\x, {exp(\x)});
+				\draw[violet, densely dotted, very thick, domain=0.18:3.5, samples=80] plot (\x, {1/\x});
+				\draw[violet, densely dotted, very thick, domain=-3.5:-0.22, samples=80] plot (\x, {1/\x});
+			\end{scope}
+			\node[bleu, right, font=\small] at (2.3,5.1) {$x^2$};
+			\node[vert, right, font=\small] at (1.65,5.1) {$x^3$};
+			\node[vert, left, font=\small] at (-1.6,-4.2) {$x^3$};
+			\node[rouge, left, font=\small] at (1.6,5.2) {$\e^x$};
+			\node[rouge, above left, font=\small] at (-2.7,0.15) {$\e^x$};
+			\node[orange!85!black, above, font=\small] at (3.2,1.85) {$\sqrt{x}$};
+			\node[violet, above right, font=\small] at (2.6,0.35) {$\dfrac{1}{x}$};
+			\node[violet, below left, font=\small] at (-2.4,-0.35) {$\dfrac{1}{x}$};
+			\fill (1,1) circle (2pt);
+			\fill (-1,-1) circle (2pt);
+			\fill (0,0) circle (2pt);
+		\end{tikzpicture}
+	\end{center}
+\end{representation}
+
+% TODO : j'en suis içi
+
+\section{Limite d'une fonction en un réel $A$}
+
+\subsection{Définition et asymptote verticale}
+
+\begin{defin}[Limite infinie en un réel $A$ et asymptote verticale]
+	On dit que $f$ admet pour \textbf{limite} $+\infty$ en $A$ si $f(x)$ est aussi grand que l'on veut pourvu que $x$ soit suffisamment proche de $A$.
+
+	Si $\dlim_{x \to A} f(x) = +\infty$ ou $\dlim_{x \to A} f(x) = -\infty$, la droite d'équation $x = A$ est appelée \textbf{asymptote verticale} à $\Cf$.
+\end{defin}
+
+\begin{ex}
+	Pour $f(x) = \dfrac{1}{3 - x} + 1$, on a $f(\np{2.99}) = 101$ et $f(\np{2.9999}) = \np{10001}$.
+
+	Ainsi, $\dlim_{x \to 3^-} f(x) = +\infty$ : la droite d'équation $x = 3$ est asymptote verticale à $\Cf$.
+\end{ex}
+
+\subsection{Limite à gauche, limite à droite}
+
+\begin{ex}
+	Considérons la fonction inverse $f(x) = \dfrac{1}{x}$ définie sur $\R^*$. Elle admet des limites différentes en $0$ selon le signe de $x$ :
+	\begin{itemize}
+		\item \textbf{Limite à droite ($x > 0$) :} $\dlim_{x \to 0^+} \dfrac{1}{x} = +\infty$
+		\item \textbf{Limite à gauche ($x < 0$) :} $\dlim_{x \to 0^-} \dfrac{1}{x} = -\infty$
+	\end{itemize}
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=0.85cm, y=0.65cm]
+			\draw[very thin, gray!30] (-4,-4) grid[xstep=1, ystep=1] (4,4);
+			\draw[->] (-4.2,0) -- (4.3,0) node[right] {$x$};
+			\draw[->] (0,-4.2) -- (0,4.3) node[above] {$y$};
+			\draw[dashed, rouge] (0,-4) -- (0,4);
+			\draw[bleu, domain=0.28:4, samples=60] plot (\x, {1/\x}) node[above, font=\small] {$\Cf$};
+			\draw[bleu, domain=-4:-0.28, samples=60] plot (\x, {1/\x});
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{meth}[Déterminer une asymptote]
+	Soit $f$ la fonction définie sur $\R \setminus \{1\}$ par $f(x) = \dfrac{-2}{1 - x}$.
+
+	Démontrer que $\Cf$ admet des asymptotes dont on précisera la nature et les équations.
+
+	\begin{correction}
+		\nline
+		\begin{itemize}
+			\item En $\pm\infty$ : comme $\dlim_{x \to +\infty} (1 - x) = -\infty$ et $\dlim_{x \to -\infty} (1 - x) = +\infty$, par quotient :
+			      \[
+				      \dlim_{x \to +\infty} \dfrac{-2}{1 - x} = 0 \qquad \text{et} \qquad \dlim_{x \to -\infty} \dfrac{-2}{1 - x} = 0
+			      \]
+
+			      La droite d'équation $y = 0$ est \textbf{asymptote horizontale} à $\Cf$ en $+\infty$ et en $-\infty$.
+
+			\item En $1$ :
+			      \[
+				      \begin{cases}
+					      \dlim_{x \to 1^-} (1 - x) = 0^+ \implies \dlim_{x \to 1^-} \dfrac{-2}{1 - x} = -\infty \\[8pt]
+					      \dlim_{x \to 1^+} (1 - x) = 0^- \implies \dlim_{x \to 1^+} \dfrac{-2}{1 - x} = +\infty
+				      \end{cases}
+			      \]
+
+			      La droite d'équation $x = 1$ est \textbf{asymptote verticale} à $\Cf$.
+		\end{itemize}
+
+		\begin{center}
+			\begin{tikzpicture}[>=Stealth, thick, x=0.7cm, y=0.7cm]
+				\draw[very thin, gray!30] (-5,-4) grid[xstep=1, ystep=1] (5,4);
+				\draw[->] (-5.2,0) -- (5.3,0) node[right] {$x$};
+				\draw[->] (0,-4.2) -- (0,4.3) node[above] {$y$};
+				\draw[dashed, rouge] (1,-4) -- (1,4) node[right, font=\small] {$x = 1$};
+				\draw[dashed, rouge] (-5,0) -- (5,0) node[above left, font=\small] {$y = 0$};
+				\draw[bleu, domain=-5:0.45, samples=60] plot (\x, {-2/(1-\x)});
+				\draw[bleu, domain=1.55:5, samples=60] plot (\x, {-2/(1-\x)}) node[above right, font=\small] {$\Cf$};
+			\end{tikzpicture}
+		\end{center}
+	\end{correction}
+\end{meth}
+
+\section{Opérations sur les limites}
+
+\subsection{Tableaux récapitulatifs}
+
+\begin{prop}[Somme, produit et quotient]
+	Dans les tableaux suivants, $\alpha$ désigne $+\infty$, $-\infty$ ou un réel $A$.
+	\begin{center}
+		\begin{tblr}{ width = \linewidth, colspec = {Q[r, m, bg=gray!20, font=\bfseries] *{6}{X[c, m]}}, hlines, vlines, rowsep = 6pt, colsep = 4pt }
+			\SetCell[c=7]{c, bg=bleu!10, font=\bfseries} Somme &        &           &           &           &           &              \\
+			$\lim f(x)$                                        & $L$    & $L$       & $L$       & $+\infty$ & $-\infty$ & $+\infty$    \\
+			$\lim g(x)$                                        & $L'$   & $+\infty$ & $-\infty$ & $+\infty$ & $-\infty$ & $-\infty$    \\
+			$\lim (f+g)(x)$                                    & $L+L'$ & $+\infty$ & $-\infty$ & $+\infty$ & $-\infty$ & F.I.$^{(*)}$ \\
+		\end{tblr}
+	\end{center}
+
+	\begin{center}
+		\begin{tblr}{ width = \linewidth, colspec = {Q[r, m, bg=gray!20, font=\bfseries] *{4}{X[c, m]}}, hlines, vlines, rowsep = 6pt, colsep = 4pt }
+			\SetCell[c=5]{c, bg=bleu!10, font=\bfseries} Produit &               &                &                &          \\
+			$\lim f(x)$                                          & $L$           & $L$            & $\infty$       & $0$      \\
+			$\lim g(x)$                                          & $L'$          & $\infty$       & $\infty$       & $\infty$ \\
+			$\lim (f \times g)(x)$                               & $L \times L'$ & $\infty^{(*)}$ & $\infty^{(*)}$ & F.I.     \\
+		\end{tblr}
+	\end{center}
+
+	\begin{center}
+		\begin{tblr}{ width = \linewidth, colspec = {Q[r, m, bg=gray!20, font=\bfseries] *{6}{X[c, m]}}, hlines, vlines, rowsep = 6pt, colsep = 4pt }
+			\SetCell[c=7]{c, bg=bleu!10, font=\bfseries} Quotient &                 &                &          &                &          &      \\
+			$\lim f(x)$                                           & $L$             & $L \neq 0$     & $L$      & $\infty$       & $\infty$ & $0$  \\
+			$\lim g(x)$                                           & $L' \neq 0$     & $0$            & $\infty$ & $L$            & $\infty$ & $0$  \\
+			$\lim \dfrac{f(x)}{g(x)}$                             & $\dfrac{L}{L'}$ & $\infty^{(*)}$ & $0$      & $\infty^{(*)}$ & F.I.     & F.I. \\
+		\end{tblr}
+	\end{center}
+\end{prop}
+
+\begin{rem}
+	Les quatre \textbf{formes indéterminées} (F.I.) sont :
+	\[
+		\infty - \infty \qquad 0 \times \infty \qquad \dfrac{\infty}{\infty} \qquad \dfrac{0}{0}
+	\]
+
+\end{rem}
+
+\begin{meth}[Calculer une limite par opérations]
+	Déterminer les limites suivantes :
+	\begin{enumerate}
+		\item $\dlim_{x \to -\infty} (x - 5)(3 + x^2)$ ;
+		\item $\dlim_{x \to 3^-} \dfrac{1 - 2x}{x - 3}$.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item On a :
+			      \[
+				      \begin{cases}
+					      \dlim_{x \to -\infty} (x - 5) = -\infty \\[4pt]
+					      \dlim_{x \to -\infty} (3 + x^2) = +\infty
+				      \end{cases}
+			      \]
+
+			      Par produit : $\dlim_{x \to -\infty} (x - 5)(3 + x^2) = -\infty$.
+
+			\item On a :
+			      \[
+				      \begin{cases}
+					      \dlim_{x \to 3^-} (1 - 2x) = 1 - 6 = -5 \\[4pt]
+					      \dlim_{x \to 3^-} (x - 3) = 0^-
+				      \end{cases}
+			      \]
+
+			      D'après la règle des signes, par quotient : $\dlim_{x \to 3^-} \dfrac{1 - 2x}{x - 3} = +\infty$.
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\subsection{Lever une forme indéterminée par factorisation}
+
+\begin{meth}[Factoriser par le terme dominant]
+	Déterminer les limites suivantes :
+	\begin{enumerate}
+		\item $\dlim_{x \to +\infty} (-3x^3 + 2x^2 - 6x + 1)$ ;
+		\item $\dlim_{x \to +\infty} \dfrac{2x^2 - 5x + 1}{6x^2 - 5}$ ;
+		\item $\dlim_{x \to -\infty} \dfrac{3x^2 + 2}{4x - 1}$.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item Il s'agit d'une forme indéterminée du type $\infty - \infty$. On factorise par $x^3$ :
+			      \[
+				      -3x^3 + 2x^2 - 6x + 1 = x^3\pa{-3 + \dfrac{2}{x} - \dfrac{6}{x^2} + \dfrac{1}{x^3}}
+			      \]
+
+			      Comme $\dlim_{x \to +\infty} x^3 = +\infty$ et $\dlim_{x \to +\infty} \pa{-3 + \dfrac{2}{x} - \dfrac{6}{x^2} + \dfrac{1}{x^3}} = -3$, par produit :
+			      \[
+				      \dlim_{x \to +\infty} (-3x^3 + 2x^2 - 6x + 1) = -\infty
+			      \]
+
+			\item Il s'agit d'une forme indéterminée du type $\dfrac{\infty}{\infty}$. On factorise par $x^2$ :
+			      \[
+				      \dfrac{2x^2 - 5x + 1}{6x^2 - 5} = \dfrac{x^2\pa{2 - \dfrac{5}{x} + \dfrac{1}{x^2}}}{x^2\pa{6 - \dfrac{5}{x^2}}} = \dfrac{2 - \dfrac{5}{x} + \dfrac{1}{x^2}}{6 - \dfrac{5}{x^2}}
+			      \]
+
+			      Par somme puis quotient :
+			      \[
+				      \dlim_{x \to +\infty} \dfrac{2x^2 - 5x + 1}{6x^2 - 5} = \dfrac{2}{6} = \dfrac{1}{3}
+			      \]
+
+			\item Il s'agit d'une forme indéterminée du type $\dfrac{\infty}{\infty}$. On factorise par les termes dominants :
+			      \[
+				      \dfrac{3x^2 + 2}{4x - 1} = \dfrac{x^2}{x} \times \dfrac{3 + \dfrac{2}{x^2}}{4 - \dfrac{1}{x}} = x \times \dfrac{3 + \dfrac{2}{x^2}}{4 - \dfrac{1}{x}}
+			      \]
+
+			      Comme $\dlim_{x \to -\infty} x = -\infty$ et $\dlim_{x \to -\infty} \dfrac{3 + \dfrac{2}{x^2}}{4 - \dfrac{1}{x}} = \dfrac{3}{4} > 0$, par produit :
+			      \[
+				      \dlim_{x \to -\infty} \dfrac{3x^2 + 2}{4x - 1} = -\infty
+			      \]
+
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\section{Composition et comparaison}
+
+\begin{meth}[Déterminer la limite d'une fonction composée]
+	Soit $f$ la fonction définie sur $\intfo{\dfrac{1}{2}}{+\infty}$ par $f(x) = \sqrt{2 - \dfrac{1}{x}}$.
+
+	Calculer $\dlim_{x \to +\infty} f(x)$.
+
+	\begin{correction}
+		On pose $X = 2 - \dfrac{1}{x}$.
+
+		Comme $\dlim_{x \to +\infty} \dfrac{1}{x} = 0$, on a $\dlim_{x \to +\infty} X = 2$.
+
+		Or $\dlim_{X \to 2} \sqrt{X} = \sqrt{2}$.
+
+		Par composition de limites :
+		\[
+			\dlim_{x \to +\infty} \sqrt{2 - \dfrac{1}{x}} = \sqrt{2}
+		\]
+
+	\end{correction}
+\end{meth}
+
+\begin{meth}[Calculer une limite par comparaison]
+	Calculer $\dlim_{x \to +\infty} (x + \sin x)$.
+
+	\begin{correction}
+		Comme $\sin x$ n'admet pas de limite en $+\infty$, on utilise le théorème de comparaison.
+
+		Pour tout réel $x$, on a $\sin x \ge -1$, d'où :
+		\[
+			x + \sin x \ge x - 1
+		\]
+
+		Or $\dlim_{x \to +\infty} (x - 1) = +\infty$.
+
+		D'après le \textbf{théorème de comparaison} :
+		\[
+			\dlim_{x \to +\infty} (x + \sin x) = +\infty
+		\]
+
+	\end{correction}
+\end{meth}
+
+\section{Récapitulatif}
+
+\begin{center}
+	\begin{tblr}{ width = \linewidth, colspec = {Q[l, m, font=\bfseries] X[l, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 8pt }
+		Notion                      & À retenir                                                                                                             \\
+		Asymptote horizontale       & Si $\dlim_{x \to \pm\infty} f(x) = L$, la droite $y = L$ est asymptote horizontale à $\Cf$                            \\
+		Asymptote verticale         & Si $\dlim_{x \to A^\pm} f(x) = \pm\infty$, la droite $x = A$ est asymptote verticale à $\Cf$                          \\
+		Fonctions usuelles          & $x^2, x^3, \sqrt{x}, \e^x \to +\infty$ en $+\infty$ ; $\dfrac{1}{x} \to 0$ en $\pm\infty$ ; $\e^x \to 0$ en $-\infty$ \\
+		Formes indéterminées (F.I.) & $\infty - \infty$, \quad $0 \times \infty$, \quad $\dfrac{\infty}{\infty}$, \quad $\dfrac{0}{0}$                      \\
+		Factorisation               & Lever une F.I. polynôme ou quotient en factorisant par le terme de plus haut degré                                    \\
+		Composition / Comparaison   & Changement de variable $X = g(x)$ pour les composées ; minoration/majoration pour les comparaisons                    \\
+	\end{tblr}
+\end{center}
 \end{document}
