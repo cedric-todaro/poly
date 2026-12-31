@@ -1,0 +1,705 @@
+\chapter{Fonction logarithme népérien}
+
+\section{Notion de fonction réciproque}
+
+\begin{defin}[Fonction réciproque]
+	Soit $f$ une fonction continue et strictement monotone sur un intervalle $I$ à valeurs dans un intervalle $J$.
+
+	On appelle \textbf{fonction réciproque} de $f$ sur $J$ la fonction $g$ telle que, pour tous $a \in I$ et $b \in J$ :
+	\[
+		f(a) = b \iff g(b) = a
+	\]
+
+\end{defin}
+
+\begin{prop}[Symétrie des courbes]
+	Les courbes représentatives de deux fonctions réciproques sont \textbf{symétriques} l'une de l'autre par rapport à la droite d'équation $y = x$.
+\end{prop}
+
+\begin{ex}
+	Pour $x \ge 0$, on a $x^2 = y \iff \sqrt{y} = x$.
+
+	Les fonctions carré et racine carrée sont donc réciproques l'une de l'autre sur $\intfo{0}{+\infty}$, et leurs courbes sont symétriques par rapport à la droite d'équation $y = x$.
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=0.9cm, y=0.9cm]
+			\def\xmin{-0.5} \def\xmax{6.5} \def\ymin{-0.5} \def\ymax{6.5}
+			\draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\draw[->] (\xmin,0) -- (\xmax,0) node[right] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[above] {$y$};
+			\foreach \n in {1,2,3,4,5,6} { \draw (\n,0.1) -- (\n,-0.1) node[below, font=\small] {$\n$}; \draw (0.1,\n) -- (-0.1,\n) node[left, font=\small] {$\n$}; }
+			\node[below left, font=\small] at (0,0) {$0$};
+			\node[bleu, right, font=\small, fill=white] at (2.4,5.8) {$y = x^2$};
+			\node[rouge, above, font=\small, fill=white] at (5.2,2.4) {$y = \sqrt{x}$};
+			\node[gray, above left, font=\small, fill=white] at (5.2,5.3) {$y = x$};
+			\begin{scope}
+				\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+				\draw[gray, dashed, domain=\xmin:\xmax, samples=2] plot (\x, {\x});
+				\draw[bleu, domain=0:\xmax, samples=100] plot (\x, {\x*\x});
+				\draw[rouge, domain=0:\xmax, samples=100] plot (\x, {sqrt(\x)});
+			\end{scope}
+			\draw[dashed, gray!70, thin] (2,0) -- (2,4) -- (0,4);
+			\draw[dashed, gray!70, thin] (4,0) -- (4,2) -- (0,2);
+			\fill[black] (0,0) circle (2pt);
+			\fill[black] (1,1) circle (2pt);
+			\fill[black] (2,4) circle (2pt);
+			\fill[black] (4,2) circle (2pt);
+
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{meth}[Déterminer la fonction réciproque d'une fonction affine]
+	Soit $f$ la fonction définie sur $\R$ par $f(x) = 3x - 4$.
+
+	Déterminer la fonction réciproque $g$ de $f$.
+
+	\begin{correction}
+		On résout $f(a) = b$ en fonction de $a$ :
+		\[
+			3a - 4 = b \iff 3a = b + 4 \iff a = \dfrac{1}{3}b + \dfrac{4}{3}
+		\]
+
+		La fonction réciproque de $f$ est donc la fonction $g$ définie sur $\R$ par $g(x) = \dfrac{1}{3}x + \dfrac{4}{3}$.
+	\end{correction}
+\end{meth}
+
+\section{Définition et lien avec l'exponentielle}
+
+\subsection{Rappels sur la fonction exponentielle}
+
+\begin{prop}[Propriétés de la fonction exponentielle]
+	La fonction exponentielle est définie, continue, dérivable et strictement croissante sur $\R$, avec :
+	\[
+		\pa{\e^x}' = \e^x
+	\]
+
+	De plus :
+	\begin{itemize}
+		\item $\e^0 = 1$, $\e^1 = \e$ et, pour tout $x \in \R$, $\e^x > 0$ ;
+		\item pour tous réels $x$ et $y$ :
+		      \[
+			      \e^{x+y} = \e^x \e^y\text{,}\qquad \e^{x-y} = \dfrac{\e^x}{\e^y} \qquad \text{et}\qquad\e^{-x} = \dfrac{1}{\e^x}
+		      \]
+		\item pour tout $n \in \N$ :
+		      \[
+			      \pa{\e^x}^n = \e^{nx}
+		      \]
+		\item pour tous réels $a$ et $b$ :
+		      \[
+			      \e^a = \e^b \iff a = b\qquad\text{et}\qquad\e^a < \e^b \iff a < b
+		      \]
+	\end{itemize}
+\end{prop}
+
+\subsection{Définition du logarithme népérien}
+
+La fonction exponentielle est continue et strictement croissante sur $\R$, à valeurs dans $\intoo{0}{+\infty}$.
+
+D'après le théorème des valeurs intermédiaires, pour tout réel $a > 0$, l'équation $\e^x = a$ admet une unique solution dans $\R$.
+
+\begin{defin}[Logarithme népérien]
+	\nline
+	\begin{itemize}
+		\item On appelle \textbf{logarithme népérien} d'un réel strictement positif $a$ l'unique solution de l'équation $\e^x = a$.
+
+		      On le note $\ln(a)$ (ou $\ln a$).
+		      \[
+			      \e^{x}=a\iff x=\ln(a)
+		      \]
+		\item La \textbf{fonction logarithme népérien}, notée $\ln$, est la fonction définie sur $\intoo{0}{+\infty}$ par $x \mapsto \ln(x)$.
+	\end{itemize}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick]
+			\def\xmin{-2.5} \def\xmax{3.2} \def\ymin{-0.5} \def\ymax{5.2}
+			\draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\draw[->] (\xmin,0) -- (\xmax,0) node[right] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[above] {$y$};
+			\foreach \n in {-2,-1,1,2,3} { \draw (\n,0.12) -- (\n,-0.12) node[below, font=\small] {$\n$}; }
+			\foreach \n in {1,2,3,4,5} { \draw (0.08,\n) -- (-0.08,\n) node[left, font=\small] {$\n$}; }
+			\def\aval{3.5}\pgfmathsetmacro{\lna}{ln(\aval)}
+			\node[below left, font=\small] at (0,0) {$0$};
+			\node[left, rouge, font=\small, fill=white] at (0,\aval) {$a$};
+			\node[below, rouge, font=\small, fill=white] at (\lna,0) {$\ln(a)$};
+			\node[bleu, font=\small, fill=white] at (1,5) {$\mathcal{C}_{\exp}$};
+			\begin{scope}
+				\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+				\draw[bleu, domain=\xmin:\xmax, samples=120] plot (\x, {exp(\x)});
+			\end{scope}
+			\draw[->, dashed, rouge] (\lna,\aval) -- (\lna,0);
+			\draw[->, dashed, rouge] (0,\aval) -- (\lna,\aval);
+			\fill[rouge] (\lna,\aval) circle (2.3pt);
+			\fill[rouge] (0,\aval) circle (2pt);
+			\fill[rouge] (\lna,0) circle (2pt);
+		\end{tikzpicture}
+	\end{center}\end{defin}
+
+\begin{prop}
+	\nline
+	\begin{itemize}
+		\item Pour tout $x > 0$ et tout $y \in \R$, $x = \e^y \iff y = \ln(x)$.
+		\item $\ln(1) = 0$, $\ln(\e) = 1$ et $\ln\pa{\dfrac{1}{\e}} = -1$.
+		\item Pour tout $x \in \R$, $\ln\pa{\e^x} = x$.
+		\item Pour tout $x > 0$, $\e^{\ln(x)} = x$.
+	\end{itemize}
+\end{prop}
+
+\begin{demo}
+	\nline
+	\begin{itemize}
+		\item Comme $\e^0 = 1$, $\e^1 = \e$ et $\e^{-1} = \dfrac{1}{\e}$, la définition donne $\ln(1) = 0$, $\ln(\e) = 1$ et $\ln\pa{\dfrac{1}{\e}} = -1$.
+		\item En posant $y = \e^x$, l'équivalence donne $\ln\pa{\e^x} = x$.
+		\item En posant $y = \ln(x)$ pour $x > 0$, l'équivalence donne $\e^{\ln(x)} = x$.
+	\end{itemize}
+\end{demo}
+
+\begin{prop}
+	Les fonctions $\exp$ et $\ln$ sont réciproques l'une de l'autre : leurs courbes $\mathcal{C}_{\exp}$ et $\mathcal{C}_{\ln}$ sont symétriques par rapport à la droite d'équation $y = x$.
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=0.95cm, y=0.95cm]
+			\def\xmin{-3.5} \def\xmax{5.5} \def\ymin{-3.5} \def\ymax{5.5}
+			\draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\draw[->] (\xmin,0) -- (\xmax,0) node[above] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[right] {$y$};
+			\foreach \n in {-3,-2,-1,1,2,3,4,5} {
+					\draw (\n,0.1) -- (\n,-0.1) node[below, font=\small] {$\n$};
+					\draw (0.1,\n) -- (-0.1,\n) node[left, font=\small] {$\n$};
+				}
+			\node[below left, font=\small] at (0,0) {$0$};
+			\node[rouge, below, font=\small, fill=white] at (4.5,{ln(4.5)}) {$\mathcal{C}_{\ln}$};
+			\node[gray, above left, font=\small, fill=white] at (4.6,4.6) {$y = x$};
+			\node[bleu, right, font=\small, fill=white] at (1,{exp(1)}) {$(1\,;\,\e)$};
+			\node[rouge, below right, font=\small, fill=white] at ({exp(1)},1) {$(\e\,;\,1)$};
+			\node[bleu, left, font=\small, fill=white] at (1.55,4.8) {$\mathcal{C}_{\exp}$};
+			\begin{scope}
+				\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+				\draw[gray, dashed, domain=\xmin:\xmax, samples=2] plot (\x, {\x});
+				\draw[bleu, domain=\xmin:{ln(\ymax)}, samples=120] plot (\x, {exp(\x)});
+				\draw[rouge, domain={exp(\ymin)}:\xmax, samples=120] plot (\x, {ln(\x)});
+			\end{scope}
+			\draw[dashed, gray!70, thin] (1,{exp(1)}) -- ({exp(1)},1);
+			\draw[dashed, gray!70, thin] (0,1) -- (1,0);
+			\fill[bleu] (0,1) circle (2pt);
+			\fill[rouge] (1,0) circle (2pt);
+			\fill[bleu] (1,{exp(1)}) circle (2.2pt);
+			\fill[rouge] ({exp(1)},1) circle (2.2pt);
+		\end{tikzpicture}
+	\end{center}
+\end{prop}
+
+\begin{rem}
+	En sciences, on utilise aussi le logarithme décimal $\log(x) = \dfrac{\ln(x)}{\ln(10)}$.
+\end{rem}
+
+\section{Propriétés algébriques et équations}
+
+\subsection{Relations fonctionnelles}
+
+\begin{thm}[Relation fonctionnelle]
+	Pour tous réels $x > 0$ et $y > 0$ :
+	\[
+		\ln(x \times y) = \ln(x) + \ln(y)
+	\]
+
+\end{thm}
+
+\begin{demo}
+	On a :
+	\[
+		\e^{\ln(x\times y)} = x\times y = \e^{\ln(x)} \e^{\ln(y)} = \e^{\ln(x) + \ln(y)}
+	\]
+
+	Donc $\ln(x\times y) = \ln(x) + \ln(y)$.
+\end{demo}
+
+\begin{prop}[Propriétés corollaires]
+	Pour tous réels $x > 0$ et $y > 0$ :
+	\begin{multicols}{2}
+		\begin{itemize}
+			\item $\ln\pa{\dfrac{x}{y}} = \ln(x) - \ln(y)$
+			\item $\ln\pa{\dfrac{1}{x}} = -\ln(x)$
+			\item Pour tout $n \in \Z$, $\ln\pa{x^n} = n\ln(x)$
+			\item $\ln\pa{\sqrt{x}} = \dfrac{1}{2}\ln(x)$
+		\end{itemize}
+	\end{multicols}
+\end{prop}
+
+\begin{demo}
+	\nline
+	\begin{itemize}
+		\item \textbf{Inverse :}
+		      \[
+			      \ln\pa{\dfrac{1}{x}} + \ln(x) = \ln\pa{\dfrac{1}{x} \times x} = \ln(1) = 0
+			      \implies \ln\pa{\dfrac{1}{x}} = -\ln(x)
+		      \]
+
+		\item \textbf{Quotient :}
+		      \[
+			      \ln\pa{\dfrac{x}{y}} = \ln\pa{x \times \dfrac{1}{y}} = \ln(x) + \ln\pa{\dfrac{1}{y}} = \ln(x) - \ln(y)
+		      \]
+
+		\item \textbf{Racine carrée :}
+		      \[
+			      2\ln\pa{\sqrt{x}} = \ln\pa{\sqrt{x}} + \ln\pa{\sqrt{x}} = \ln\pa{\sqrt{x} \times \sqrt{x}} = \ln(x) \implies \ln\pa{\sqrt{x}} = \dfrac{1}{2}\ln(x)
+		      \]
+
+		\item \textbf{Puissance entière ($n \in \Z$) :}
+		      \begin{itemize}
+			      \item Pour $n = 0$ :
+			            \[
+				            \ln\pa{x^0} = \ln(1) = 0 = 0 \times \ln(x)
+			            \]
+			      \item Pour $n > 0$ :
+
+			            Par application répétée de la relation fonctionnelle,
+			            \[
+				            \ln\pa{x^n} = \ln\big(\underbrace{x \times x \times \dots \times x}_{n \text{ facteurs}}\big)
+				            = \underbrace{\ln(x) + \ln(x) + \dots + \ln(x)}_{n \text{ termes}}
+				            = n\ln(x)
+			            \]
+			      \item Pour $n < 0$ :
+
+			            En écrivant $n = -m$ avec $m \in \N^*$, on utilise la propriété de l'inverse puis le cas précédent :
+			            \[
+				            \ln\pa{x^n} = \ln\pa{\dfrac{1}{x^m}} = -\ln\pa{x^m} = -m\ln(x) = n\ln(x)
+			            \]
+		      \end{itemize}
+	\end{itemize}
+\end{demo}
+
+\begin{meth}[Simplifier une expression logarithmique]
+	Simplifier les expressions suivantes :
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $A = \ln\pa{3 - \sqrt{5}} + \ln\pa{3 + \sqrt{5}}$
+			\item $B = 3\ln(2) + \ln(5) - 2\ln(3)$
+			\item $C = \ln\pa{\e^2} - \ln\pa{\frac{2}{\e}}$
+		\end{enumerate}
+	\end{multicols}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item Calcul de $A$ :
+			      \[
+				      \begin{array}{rcll}
+					      A & = & \ln\pa{3 - \sqrt{5}} + \ln\pa{3 + \sqrt{5}}     &                                 \\
+					        & = & \ln\Big(\pa{3 - \sqrt{5}}\pa{3 + \sqrt{5}}\Big) &                                 \\
+					        & = & \ln\pa{3^2 - \pa{\sqrt{5}}^2}                   & = \ln(9 - 5) = \ln(4) = 2\ln(2)
+				      \end{array}
+			      \]
+
+			\item Calcul de $B$ :
+			      \[
+				      \begin{array}{rcll}
+					      B & = & 3\ln(2) + \ln(5) - 2\ln(3)         &                         \\
+					        & = & \ln\pa{2^3} + \ln(5) - \ln\pa{3^2} &                         \\
+					        & = & \ln\pa{\dfrac{2^3 \times 5}{3^2}}  & = \ln\pa{\dfrac{40}{9}}
+				      \end{array}
+			      \]
+
+			\item Calcul de $C$ :
+			      \[
+				      \begin{array}{rcll}
+					      C & = & \ln\pa{\e^2} - \ln\pa{\dfrac{2}{\e}} &              \\
+					        & = & 2 - \big(\ln(2) - \ln(\e)\big)       &              \\
+					        & = & 2 - \ln(2) + 1                       & = 3 - \ln(2)
+				      \end{array}
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\subsection{Équations et inéquations}
+
+\begin{prop}[Monotonie et résolution]
+	Pour tous réels $x > 0$ et $y > 0$ :
+	\[
+		\ln(x) = \ln(y) \iff x = y \qquad \text{et} \qquad \ln(x) < \ln(y) \iff x < y
+	\]
+
+\end{prop}
+
+\begin{meth}[Résoudre des équations avec $\ln$ ou $\exp$]
+	Résoudre les équations suivantes sur l'intervalle indiqué :
+	\vspace{-2mm}
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $\e^{x+1} = 5$ sur $\R$ ;
+			\item $\ln(x) = 2$ sur $I = \intoo{0}{+\infty}$ ;
+			\item $\ln(x-3) + \ln(9-x) = 0$ sur $I = \intoo{3}{9}$ ;
+			\item $\ln(x) = \ln(3x+1)$ sur $I = \intoo{0}{+\infty}$.
+		\end{enumerate}
+	\end{multicols}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item Sur $\R$ :
+			      \[
+				      \begin{array}{rcll}
+					      \e^{x+1} = 5 & \iff & \e^{x+1} = \e^{\ln 5} &                                \\
+					                   & \iff & x + 1 = \ln 5         &                                \\
+					                   & \iff & x = \ln 5 - 1         & \text{donc } S = \{\ln 5 - 1\}
+				      \end{array}
+			      \]
+
+			\item Sur $I = \intoo{0}{+\infty}$ :
+			      \[
+				      \begin{array}{rcll}
+					      \ln(x) = 2 & \iff & \ln(x) = \ln\pa{\e^2} &                                                    \\
+					                 & \iff & x = \e^2              & \text{avec } \e^2 \in I,\text{ d'où } S = \{\e^2\}
+				      \end{array}
+			      \]
+
+			\item Sur $I = \intoo{3}{9}$ :
+			      \[
+				      \begin{array}{rcll}
+					      \ln(x-3) + \ln(9-x) = 0 & \iff & \ln\big((x-3)(9-x)\big) = \ln 1 & \\
+					                              & \iff & (x-3)(9-x) = 1                  & \\
+					                              & \iff & -x^2 + 12x - 27 = 1             & \\
+					                              & \iff & -x^2 + 12x - 28 = 0             &
+				      \end{array}
+			      \]
+
+			      Le discriminant vaut $\Delta = 12^2 - 4 \times (-1) \times (-28) = 144 - 112 = 32 > 0$.
+
+			      Les racines sont $x_1 = 6 - 2\sqrt{2}$ et $x_2 = 6 + 2\sqrt{2}$, toutes deux dans $I$, donc
+			      \[
+				      S = \brac{6 - 2\sqrt{2}\,;\, 6 + 2\sqrt{2}}
+			      \]
+
+			\item Sur $I = \intoo{0}{+\infty}$ :
+			      \[
+				      \begin{array}{rcll}
+					      \ln(x) = \ln(3x+1) & \iff & x = 3x + 1        &                                                    \\
+					                         & \iff & -2x = 1           &                                                    \\
+					                         & \iff & x = \dfrac{-1}{2} & \dfrac{-1}{2} \notin I,\text{ donc } S = \emptyset
+				      \end{array}
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\begin{meth}[Résoudre des inéquations avec $\ln$ ou $\exp$]
+	Résoudre les inéquations suivantes :
+
+	\begin{enumerate}
+		\item $\e^x + 5 > 4\e^x$ sur $\R$ ;
+		\item $\ln(6x-1) \ge 2$ sur $I = \intoo{\dfrac{1}{6}}{+\infty}$.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item Sur $\R$ :
+			      \[
+				      \def\arraystretch{1.5}
+				      \begin{array}{rcll}
+					      \e^x + 5 > 4\e^x & \iff & 5 > 3\e^x                       &                                                        \\
+					                       & \iff & \e^x < \dfrac{5}{3}             &                                                        \\
+					                       & \iff & \e^x < \e^{\ln\pa{\frac{5}{3}}} &                                                        \\
+					                       & \iff & x < \ln\pa{\dfrac{5}{3}}        & \text{donc } S = \intoo{-\infty}{\ln\pa{\dfrac{5}{3}}}
+				      \end{array}
+			      \]
+
+			\item Sur $I = \intoo{\dfrac{1}{6}}{+\infty}$ :
+			      \[
+				      \def\arraystretch{1.5}
+				      \begin{array}{rcll}
+					      \ln(6x-1) \ge 2 & \iff & \ln(6x-1) \ge \ln\pa{\e^2} &                                                       \\
+					                      & \iff & 6x - 1 \ge \e^2            &                                                       \\
+					                      & \iff & 6x \ge \e^2 + 1            &                                                       \\
+					                      & \iff & x \ge \dfrac{\e^2 + 1}{6}  & \text{donc } S = \intfo{\dfrac{\e^2 + 1}{6}}{+\infty}
+				      \end{array}
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\section{Étude de la fonction logarithme népérien}
+
+\subsection{Dérivabilité, limites et variations}
+
+\begin{prop}[Dérivée et composée]
+	La fonction $\ln$ est continue et dérivable sur $\intoo{0}{+\infty}$, avec :
+	\[
+		\pa{\ln(x)}' = \dfrac{1}{x}
+	\]
+
+	Plus généralement, si $u$ est une fonction dérivable et strictement positive sur un intervalle $I$, alors la fonction $\ln(u)$ est dérivable sur $I$ et :
+	\[
+		\pa{\ln(u)}' = \dfrac{u'}{u}
+	\]
+\end{prop}
+
+\begin{meth}[Dériver une fonction avec $\ln$]
+	Calculer la dérivée des fonctions suivantes sur l'intervalle indiqué :
+	\vspace{-2mm}
+	\begin{multicols}{2}
+		\begin{enumerate}
+			\item $f(x) = x^2 + 3\ln(x)$ sur $I = \intoo{0}{+\infty}$ ;
+			\item $g(x) = \ln(3x - 2)$ sur $I = \intoo{\dfrac{2}{3}}{+\infty}$ ;
+			\item $h(x) = \ln\pa{x^2 + 1}$ sur $\R$ ;
+			\item $k(x) = x\ln(x) - x$ sur $I = \intoo{0}{+\infty}$.
+		\end{enumerate}
+	\end{multicols}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item Sur $I = \intoo{0}{+\infty}$ :
+			      \[
+				      \begin{array}{rcll}
+					      f'(x) & = & 2x + 3 \times \dfrac{1}{x} & = 2x + \dfrac{3}{x}
+				      \end{array}
+			      \]
+
+			\item On pose $u(x) = 3x - 2$, strictement positive et dérivable sur $I = \intoo{\dfrac{2}{3}}{+\infty}$, avec $u'(x) = 3$ :
+			      \[
+				      \begin{array}{rcll}
+					      g'(x) & = & \dfrac{u'(x)}{u(x)} & = \dfrac{3}{3x - 2}
+				      \end{array}
+			      \]
+
+			\item On pose $u(x) = x^2 + 1$, strictement positive et dérivable sur $\R$, avec $u'(x) = 2x$ :
+			      \[
+				      \begin{array}{rcll}
+					      h'(x) & = & \dfrac{u'(x)}{u(x)} & = \dfrac{2x}{x^2 + 1}
+				      \end{array}
+			      \]
+
+			\item Sur $I = \intoo{0}{+\infty}$, on utilise la dérivée d'un produit $(uv)' = u'v + uv'$.
+
+			      On pose $u(x) = x$ et $v(x) = \ln(x)$, dérivables sur $I$, avec $u'(x) = 1$ et $v'(x) = \dfrac{1}{x}$ :
+			      \[
+				      \begin{array}{rcll}
+					      k'(x) & = & 1 \times \ln(x) + x \times \dfrac{1}{x} - 1 &          \\
+					            & = & \ln(x) + 1 - 1                              & = \ln(x)
+				      \end{array}
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\begin{prop}[Limites aux bornes]
+	\[
+		\dlim_{x \to 0^+} \ln(x) = -\infty \qquad \text{et} \qquad \dlim_{x \to +\infty} \ln(x) = +\infty
+	\]
+
+\end{prop}
+
+\begin{demo}
+	\nline
+	\begin{itemize}
+		\item \textbf{Sens de variation :}
+
+		      La fonction $\ln$ est dérivable sur $\intoo{0}{+\infty}$ et, pour tout $x \in \intoo{0}{+\infty}$,
+		      \[
+			      \pa{\ln(x)}' = \dfrac{1}{x} > 0
+		      \]
+		      Donc la fonction $\ln$ est strictement croissante sur $\intoo{0}{+\infty}$.
+
+		\item \textbf{Limite en $+\infty$ :}
+
+		      Soit $A$ un réel quelconque. Par stricte croissance de $\ln$ sur $\intoo{0}{+\infty}$, pour tout $x > \e^A$ :
+		      \[
+			      \ln(x) > \ln\pa{\e^A} = A
+		      \]
+		      Ainsi, $\ln(x)$ devient aussi grand que l'on veut dès que $x$ est suffisamment grand, ce qui signifie que :
+		      \[
+			      \lim_{x \to +\infty} \ln(x) = +\infty
+		      \]
+		\item \textbf{Limite en $0^+$ :}
+		      En posant $X = \dfrac{1}{x}$, on a :
+		      \[
+			      \lim_{x \to 0^+} X = +\infty
+			      \qquad \text{et} \qquad
+			      \ln(x) = \ln\pa{\dfrac{1}{X}} = -\ln(X)
+		      \]
+
+		      D'après la limite précédente, $\lim\limits_{X \to +\infty} \pa{-\ln(X)} = -\infty$, d'où :
+		      \[
+			      \lim_{x \to 0^+} \ln(x) = -\infty
+		      \]
+	\end{itemize}
+\end{demo}
+
+\begin{representation}
+	\nline
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[lgt=2.8]{$x$ / 0.8, $\ln'(x)=\dfrac{1}{x}$ / 1.3, $\ln(x)$ / 1.8}{$0$, $1$, $+\infty$}
+			\tkzTabLine{, +, , +, }
+			\tkzTabVar{-/ $-\infty$, R/, +/ $+\infty$}
+			\tkzTabIma{1}{3}{2}{$0$}
+		\end{tikzpicture}
+	\end{center}
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=0.95cm, y=0.95cm]
+			\def\xmin{-1.5} \def\xmax{8.5} \def\ymin{-3.5} \def\ymax{2.5}
+			\draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\draw[->] (\xmin,0) -- (\xmax,0) node[above] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[right] {$y$};
+			\foreach \n in {-1,1,2,3,4,5,6,7,8} { \draw (\n,0.1) -- (\n,-0.1) node[below, font=\small] {$\n$}; }
+			\foreach \n in {-3,-2,-1,1,2} { \draw (0.1,\n) -- (-0.1,\n) node[left, font=\small] {$\n$}; }
+			\node[rouge, above left, font=\small, fill=white] at ({exp(1)},1) {$A\coordl{\e}{1}$};
+			\node[below left, font=\small] at (0,0) {$0$};
+			\begin{scope}
+				\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+				\draw[rouge, domain={exp(\ymin)}:\xmax, samples=150] plot (\x, {ln(\x)});
+			\end{scope}
+			\draw[dashed, gray!70] ({exp(1)},0) -- ({exp(1)},1) -- (0,1);
+			\fill[rouge] (1,0) circle (2pt);
+			\fill[rouge] ({exp(1)},1) circle (2.2pt);
+			\node[rouge, above left, font=\small, fill=white] at (6.5,{ln(6.5)}) {$\mathcal{C}_{\ln}$};
+		\end{tikzpicture}
+	\end{center}\end{representation}
+
+\subsection{Courbe représentative, tangentes et étude complète}
+
+\begin{prop}
+	Les équations des tangentes à la courbe $\mathcal{C}_{\ln}$ aux points d'abscisses $1$ et $\e$ sont :
+	\[
+		\text{en } x = 1 : \quad y = x - 1
+		\qquad \text{et} \qquad
+		\text{en } x = \e : \quad y = \dfrac{1}{\e}x
+	\]
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=1.5cm, y=1.5cm]
+			\def\xmin{-0.5} \def\xmax{5.5} \def\ymin{-1.5} \def\ymax{2.5}
+
+			\draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\draw[->] (\xmin,0) -- (\xmax,0) node[above] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[right] {$y$};
+			\draw[dashed, gray!70] ({exp(1)},0) -- ({exp(1)},1) -- (0,1);
+			\foreach \n in {1,2,3,4,5} { \draw (\n,0.05) -- (\n,-0.05) node[below, font=\small] {$\n$}; }
+			\foreach \n in {-1,1,2} { \draw (0.05,\n) -- (-0.05,\n) node[left, font=\small] {$\n$}; }
+			\node[bleu, below, font=\small, fill=white] at (5,{ln(5)}) {$\mathcal{C}_{\ln}$};
+			\node[vert, above left, font=\small, fill=white] at (2.8,1.8) {$y = x - 1$};
+			\node[orange!85!black, above left, font=\small, fill=white] at (4.8,{4.8/exp(1)}) {$y = \dfrac{1}{\e}x$};
+			\node[below left, font=\small] at (0,0) {$0$};
+			\node[below right, font=\small, fill=white] at ({exp(1)},1) {$(\e\,;\,1)$};
+			\begin{scope}
+				\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+				\draw[bleu, domain={exp(\ymin)}:\xmax, samples=150] plot (\x, {ln(\x)});
+				\draw[vert, dashed, domain=0:\xmax, samples=2] plot (\x, {\x - 1});
+				\draw[orange!85!black, dash dot, domain=0:\xmax, samples=2] plot (\x, {\x/exp(1)});
+			\end{scope}
+			\fill[black] (1,0) circle (2pt);
+			\fill[black] ({exp(1)},1) circle (2.2pt);
+		\end{tikzpicture}
+	\end{center}
+\end{prop}
+
+\begin{demo}
+	Pour une fonction $f$ dérivable sur un intervalle $I$, l'équation de la tangente à $\mathcal{C}_f$ au point d'abscisse $a$ est donnée par :
+	\[
+		y = f'(a)(x - a) + f(a)
+	\]
+
+	Ici, $f(x) = \ln(x)$ est dérivable sur $\intoo{0}{+\infty}$ et $f'(x) = \dfrac{1}{x}$.
+	\begin{itemize}
+		\item \textbf{En $x = 1$ :}
+
+		      On a $f(1) = \ln(1) = 0$ et $f'(1) = \dfrac{1}{1} = 1$, donc :
+		      \[
+			      \begin{array}{rcll}
+				      y & = & f'(1)(x - 1) + f(1)  &         \\
+				        & = & 1 \times (x - 1) + 0 & = x - 1
+			      \end{array}
+		      \]
+
+		      L'équation de la tangente à $\mathcal{C}_{f}$ au point d'abscisse $x = 1$ est donc $y = x - 1$.
+		\item \textbf{En $x = \e$ :}
+
+		      On a $f(\e) = \ln(\e) = 1$ et $f'(\e) = \dfrac{1}{\e}$, donc :
+		      \[
+			      \begin{array}{rcll}
+				      y & = & f'(\e)(x - \e) + f(\e)    &                                                \\[3pt]
+				        & = & \dfrac{1}{\e}(x - \e) + 1 & = \dfrac{1}{\e}x - 1 + 1 \quad= \dfrac{1}{\e}x
+			      \end{array}
+		      \]
+
+		      L'équation de la tangente à $\mathcal{C}_{f}$ au point d'abscisse $x = \e$ est donc $y = \dfrac{1}{e}x$.
+	\end{itemize}
+\end{demo}
+
+\begin{meth}[Étudier les variations d'une fonction avec $\ln$]
+	Étudier les variations de la fonction $f$ définie sur $\intof{0}{\e}$ par $f(x) = 3 - x + 2\ln(x)$.
+
+	\begin{correction}
+		\nline
+		\begin{itemize}
+			\item \textbf{Calcul de la dérivée :}
+
+			      La fonction $f$ est dérivable sur $\intof{0}{\e}$ et, pour tout $x \in \intof{0}{\e}$ :
+			      \[
+				      \begin{array}{rcll}
+					      f'(x) & = & -1 + 2 \times \dfrac{1}{x} & = -1 + \dfrac{2}{x} = \dfrac{2 - x}{x}
+				      \end{array}
+			      \]
+
+			\item \textbf{Signe de $f'(x)$ et variations :}
+
+			      Sur $\intof{0}{\e}$, on a $x > 0$, donc $f'(x)$ est du signe de $2 - x$ :
+			      \[
+				      \begin{array}{rcl}
+					      2 - x \ge 0 & \iff & x \le 2 \\
+				      \end{array}
+			      \]
+
+			      Ainsi, $f$ est strictement croissante sur $\intof{0}{2}$ et strictement décroissante sur $\intff{2}{\e}$.
+
+			\item \textbf{Limites et valeurs particulières :}
+			      \[
+				      \lim_{x \to 0^+} f(x) = -\infty \qquad ; \qquad f(2) = 3 - 2 + 2\ln(2) = 1 + 2\ln(2) \qquad ; \qquad f(\e) = 3 - \e + 2\ln(\e) = 5 - \e
+			      \]
+
+			\item \textbf{Tableau de variations :}
+			      \begin{center}
+				      \begin{tikzpicture}
+					      \tkzTabInit[lgt=2.2, espcl=3]{$x$ / 0.8, $f'(x)$ / 0.8, $f(x)$ / 2}{$0$, $2$, $\e$}
+					      \tkzTabLine{, +, z, -, }
+					      \tkzTabVar{-/ $-\infty$, +/ $1 + 2\ln(2)$, -/ $5 - \e$}
+				      \end{tikzpicture}
+			      \end{center}
+
+			\item \textbf{Représentation graphique :}
+			      \begin{center}
+				      \begin{tikzpicture}[>=Stealth, thick, x=35mm, y=12mm]
+					      \def\xmin{0} \def\xmax{2.9} \def\ymin{-2.8} \def\ymax{3.5}
+					      \draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=0.5, ystep=1] (\xmax,\ymax);
+					      \draw[->] (\xmin,0) -- (\xmax,0) node[above] {$x$};
+					      \draw[->] (0,\ymin) -- (0,\ymax) node[right] {$y$};
+					      \foreach \n in {0.5,1,1.5,2,2.5} { \draw (\n,0.08) -- (\n,-0.08) node[below, font=\small] {$\n$}; }
+					      \foreach \n in {-2,-1,1,2,3} { \draw (0.02,\n) -- (-0.02,\n) node[left, font=\small] {$\n$}; }
+					      \node[bleu, below, font=\small, fill=white] at (1.0,{3 - 1 + 2*ln(1)}) {$\Cf$};
+					      \node[below left, font=\small] at (0,0) {$0$};
+					      \begin{scope}
+						      \clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+						      \draw[bleu, domain=0.06:{exp(1)}, samples=120] plot (\x, {3 - \x + 2*ln(\x)});
+						      \draw[<->, rouge, dashed, domain=1.10:2.90, samples=2] plot (\x, {1 + 2*ln(2)});
+					      \end{scope}
+					      \fill[black] (2,{1 + 2*ln(2)}) circle (2.2pt);
+					      \fill[black] ({exp(1)},{5 - exp(1)}) circle (2.2pt);
+				      \end{tikzpicture}
+			      \end{center}
+		\end{itemize}
+	\end{correction}
+\end{meth}
+
+\section{Récapitulatif}
+
+\begin{center}
+	\begin{tblr}{ width = \linewidth, colspec = {Q[l, m, font=\bfseries] X[l, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 8pt }
+		Notion                  & À retenir                                                                                                                                                 \\
+		Définition              & Pour $x > 0$ et $y \in \R$, $\ln(x) = y \iff \e^y = x$ ; $\ln(1) = 0$ et $\ln(\e) = 1$                                                                    \\
+		Relations algébriques   & $\ln(xy) = \ln x + \ln y$, \quad $\ln\pa{\dfrac{x}{y}} = \ln x - \ln y$, \quad $\ln(x^n) = n\ln x$                                                        \\
+		Équations / inéquations & $\ln x = \ln y \iff x = y$ et $\ln x < \ln y \iff x < y$ (sur $\intoo{0}{+\infty}$)                                                                       \\
+		Dérivée et limites      & $\pa{\ln x}' = \dfrac{1}{x}$, \quad $\pa{\ln u}' = \dfrac{u'}{u}$, \quad $\dlim_{x\to 0^+} \ln x = -\infty$, \quad $\dlim_{x\to +\infty} \ln x = +\infty$ \\
+		Tangentes remarquables  & En $1$ : $y = x - 1$ ; en $\e$ : $y = \dfrac{1}{\e}x$                                                                                                     \\
+	\end{tblr}
+\end{center}
