@@ -1,0 +1,685 @@
+\chapter{Calcul intégral : intégrale et primitive}
+
+\section{Intégrale et aire}
+
+\subsection{Unité d'aire}
+
+\begin{defin}[Unité d'aire]
+	Dans un repère orthogonal $(O\,;\,\vv{i},\vv{j})$, le rectangle unité de dimensions $1 \times 1$ a pour aire \textbf{une unité d'aire}, notée $1~\text{u.a.}$.
+
+	Lorsque les longueurs unitaires sont connues, on peut convertir les unités d'aire en unités usuelles (par exemple $\text{cm}^2$).
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=1.4cm, y=0.9cm]
+			\def\xmin{-0.5} \def\xmax{4.8} \def\ymin{-0.5} \def\ymax{3.5}
+			\draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\draw[->] (\xmin,0) -- (\xmax,0) node[above] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[right] {$y$};
+			\foreach \n in {1,2,3,4} { \draw (\n,0.12) -- (\n,-0.12) node[below, font=\small] {$\n$}; }
+			\foreach \n in {1,2,3} { \draw (0.08,\n) -- (-0.08,\n) node[left, font=\small] {$\n$}; }
+			\node[below left, font=\small] at (0,0) {$0$};
+			\fill[rouge!25] (0,0) rectangle (1,1);
+			\draw[rouge, thick] (0,0) rectangle (1,1);
+			\node[rouge, font=\small] at (0.5,0.5) {$1~\text{u.a.}$};
+			\fill[vert!25] (2,1) rectangle (4,3);
+			\draw[vert, thick] (2,1) rectangle (4,3);
+			\node[vert, font=\small] at (3,2) {$4~\text{u.a.}$};
+			\draw[->, very thick] (0,0) -- (1,0) node[midway, below, font=\small] {$\vv{i}$};
+			\draw[->, very thick] (0,0) -- (0,1) node[midway, left, font=\small] {$\vv{j}$};
+		\end{tikzpicture}
+	\end{center}
+\end{defin}
+
+\subsection{Définition et notation}
+
+\begin{defin}[Intégrale d'une fonction continue et positive]
+	Soit $f$ une fonction continue et positive sur $\intff{a}{b}$.
+
+	On appelle \textbf{intégrale} de $f$ sur $\intff{a}{b}$ l'aire, exprimée en $\text{u.a.}$, de la surface délimitée par :
+	\begin{itemize}
+		\item la courbe représentative $\Cf$ de $f$ ;
+		\item l'axe des abscisses ;
+		\item les droites d'équations $x = a$ et $x = b$.
+	\end{itemize}
+
+	On la note :
+	\[
+		\dint_a^b f(x)\,\dx
+	\]
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=10mm, y=10mm]
+			\def\xmin{-0.6} \def\xmax{5.6} \def\ymin{-0.6} \def\ymax{3.6}
+			\def\a{1.2} \def\b{4.2}
+			\draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\draw[->] (\xmin,0) -- (\xmax,0) node[above] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[right] {$y$};
+			\node[below left, font=\small] at (0,0) {$0$};
+			\begin{scope}
+				\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+				\fill[bleu!20] plot[domain=\a:\b, samples=80] (\x, {0.22*(\x-2.4)^2 + 1.3}) -- (\b,0) -- (\a,0) -- cycle;
+				\draw[bleu, domain=\xmin:\xmax, samples=120] plot (\x, {0.22*(\x-2.4)^2 + 1.3});
+			\end{scope}
+			\draw[dashed, gray!70] (\a,0) -- (\a,{0.22*(\a-2.4)^2 + 1.3});
+			\draw[dashed, gray!70] (\b,0) -- (\b,{0.22*(\b-2.4)^2 + 1.3});
+			\node[below, font=\small] at (\a,0) {$a$};
+			\node[below, font=\small] at (\b,0) {$b$};
+			\node[bleu, above left, font=\small, fill=white] at (4.9,3.1) {$\Cf$};
+			\node[black, font=\small, fill=bleu!20] at (2.7,0.7) {$\mathcal{A} = \dint_a^b f(x)\,\dx$};
+		\end{tikzpicture}
+	\end{center}
+\end{defin}
+
+\begin{rem}
+	\nline
+	\begin{itemize}
+		\item Les réels $a$ et $b$ sont les \textbf{bornes d'intégration}.
+		\item La lettre $x$ est la \textbf{variable d'intégration} : elle est muette, donc $\dint_a^b f(x)\,\dx = \dint_a^b f(t)\,\mathrm{d}t$.
+	\end{itemize}
+\end{rem}
+
+\begin{ex}
+	Pour $f(x) = x^2 + 1$ sur $\intff{-2}{1}$, l'aire sous $\Cf$ entre $x = -2$ et $x = 1$ vaut $\dint_{-2}^{1} \pa{x^2 + 1}\,\dx$.
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=0.95cm, y=0.55cm]
+			\def\xmin{-3.2} \def\xmax{2.6} \def\ymin{-0.8} \def\ymax{6.2}
+			\draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\begin{scope}
+				\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+				\fill[bleu!20] plot[domain=-2:1, samples=80] (\x, {\x*\x + 1}) -- (1,0) -- (-2,0) -- cycle;
+				\draw[bleu, domain=\xmin:\xmax, samples=100] plot (\x, {\x*\x + 1});
+			\end{scope}
+			\draw[->] (\xmin,0) -- (\xmax,0) node[above] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[right] {$y$};
+			\foreach \n in {-3,-2,-1,1,2} { \draw (\n,0.12) -- (\n,-0.12) node[below, font=\small] {$\n$}; }
+			\foreach \n in {1,2,3,4,5,6} { \draw (0.08,\n) -- (-0.08,\n) node[left, font=\small] {$\n$}; }
+			\node[below left, font=\small] at (0,0) {$0$};
+			\draw[dashed, gray!70] (-2,0) -- (-2,5) (1,0) -- (1,2);
+			\node[bleu, above left, font=\small, fill=white] at (-1.5,5.3) {$\Cf$};
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{meth}[Déterminer une intégrale par calcul d'aire]
+	Soit $f$ la fonction définie sur $\R$ par $f(x) = \dfrac{1}{2}x + 3$.
+
+	\begin{enumerate}
+		\item Tracer la représentation graphique de $f$ dans un repère orthonormé.
+		\item Calculer $\dint_{-1}^{5} f(x)\,\dx$.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item La fonction $f$ est affine, donc sa courbe $\Cf$ est la droite passant par $B(-1\,;\,\np{2.5})$ et $C(5\,;\,\np{5.5})$.
+
+			      \begin{center}
+				      \begin{tikzpicture}[>=Stealth, thick, x=0.8cm, y=0.75cm]
+					      \def\xmin{-2.2} \def\xmax{6.5} \def\ymin{-0.8} \def\ymax{6.8}
+					      \draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=1] (\xmax,\ymax);
+					      \node[bleu, font=\small, fill=white] at (5,6) {$\Cf$};
+					      \begin{scope}
+						      \clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+						      \fill[bleu!20] (-1,0) -- (-1,2.5) -- (5,5.5) -- (5,0) -- cycle;
+						      \draw[bleu, domain=\xmin:\xmax, samples=2] plot (\x, {0.5*\x + 3});
+					      \end{scope}
+					      \draw[->] (\xmin,0) -- (\xmax,0) node[above] {$x$};
+					      \draw[->] (0,\ymin) -- (0,\ymax) node[right] {$y$};
+					      \foreach \n in {-2,-1,1,2,3,4,5,6} { \draw (\n,0.12) -- (\n,-0.12) node[below, font=\small] {$\n$}; }
+					      \foreach \n in {1,2,3,4,5,6} { \draw (0.08,\n) -- (-0.08,\n) node[left, font=\small] {$\n$}; }
+					      \node[below left, font=\small] at (0,0) {$0$};
+					      \draw[dashed, gray!70] (-1,0) -- (-1,2.5) (5,0) -- (5,5.5);
+					      \fill[black] (-1,0) circle (2pt) node[above left, font=\small] {$A$};
+					      \fill[black] (-1,2.5) circle (2pt) node[above left, font=\small] {$B$};
+					      \fill[black] (5,5.5) circle (2pt) node[below right, font=\small] {$C$};
+					      \fill[black] (5,0) circle (2pt) node[above right, font=\small] {$D$};
+				      \end{tikzpicture}
+			      \end{center}
+
+			\item L'aire sous $\Cf$ sur $\intff{-1}{5}$ est celle du trapèze $ABCD$ :
+			      \begin{itemize}
+				      \item Petite base : $AB = f(-1) = \dfrac{5}{2}$ ;
+				      \item Grande base : $CD = f(5) = \dfrac{11}{2}$ ;
+				      \item Hauteur : $AD = 5 - (-1) = 6$.
+			      \end{itemize}
+			      \[
+				      \begin{array}{rcll}
+					      \dint_{-1}^{5} f(x)\,\dx & = & \dfrac{\dfrac{5}{2} + \dfrac{11}{2}}{2} \times 6 & = 4 \times 6 = 24~\text{u.a.}
+				      \end{array}
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\begin{ex}[Intégrale "paramétrée"]
+	\nline
+	\begin{wrapstuff}[r]
+		\begin{tikzpicture}[>=Stealth, thick, x=0.7cm, y=0.7cm]
+			\def\xmin{-0.5} \def\xmax{4.5} \def\ymin{-0.5} \def\ymax{4.5}
+			\def\a{3.5}
+			\draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\node[bleu, above, font=\small, fill=white] at (3.8,4) {$\Cf$};
+			\begin{scope}
+				\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+				\fill[bleu!20] (0,0) -- (\a,\a) -- (\a,0) -- cycle;
+				\draw[bleu, domain=\xmin:\xmax, samples=2] plot (\x, {\x});
+			\end{scope}
+			\draw[->] (\xmin,0) -- (\xmax,0) node[above] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[right] {$y$};
+			\foreach \n in {1,2,3,4} {
+					\draw (\n,0.12) -- (\n,-0.12) node[below, font=\small] {$\n$};
+					\draw (0.08,\n) -- (-0.08,\n) node[left, font=\small] {$\n$};
+				}
+			\node[below, font=\small] at (\a,0) {$a$};
+			\draw[dashed, gray!70] (\a,0) -- (\a,\a);
+			\fill[black] (0,0) circle (2pt);
+			\fill[black] (\a,\a) circle (2pt);
+			\fill[black] (\a,0) circle (2pt);
+		\end{tikzpicture}
+	\end{wrapstuff}
+
+	Pour $f$ définie sur $\R$ par $f(x) = x$ et un réel $a > 0$, on peut exprimer $\dint_0^a x\,\dx$ en fonction de $a$ par calcul d'aire.
+
+	La surface coloriée est un triangle rectangle de base $a$ et de hauteur $f(a) = a$ :
+	\[
+		\begin{array}{rcll}
+			\dint_0^a x\,\dx & = & \dfrac{a \times a}{2} & = \dfrac{a^2}{2}
+		\end{array}
+	\]
+
+	On peut ainsi évaluer l'intégrale pour n'importe quelle borne supérieure.
+\end{ex}
+
+\subsection{Encadrement par rectangles}
+
+Soit $f$ une fonction continue, positive et monotone sur $\intff{a}{b}$.
+
+En partageant l'intervalle $\intff{a}{b}$ en $n$ subdivisions de même pas $l = \dfrac{b - a}{n}$, l'intégrale de $f$ sur $\intff{a}{b}$ est encadrée par la somme des aires des $n$ rectangles inférieurs et celle des $n$ rectangles supérieurs :
+\[
+	S_{\text{inf}} \le \int_a^b f(x)\,\dx \le S_{\text{sup}}
+\]
+
+Lorsque $n$ augmente, l'amplitude de cet encadrement diminue et fournit une approximation de plus en plus précise de l'intégrale.
+
+\begin{meth}[Approximation d'une intégrale par rectangles]
+	Soit $f$ la fonction définie sur $\R$ par $f(x) = \np{0.25}x^2 + \np{0.5}$, continue, positive et croissante sur $\intff{1}{4}$.
+
+	\ms
+
+	On partage l'intervalle $\intff{1}{4}$ en $n$ subdivisions de même largeur $l = \dfrac{4 - 1}{n} = \dfrac{3}{n}$.
+
+	Sur chaque subdivision, on encadre l'aire sous la courbe par deux rectangles :
+	\begin{itemize}
+		\item un rectangle inférieur (en bleu), de hauteur $f(x_k)$ ;
+		\item un rectangle supérieur (en pointillés rouges), de hauteur $f(x_{k+1})$.
+	\end{itemize}
+	L'encadrement de l'intégrale revient alors à comparer la somme des aires de tous les rectangles bleus ($S_{\text{inf}}$) et la somme des aires de tous les rectangles rouges ($S_{\text{sup}}$) :
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=0.92cm, y=0.75cm, baseline=(current bounding box.center)]
+			\def\xmin{0} \def\xmax{4.9} \def\ymin{-0.75} \def\ymax{4.8}
+			\def\a{1.0} \def\b{4.0} \def\step{0.75}
+			\draw[very thin, gray!30] (\xmin,0) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\draw[->] (\xmin,0) -- (\xmax,0) node[above] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[right] {$y$};
+			\foreach \n in {1,2,3,4} { \draw (\n,0.12) -- (\n,-0.12) node[below, font=\small] {$\n$}; }
+			\foreach \n in {1,2,3,4} { \draw (0.12,\n) -- (-0.12,\n) node[left, font=\small] {$\n$}; }
+			\node[below left, font=\small] at (0,0) {$0$};
+			\begin{scope}
+				\clip (\xmin,0) rectangle (\xmax,\ymax);
+				\foreach \k in {0,1,2,3} {
+						\pgfmathsetmacro{\xL}{\a + \k*\step}
+						\pgfmathsetmacro{\xR}{\xL + \step}
+						\pgfmathsetmacro{\yL}{0.25*\xL*\xL + 0.5}
+						\pgfmathsetmacro{\yR}{0.25*\xR*\xR + 0.5}
+						\draw[rouge, dashed] (\xL,0) rectangle (\xR,\yR);
+						\fill[bleu!20] (\xL,0) rectangle (\xR,\yL);
+						\draw[bleu] (\xL,0) rectangle (\xR,\yL);
+					}
+				\draw[bleu, very thick, domain=\a:\b, samples=80] plot (\x, {0.25*\x*\x + 0.5});
+			\end{scope}
+			\node[below, font=\small] at (2.45,-0.8) {$n = 4$ ($l = \np{0.75}$)};
+			\draw[->] (\xmin,0) -- (\xmax,0);
+		\end{tikzpicture}%
+		\hspace{0.18cm}%
+		\begin{tikzpicture}[>=Stealth, thick, x=0.92cm, y=0.62cm, baseline=(current bounding box.center)]
+			\def\xmin{0} \def\xmax{4.9} \def\ymin{-0.75} \def\ymax{4.8}
+			\def\a{1.0} \def\b{4.0} \def\step{0.5}
+			\draw[very thin, gray!30] (\xmin,0) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\draw[->] (\xmin,0) -- (\xmax,0) node[above] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[right] {$y$};
+			\foreach \n in {1,2,3,4} { \draw (\n,0.12) -- (\n,-0.12) node[below, font=\small] {$\n$}; }
+			\foreach \n in {1,2,3,4} { \draw (0.12,\n) -- (-0.12,\n) node[left, font=\small] {$\n$}; }
+			\node[below left, font=\small] at (0,0) {$0$};
+			\begin{scope}
+				\clip (\xmin,0) rectangle (\xmax,\ymax);
+				\foreach \k in {0,1,2,3,4,5} {
+						\pgfmathsetmacro{\xL}{\a + \k*\step}
+						\pgfmathsetmacro{\xR}{\xL + \step}
+						\pgfmathsetmacro{\yL}{0.25*\xL*\xL + 0.5}
+						\pgfmathsetmacro{\yR}{0.25*\xR*\xR + 0.5}
+						\draw[rouge, dashed] (\xL,0) rectangle (\xR,\yR);
+						\fill[bleu!20] (\xL,0) rectangle (\xR,\yL);
+						\draw[bleu] (\xL,0) rectangle (\xR,\yL);
+					}
+				\draw[bleu, very thick, domain=\a:\b, samples=80] plot (\x, {0.25*\x*\x + 0.5});
+			\end{scope}
+			\node[below, font=\small] at (2.45,-0.8) {$n = 6$ ($l = \np{0.5}$)};
+			\draw[->] (\xmin,0) -- (\xmax,0);
+		\end{tikzpicture}%
+		\hspace{0.18cm}%
+		\begin{tikzpicture}[>=Stealth, thick, x=0.92cm, y=0.62cm, baseline=(current bounding box.center)]
+			\def\xmin{0} \def\xmax{4.9} \def\ymin{-0.75} \def\ymax{4.8}
+			\def\a{1.0} \def\b{4.0} \def\step{0.15}
+			\draw[very thin, gray!30] (\xmin,0) grid[xstep=1, ystep=1] (\xmax,\ymax);
+			\draw[->] (\xmin,0) -- (\xmax,0) node[above] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[right] {$y$};
+			\foreach \n in {1,2,3,4} { \draw (\n,0.12) -- (\n,-0.12) node[below, font=\small] {$\n$}; }
+			\foreach \n in {1,2,3,4} { \draw (0.12,\n) -- (-0.12,\n) node[left, font=\small] {$\n$}; }
+			\node[below left, font=\small] at (0,0) {$0$};
+			\begin{scope}
+				\clip (\xmin,0) rectangle (\xmax,\ymax);
+				\foreach \k in {0,...,19} {
+						\pgfmathsetmacro{\xL}{\a + \k*\step}
+						\pgfmathsetmacro{\xR}{\xL + \step}
+						\pgfmathsetmacro{\yL}{0.25*\xL*\xL + 0.5}
+						\pgfmathsetmacro{\yR}{0.25*\xR*\xR + 0.5}
+						\draw[rouge, thin, dashed] (\xL,0) rectangle (\xR,\yR);
+						\fill[bleu!20] (\xL,0) rectangle (\xR,\yL);
+						\draw[bleu, very thin] (\xL,0) rectangle (\xR,\yL);
+					}
+				\draw[bleu, very thick, domain=\a:\b, samples=120] plot (\x, {0.25*\x*\x + 0.5});
+			\end{scope}
+			\node[below, font=\small] at (2.45,-0.8) {$n = 20$ ($l = \np{0.15}$)};
+			\draw[->] (\xmin,0) -- (\xmax,0);
+		\end{tikzpicture}
+	\end{center}
+
+	\begin{correction}
+		On a l'encadrement général :
+		\[
+			S_{\text{inf}} \le \dint_1^4 \pa{\np{0.25}x^2 + \np{0.5}}\,\dx \le S_{\text{sup}}
+		\]
+
+		\begin{itemize}
+			\item Pour $n = 4$ ($l = \np{0.75}$) :
+			      \[
+				      \np{5.4140625} \le \dint_1^4 f(x)\,\dx \le \np{8.2265625} \qquad (\text{amplitude } \np{2.8125})
+			      \]
+			\item Pour $n = 6$ ($l = \np{0.5}$) :
+			      \[
+				      \np{5.84375} \le \dint_1^4 f(x)\,\dx \le \np{7.71875} \qquad (\text{amplitude } \np{1.875})
+			      \]
+			\item Pour $n = 20$ ($l = \np{0.15}$) :
+			      \[
+				      \np{6.4715625} \le \dint_1^4 f(x)\,\dx \le \np{7.0340625} \qquad (\text{amplitude } \np{0.5625})
+			      \]
+			\item Pour $n = 100$ ($l = \np{0.03}$) :
+			      \[
+				      \np{6.6938625} \le \dint_1^4 f(x)\,\dx \le \np{6.8063625} \qquad (\text{amplitude } \np{0.1125})
+			      \]
+		\end{itemize}
+
+		Ces valeurs ont été obtenues par un calcul répétitif automatisé à l'aide du programme Python suivant :
+		\begin{lstlisting}
+def f(x):
+    return 0.25 * x**2 + 0.5
+
+def rectangles(a, b, n):
+    l = (b - a) / n
+    s_inf = 0
+    s_sup = 0
+    for k in range(n):
+        x_gauche = a + k * l
+        x_droite = a + (k + 1) * l
+        s_inf = s_inf + f(x_gauche) * l
+        s_sup = s_sup + f(x_droite) * l
+    return s_inf, s_sup
+\end{lstlisting}
+
+		Voici les résultats obtenus à l'exécution de ce programme :
+		\begin{lstlisting}
+>>> rectangles(1,4,4)
+(5.4140625, 8.2265625)
+>>> rectangles(1,4,6)
+(5.84375, 7.71875)
+>>> rectangles(1,4,20)
+(6.4715625, 7.0340625)
+>>> rectangles(1,4,100)
+(6.6938625, 6.8063625)
+\end{lstlisting}
+
+	\end{correction}
+\end{meth}
+
+\subsection{Extension aux fonctions de signe quelconque}
+
+\begin{prop}[Fonction négative]
+	Si $f$ est continue et \textbf{négative} sur $\intff{a}{b}$, l'aire délimitée par $\Cf$, l'axe des abscisses et les droites d'équations $x = a$ et $x = b$ vaut :
+	\[
+		-\dint_a^b f(x)\,\dx
+	\]
+\end{prop}
+
+\begin{prop}[Règles sur les bornes]
+	Pour toute fonction $f$ continue sur un intervalle contenant $a$ et $b$ :
+	\[
+		\dint_a^a f(x)\,\dx = 0 \qquad \text{et} \qquad \dint_b^a f(x)\,\dx = -\dint_a^b f(x)\,\dx
+	\]
+\end{prop}
+
+\begin{prop}[Relation de Chasles]
+	Pour toute fonction $f$ continue sur un intervalle contenant $a$, $b$ et $c$ :
+	\[
+		\dint_a^c f(x)\,\dx + \dint_c^b f(x)\,\dx = \dint_a^b f(x)\,\dx
+	\]
+\end{prop}
+
+\begin{rem}
+	\nline
+	\begin{wrapstuff}[r]
+		\begin{tikzpicture}[>=Stealth, thick, x=9mm, y=2mm]
+			\def\xmin{-2.4} \def\xmax{2.4} \def\ymin{-8.8} \def\ymax{8.8}
+			\draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=2] (\xmax,\ymax);
+			\begin{scope}
+				\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+				\fill[rouge!20] plot[domain=-2:0, samples=50] (\x, {\x^3}) -- (0,0) -- (-2,0) -- cycle;
+				\fill[bleu!20] plot[domain=0:2, samples=50] (\x, {\x^3}) -- (2,0) -- (0,0) -- cycle;
+				\draw[very thick, domain=-2.05:2.05, samples=100] plot (\x, {\x^3});
+			\end{scope}
+			\draw[->] (\xmin,0) -- (\xmax,0) node[above, font=\small] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[right, font=\small] {$y$};
+			\foreach \x in {1,2} { \draw (\x,0.4) -- (\x,-0.4) node[below, font=\small] {$\x$}; }
+			\foreach \x in {-2,-1} { \draw (\x,-0.4) -- (\x,0.4) node[above, font=\small] {$\x$}; }
+		\end{tikzpicture}
+	\end{wrapstuff}
+
+	$\dint_a^b f(x)\,\dx = 0$ n'entraîne pas que $f$ soit nulle.
+
+	Par exemple, par symétrie impaire de la fonction cube, $\dint_{-2}^{2} x^3\,\dx = 0$.
+\end{rem}
+
+\newpage
+
+\begin{meth}[Déterminer une intégrale avec changement de signe]
+	\nline
+	\begin{enumerate}
+		\item Représenter la droite d'équation $y = 3 - x$.
+		\item En déduire $\dint_2^5 (3 - x)\,\dx$ par calcul d'aires.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item La droite coupe l'axe des abscisses en $x = 3$ : elle est positive sur $\intff{2}{3}$ et négative sur $\intff{3}{5}$.
+
+			      \begin{center}
+				      \begin{tikzpicture}[>=Stealth, thick, x=1.1cm, y=0.8cm]
+					      \def\xmin{-0.5} \def\xmax{5.5} \def\ymin{-2.5} \def\ymax{4.2}
+					      \draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=1] (\xmax,\ymax);
+					      \begin{scope}
+						      \clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+						      \fill[vert!25] (2,0) -- (2,1) -- (3,0) -- cycle;
+						      \fill[rouge!20] (3,0) -- (5,-2) -- (5,0) -- cycle;
+						      \draw[bleu, domain=\xmin:\xmax, samples=2] plot (\x, {3 - \x});
+					      \end{scope}
+					      \draw[->] (\xmin,0) -- (\xmax,0) node[above, font=\small] {$x$};
+					      \draw[->] (0,\ymin) -- (0,\ymax) node[right, font=\small] {$y$};
+					      \foreach \n in {1,2,3,4,5} { \draw (\n,0.12) -- (\n,-0.12) node[below, font=\small] {$\n$}; }
+					      \foreach \n in {-2,-1,1,2,3,4} { \draw (0.08,\n) -- (-0.08,\n) node[left, font=\small] {$\n$}; }
+					      \node[bleu, above right, font=\small, fill=white, inner sep=1.5pt] at (1,2) {$y = 3 - x$};
+				      \end{tikzpicture}
+			      \end{center}
+
+			\item Par relation de Chasles :
+			      \[
+				      \def\arraystretch{1.9}
+				      \begin{array}{rccccl}
+					      \dint_2^5 (3 - x)\,\dx & = & \dint_2^3 (3 - x)\,\dx & + & \dint_3^5 (3 - x)\,\dx  &                                           \\
+					                             & = & \dfrac{1 \times 1}{2}  & + & - \dfrac{2 \times 2}{2} & = \dfrac{1}{2} - 2 \qquad = \dfrac{-3}{2}
+				      \end{array}
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+% TODO : J'en suis ici
+
+\section{Intégrale et primitive}
+
+\subsection{Fonction définie par une intégrale}
+
+\begin{thm}[Primitive s'annulant en $a$]
+	Soit $f$ une fonction continue sur un intervalle $I$ et $a \in I$.
+
+	La fonction $F$ définie sur $I$ par :
+	\[
+		F(x) = \int_a^x f(t)\,\mathrm{d}t
+	\]
+
+	\ldots est l'unique primitive de $f$ sur $I$ qui s'annule en $a$.
+\end{thm}
+
+\begin{meth}[Étudier une fonction définie par une intégrale]
+	Soit $F$ la fonction définie sur $\intff{0}{10}$ par $F(x) = \dint_0^x \dfrac{t}{2}\,\mathrm{d}t$.
+
+	\begin{enumerate}
+		\item Étudier les variations de $F$.
+		\item Exprimer $F(x)$ en fonction de $x$.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item La fonction $t \mapsto \dfrac{t}{2}$ est continue et positive sur $\intff{0}{10}$.
+
+			      Donc $F$ est dérivable sur $\intff{0}{10}$ et constitue la primitive de $t \mapsto \dfrac{t}{2}$ qui s'annule en $0$.
+
+			      Sa dérivée est $F'(x) = \dfrac{x}{2}$.
+
+			      Comme $x \ge 0$ sur $\intff{0}{10}$, on a $F'(x) \ge 0$ donc $F$ est croissante sur $\intff{0}{10}$.
+
+			      De plus, $F(0) = \dint_0^0 \dfrac{t}{2}\mathrm{d}t = 0$.
+
+			      \begin{wrapstuff}[r]
+				      \begin{tikzpicture}[>=Stealth, thick, x=3.6mm, y=3.6mm]
+					      \def\xmin{-0.8} \def\xmax{11.2} \def\ymin{-0.8} \def\ymax{5.8}
+					      \draw[very thin, gray!30] (\xmin,0) grid[xstep=2, ystep=1] (\xmax,\ymax);
+					      \foreach \n in {2,4,6,8,10} { \draw (\n,0.16) -- (\n,-0.16) node[below, font=\small] {$\n$}; }
+					      \foreach \n in {1,2,3,4,5} { \draw (0.16,\n) -- (-0.16,\n) node[left, font=\small] {$\n$}; }
+					      \node[below left, font=\small] at (0,0) {$0$};
+					      \fill[bleu!20] (0,0) -- (10,0) -- (10,5) -- cycle;
+					      \draw[->] (\xmin,0) -- (\xmax,0) node[above, font=\small] {$t$};
+					      \draw[->] (0,\ymin) -- (0,\ymax) node[right, font=\small] {$y$};
+					      \draw[bleu, very thick] (0,0) -- (10,5);
+					      \draw[dashed, bleu] (10,0) -- (10,5);
+					      \node[black, font=\small] at (6.6,1.6) {$F(10)$};
+				      \end{tikzpicture}
+			      \end{wrapstuff}
+
+			      On a $F(10) = \dint_0^{10} \dfrac{t}{2}\,\mathrm{d}t$ l'aire du triangle rectangle de base $10$ et de hauteur $\dfrac{10}{2} = 5$ :
+			      \[
+				      F(10) = \dfrac{1}{2} \times 10 \times 5 = 25
+			      \]
+
+			      \ms
+
+			      \begin{center}
+				      \begin{tikzpicture}
+					      \tkzTabInit{$x$ / 0.8, $F'(x)$ / 0.8, $F(x)$ / 1.75}{$0$, $10$}
+					      \tkzTabLine{, +, }
+					      \tkzTabVar{-/ $0$, +/ $25$}
+				      \end{tikzpicture}
+			      \end{center}
+
+			\item Pour tout $x \in \intff{0}{10}$, $F(x)$ est l'aire du triangle rectangle délimité par l'axe des abscisses, la droite d'équation $t = x$ et la droite d'équation $y = \dfrac{t}{2}$, de base $x$ et de hauteur $\dfrac{x}{2}$ :
+
+			      \begin{center}
+				      \begin{tikzpicture}[>=Stealth, thick, x=0.52cm, y=0.72cm]
+					      \def\xmin{-0.8} \def\xmax{11.2} \def\ymin{-0.8} \def\ymax{5.8}
+					      \def\xval{7}
+					      \draw[very thin, gray!30] (\xmin,0) grid[xstep=1, ystep=1] (\xmax,\ymax);
+					      \draw[->] (\xmin,0) -- (\xmax,0) node[right, font=\small] {$t$};
+					      \draw[->] (0,\ymin) -- (0,\ymax) node[above, font=\small] {$y$};
+					      \foreach \n in {2,4,6,8,10} { \draw (\n,0.12) -- (\n,-0.12) node[below, font=\small] {$\n$}; }
+					      \foreach \n in {1,2,3,4,5} { \draw (0.12,\n) -- (-0.12,\n) node[left, font=\small] {$\n$}; }
+					      \node[below left, font=\small] at (0,0) {$0$};
+					      \fill[bleu!20] (0,0) -- (\xval,0) -- (\xval,{0.5*\xval}) -- cycle;
+					      \draw[bleu, very thick] (0,0) -- (10,5);
+					      \draw[dashed, bleu] (\xval,0) -- (\xval,{0.5*\xval});
+					      \draw (\xval,0.14) -- (\xval,-0.14) node[below, font=\small] {$x$};
+					      \draw[decorate, decoration={brace, amplitude=4pt}] (\xval+0.15,{0.5*\xval}) -- (\xval+0.15,0) node[midway, right=5pt, font=\small] {$\dfrac{x}{2}$};
+					      \node[bleu, font=\small] at (4.5,1.25) {$F(x)$};
+					      \node[bleu, above left, font=\small] at (9.8,4.9) {$y = \dfrac{t}{2}$};
+				      \end{tikzpicture}
+			      \end{center}
+
+			      \[
+				      \begin{array}{rcll}
+					      F(x) & = & \dfrac{1}{2} \times x \times \dfrac{x}{2} & = \dfrac{x^2}{4}
+				      \end{array}
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\begin{rem}
+	On retrouve bien que $x \mapsto \dfrac{x^2}{4}$ est une primitive de $x \mapsto \dfrac{x}{2}$.
+\end{rem}
+
+\subsection{Calcul d'intégrales à partir d'une primitive}
+
+\begin{prop}[Calcul d'une intégrale]
+	Soit $f$ une fonction continue sur un intervalle $I$, $F$ une primitive de $f$ sur $I$, et $a, b \in I$.
+
+	Alors :
+	\[
+		\int_a^b f(x)\,\dx = F(b) - F(a)
+	\]
+\end{prop}
+
+\begin{rem}
+	Lorsque $F$ est une primitive de $f$ sur un intervalle contenant $a$ et $b$, on note souvent $F(b) - F(a)$ à l'aide de crochets :
+	\[
+		\dint_a^b f(x)\,\dx = F(b) - F(a) = \Big[F(x)\Big]_a^b
+	\]
+\end{rem}
+
+\begin{meth}[Calculer une intégrale à partir d'une primitive]
+	Calculer les intégrales suivantes :
+	\vspace{-2mm}
+	\begin{multicols}{2}
+		\begin{enumerate}[itemsep=2mm]
+			\item $A = \dint_1^4 \dfrac{3}{x^2}\,\dx$ ;
+			\item $B = \dint_2^5 \pa{3x^2 + 4x - 5}\,\dx$ ;
+			\item $C = \dint_{-1}^{1} \e^{-2x}\,\dx$ ;
+			\item $D = \dint_0^1 \dfrac{\e^x}{\e^x + 3}\,\dx$.
+		\end{enumerate}
+	\end{multicols}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item Sur $\intff{1}{4}$, une primitive de $x \mapsto \dfrac{3}{x^2}$ est $F(x) = \dfrac{-3}{x}$ :
+			      \[
+				      \begin{array}{rcll}
+					      A & = & \Big[\dfrac{-3}{x}\Big]_1^4 & = \pa{\dfrac{-3}{4}} - \pa{\dfrac{-3}{1}} = \dfrac{9}{4}
+				      \end{array}
+			      \]
+
+			\item Une primitive de $x \mapsto 3x^2 + 4x - 5$ est $F(x) = x^3 + 2x^2 - 5x$ :
+			      \[
+				      \begin{array}{rcll}
+					      B & = & \Big[x^3 + 2x^2 - 5x\Big]_2^5 & = (125 + 50 - 25) - (8 + 8 - 10) = 144
+				      \end{array}
+			      \]
+
+			\item Une primitive de $x \mapsto \e^{-2x}$ est $F(x) = \dfrac{-1}{2}\e^{-2x}$ :
+			      \[
+				      \begin{array}{rcll}
+					      C & = & \Big[\dfrac{-1}{2}\e^{-2x}\Big]_{-1}^{1} & = \pa{\dfrac{-1}{2}\e^{-2}} - \pa{\dfrac{-1}{2}\e^2} = \dfrac{1}{2}\pa{\e^2 - \dfrac{1}{\e^2}}
+				      \end{array}
+			      \]
+
+			\item La fonction $x \mapsto \e^x + 3$ est dérivable et strictement positive sur $\intff{0}{1}$, donc une primitive de $\dfrac{\e^x}{\e^x + 3}$ est $\ln\pa{\e^x + 3}$ :
+			      \[
+				      \begin{array}{rcll}
+					      D & = & \Big[\ln\pa{\e^x + 3}\Big]_0^1 & = \ln(\e + 3) - \ln(4) = \ln\pa{\dfrac{\e + 3}{4}}
+				      \end{array}
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\begin{meth}[Calculer une aire sous une courbe à l'aide d'une primitive]
+	Soit $f$ la fonction définie sur $\R$ par $f(x) = 2\e^{0{,}5x}$ et $\Cf$ sa courbe représentative.
+
+	Calculer l'aire du domaine délimité par $\Cf$, l'axe des abscisses et les droites d'équations $x = 0$ et $x = 2$.
+
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=1.5cm, y=0.55cm]
+			\def\xmin{-0.8} \def\xmax{2.7} \def\ymin{-0.7} \def\ymax{6.3}
+			\draw[very thin, gray!30] (\xmin,0) grid[xstep=0.5, ystep=1] (\xmax,\ymax);
+			\begin{scope}
+				\clip (\xmin,-1) rectangle (\xmax,\ymax);
+				\fill[bleu!19] plot[domain=0:2, samples=60] (\x, {2*exp(0.5*\x)}) -- (2,0) -- (0,0) -- cycle;
+				\draw[bleu, very thick, domain=\xmin:\xmax, samples=100] plot (\x, {2*exp(0.5*\x)});
+			\end{scope}
+			\draw[->] (\xmin,0) -- (\xmax,0) node[right, font=\small] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[above, font=\small] {$y$};
+			\foreach \x in {1,2} { \draw (\x,0.14) -- (\x,-0.14) node[below, font=\small] {$\x$}; }
+			\foreach \y in {1,2,3,4,5,6} { \draw (0.06,\y) -- (-0.06,\y) node[left, font=\small] {$\y$}; }
+			\node[below left, font=\small] at (0,0) {$0$};
+			\draw[dashed] (2,0) -- (2,{2*exp(1)});
+			\node at (1.05,1.35) {$\mathcal{A}=\dint_0^2 f(x)\,\dx$};
+			\node[bleu, above left, font=\small] at (2.15,5.6) {$\Cf$};
+		\end{tikzpicture}
+	\end{center}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item \textbf{Lien aire et intégrale :}
+
+			      Sur $\intff{0}{2}$, la fonction $f$ est continue et strictement positive ($\e^{0{,}5x} > 0$). L'aire $\mathcal{A}$ vaut donc :
+			      \[
+				      \mathcal{A} = \dint_0^2 2\e^{0{,}5x}\,\dx
+			      \]
+
+			\item \textbf{Recherche d'une primitive :}
+
+			      On sait qu'une primitive de $x \mapsto \e^{kx}$ (avec $k \ne 0$) est $x \mapsto \dfrac{1}{k}\e^{kx}$. Ici, $k = 0{,}5 = \dfrac{1}{2}$, donc :
+			      \begin{itemize}
+				      \item Une primitive de $x \mapsto \e^{0{,}5x}$ est
+				            \[
+					            x \mapsto \dfrac{1}{0{,}5}\e^{0{,}5x} = 2\e^{0{,}5x}
+				            \]
+				      \item Donc une primitive de $f$ est : $\quad F(x) = 2 \times \pa{2\e^{0{,}5x}} = 4\e^{0{,}5x}$
+			      \end{itemize}
+			      \emph{Vérification :} $F'(x) = 4 \times 0{,}5\e^{0{,}5x} = 2\e^{0{,}5x} = f(x)$.
+
+			\item \textbf{Calcul de l'intégrale :}
+			      \[
+				      \def\arraystretch{1.3}
+				      \begin{array}{rlll}
+					      \mathcal{A} & = \dint_0^2 f(x)\dx & =\Big[4\e^{0{,}5x}\Big]_0^2 &                             \\
+					                  &                     & = 4\e^{1} - 4\e^{0}         & = 4\pa{\e - 1} \text{ u.a.}
+				      \end{array}
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\section{Récapitulatif}
+
+\begin{center}
+	\begin{tblr}{ width = \linewidth, colspec = {Q[l, m, font=\bfseries] X[l, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 8pt }
+		Notion                & À retenir                                                                   \\
+		Intégrale ($f \ge 0$) & Aire en $\text{u.a.}$ sous $\Cf$ entre $x = a$ et $x = b$                   \\
+		Fonction négative     & Si $f \le 0$ sur $\intff{a}{b}$, l'aire vaut $-\dint_a^b f(x)\,\dx$         \\
+		Inversion des bornes  & $\dint_b^a f(x)\,\dx = -\dint_a^b f(x)\,\dx$                                \\
+		Chasles               & $\dint_a^c f(x)\,\dx + \dint_c^b f(x)\,\dx = \dint_a^b f(x)\,\dx$           \\
+		Primitive             & Si $F' = f$, alors $\dint_a^b f(x)\,\dx = \Big[F(x)\Big]_a^b = F(b) - F(a)$ \\
+	\end{tblr}
+\end{center}
