@@ -1,0 +1,304 @@
+\chapter{Dérivation}
+
+\section{Rappels sur la dérivation}
+
+\subsection{Nombre dérivé et formules usuelles}
+
+\begin{defin}[Nombre dérivé et fonction dérivée]
+	Soit $f$ une fonction définie et dérivable sur un intervalle $I$.
+
+	Pour tout réel $x \in I$, la fonction dérivée $f'$ est définie par :
+	\[
+		f'(x) = \dlim_{h \to 0} \dfrac{f\pa{x+h} - f\pa{x}}{h}
+	\]
+\end{defin}
+\begin{prop}[Formules de dérivation à connaître]
+	\nline
+	\begin{center}
+		\begin{tblr}{ width = \linewidth, colspec = {*{2}{Q[c, m]} Q[c, m, 3mm] *{2}{Q[c, m]} Q[c, m, 3mm] *{2}{Q[c, m]}}, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 4pt, hline{1-Z} = {1-2, 4-5, 7-8}{solid}, vline{1-3, 4-6, 7-9} = {solid}, }
+			Fonction $f$         & Dérivée $f'$ &  & Fonction $f$                    & Dérivée $f'$           &  & Opération         & Dérivée                  \\
+			$a$ ($a \in \R$)     & $0$          &  & $\dfrac{1}{x}$                  & $\dfrac{-1}{x^2}$      &  & $u + v$           & $u' + v'$                \\
+			$ax$ ($a \in \R$)    & $a$          &  & $\dfrac{1}{x^n}$ ($n \in \N^*$) & $\dfrac{-n}{x^{n+1}}$  &  & $ku$ ($k \in \R$) & $ku'$                    \\
+			$x^2$                & $2x$         &  & $\sqrt{x}$                      & $\dfrac{1}{2\sqrt{x}}$ &  & $uv$              & $u'v + uv'$              \\
+			$x^3$                & $3x^{2}$     &  & $\e^x$                          & $\e^x$                 &  & $\dfrac{1}{u}$    & $\dfrac{-u'}{u^2}$       \\
+			$x^n$ ($n \in \N^*$) & $nx^{n-1}$   &  & $\e^{kx}$ ($k \in \R$)          & $k\e^{kx}$             &  & $\dfrac{u}{v}$    & $\dfrac{u'v - uv'}{v^2}$ \\
+		\end{tblr}
+	\end{center}
+\end{prop}
+
+\begin{meth}[Calculer une dérivée par opérations]
+	Calculer la dérivée des fonctions suivantes :
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $f(x) = \pa{2x^2 - 5x}(3x - 2)$ ;
+			\item $g(x) = \dfrac{6x - 5}{x^3 - 2x^2 - 1}$.
+		\end{enumerate}
+	\end{multicols}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item On reconnaît un produit $f(x) = u(x)v(x)$ avec : $\begin{cases} u(x) = 2x^2 - 5x \\ v(x) = 3x - 2 \end{cases} \implies\quad \begin{cases} u'(x) = 4x - 5 \\ v'(x) = 3 \end{cases}$
+
+			      Par produit :
+			      \[
+				      \begin{aligned}
+					      f'(x) & = u'(x)v(x) + u(x)v'(x)                      \\
+					            & = (4x - 5)(3x - 2) + \pa{2x^2 - 5x} \times 3 \\
+					            & = 12x^2 - 8x - 15x + 10 + 6x^2 - 15x         \\
+					            & = 18x^2 - 38x + 10
+				      \end{aligned}
+			      \]
+
+			      \ms
+			\item On reconnaît un quotient $g(x) = \dfrac{u(x)}{v(x)}$ avec : $\begin{cases} u(x) = 6x - 5 \\ v(x) = x^3 - 2x^2 - 1 \end{cases} \implies \quad \begin{cases} u'(x) = 6 \\ v'(x) = 3x^2 - 4x \end{cases}$
+
+			      Par quotient :
+			      \[
+				      \begin{aligned}
+					      g'(x) & = \dfrac{u'(x)v(x) - u(x)v'(x)}{\pa{v(x)}^2}                                         \\
+					            & = \dfrac{6\pa{x^3 - 2x^2 - 1} - (6x - 5)\pa{3x^2 - 4x}}{\pa{x^3 - 2x^2 - 1}^2}       \\
+					            & = \dfrac{6x^3 - 12x^2 - 6 - \pa{18x^3 - 24x^2 - 15x^2 + 20x}}{\pa{x^3 - 2x^2 - 1}^2} \\
+					            & = \dfrac{-12x^3 + 27x^2 - 20x - 6}{\pa{x^3 - 2x^2 - 1}^2}
+				      \end{aligned}
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\subsection{Tangente et sens de variation}
+
+\begin{prop}[Équation de la tangente]
+	Soit $f$ une fonction dérivable en un réel $a$.
+
+	Une équation de la \textbf{tangente} $\mathcal{T}_a$ à la courbe $\Cf$ au point d'abscisse $a$ est :
+	\[
+		y = f'(a)(x - a) + f(a)
+	\]
+\end{prop}
+
+\begin{ex}
+	On considère la fonction $f$ définie sur $\R$ par $f(x) = x^2 + 3x - 1$.
+
+	Déterminons une équation de la tangente à $\Cf$ au point $A$ d'abscisse $2$.
+
+	On a $f'(x) = 2x + 3$, donc :
+	\[
+		f'(2) = 2 \times 2 + 3 = 7 \qquad \text{et} \qquad f(2) = 2^2 + 3 \times 2 - 1 = 9
+	\]
+
+	Ainsi, une équation de la tangente $\mathcal{T}_2$ à $\Cf$ en $A(2\,;\,9)$ est :
+	\[
+		\begin{array}{rcl}
+			y       & = & f'(2)(x - 2) + f(2) \\
+			\iff  y & = & 7(x - 2) + 9        \\
+			\iff  y & = & 7x - 5
+		\end{array}
+	\]
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, thick, x=15mm, y=3.5mm]
+			\def\xmin{-1.7} \def\xmax{4.8} \def\ymin{-4.5} \def\ymax{15.8}
+			\draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=2] (\xmax,\ymax);
+			\draw[->] (\xmin,0) -- (\xmax,0) node[below] {$x$};
+			\draw[->] (0,\ymin) -- (0,\ymax) node[left] {$y$};
+			\node[bleu, left, font=\small, fill=white, inner sep=1pt] at (2.7,14.5) {$\Cf$};
+			\node[rouge, right, font=\small, fill=white, inner sep=1pt] at (2.9,14.5) {$\mathcal{T}_2$};
+			\fill[black] (2,9) circle (2.2pt) node[above left, font=\small, fill=white] {$A$};
+			\foreach \n in {-1,1,2,3,4} { \draw (\n,0.25) -- (\n,-0.25) node[below, font=\small] {$\n$}; }
+			\foreach \n in {-2,2,4,6,8,10,12,14} { \draw (0.08,\n) -- (-0.08,\n) node[left, font=\small] {$\n$}; }
+			\begin{scope}
+				\clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+				\draw[bleu, domain=\xmin:\xmax, samples=80] plot (\x, {\x*\x + 3*\x - 1});
+				\draw[rouge, dashed, domain=\xmin:\xmax, samples=2] plot (\x, {7*\x - 5});
+			\end{scope}
+			\draw[dashed, gray] (2,0) -- (2,9) -- (0,9);
+			\fill[black] (2,9) circle (2.2pt);
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\begin{thm}[Lien entre signe de la dérivée et variations]
+	Soit $f$ une fonction définie et dérivable sur un intervalle $I$.
+	\begin{itemize}
+		\item Si $f'(x) \le 0$ pour tout $x \in I$, alors $f$ est \textbf{décroissante} sur $I$.
+		\item Si $f'(x) \ge 0$ pour tout $x \in I$, alors $f$ est \textbf{croissante} sur $I$.
+	\end{itemize}
+\end{thm}
+
+\begin{ex}
+	Soit $f$ la fonction définie sur $\R$ par $f(x) = x^2 - 4x$.
+
+	Pour tout $x \in \R$, on a $f'(x) = 2x - 4$.
+
+	Résolvons l'inéquation $f'(x) \le 0$ :
+	\[
+		\begin{array}{rcl}
+			f'(x) \le 0 & \iff & 2x - 4 \le 0 \\
+			            & \iff & 2x \le 4     \\
+			            & \iff & x \le 2
+		\end{array}
+	\]
+
+	La fonction $f$ est donc décroissante sur $\intof{-\infty}{2}$ et croissante sur $\intfo{2}{+\infty}$.
+
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit{$x$ / 0.75, $f'(x)$ / 0.75, $f(x)$ / 1.5}{$-\infty$, $2$, $+\infty$}
+			\tkzTabLine{, -, z, +, }
+			\tkzTabVar{+/ $+\infty$, -/ $-4$, +/ $+\infty$}
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+
+\section{Dérivée d'une fonction composée}
+
+\subsection{Formules usuelles}
+
+\begin{prop}[Dérivées des fonctions composées usuelles]
+	Soit $u$ une fonction dérivable sur un intervalle $I$, et $a, b$ deux réels.
+	\begin{center}
+		\begin{tblr}{ width = \linewidth, colspec = {Q[c, m] Q[c, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 8pt }
+			Fonction    & Dérivée      \\
+			$f(ax + b)$ & $f'(ax + b)$ \\
+			$u^2$       & $2u'u$       \\
+			$\e^u$      & $u'\e^u$     \\
+		\end{tblr}
+	\end{center}
+\end{prop}
+
+\begin{meth}[Déterminer la dérivée d'une fonction composée]
+	Déterminer la dérivée des fonctions suivantes :
+	\begin{multicols}{3}
+		\begin{enumerate}
+			\item $g(x) = \pa{2x^2 + 3x - 3}^2$ ;
+			\item $h(x) = 2\e^{\frac{1}{x}}$ (définie sur $\R^*$).
+		\end{enumerate}
+	\end{multicols}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item On pose $g(x) = \pa{u(x)}^2$ avec $u(x) = 2x^2 + 3x - 3$, d'où $u'(x) = 4x + 3$.
+
+			      Ainsi :
+			      \[
+				      \begin{aligned}
+					      g'(x) & = 2u'(x)u(x)                  \\
+					            & = 2(4x + 3)\pa{2x^2 + 3x - 3}
+				      \end{aligned}
+			      \]
+
+			      \ms
+			\item On pose $h(x) = 2\e^{u(x)}$ avec $u(x) = \dfrac{1}{x}$, d'où $u'(x) = \dfrac{-1}{x^2}$.
+
+			      Ainsi :
+			      \[
+				      \begin{aligned}
+					      h'(x) & = 2 \times u'(x)\times \e^{u(x)}                                                               \\
+					            & = 2 \times \pa{\dfrac{-1}{x^2}} \times \e^{\frac{1}{x}} \quad= \dfrac{-2\e^{\frac{1}{x}}}{x^2}
+				      \end{aligned}
+			      \]
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\subsection{Étude complète d'une fonction composée}
+
+\begin{meth}[Étudier les variations d'une fonction composée]
+	Soit $f$ la fonction définie sur $\R$ par $f(x) = x\e^{\frac{-x}{2}}$.
+	\begin{enumerate}
+		\item Calculer la dérivée $f'$ de la fonction $f$.
+		\item En déduire les variations de la fonction $f$ sur $\R$.
+	\end{enumerate}
+
+	\begin{correction}
+		\nline
+		\begin{enumerate}
+			\item On reconnaît un produit $f(x) = u(x)v(x)$ avec : $\begin{cases} u(x) = x \\ v(x) = \e^{\frac{-x}{2}} \end{cases} \implies \quad \begin{cases} u'(x) = 1 \\ v'(x) = \dfrac{-1}{2}\e^{\frac{-x}{2}} \end{cases}$
+
+			      Par produit :
+			      \[
+				      \begin{array}{rcccl}
+					      f'(x) & = & u'(x)v(x)                & + & u(x)v'(x)                                                                           \\
+					            & = & 1\times\e^{\frac{-x}{2}} & + & x\pa{\dfrac{-1}{2}\e^{\frac{-x}{2}}} \quad = \pa{1 - \dfrac{x}{2}}\e^{\frac{-x}{2}}
+				      \end{array}
+			      \]
+
+			\item Pour tout réel $x$, on a $\e^{\frac{-x}{2}} > 0$.
+
+			      Le signe de $f'(x)$ est donc celui de $1 - \dfrac{x}{2}$ :
+			      \[
+				      1 - \dfrac{x}{2} \ge 0 \iff \dfrac{-x}{2} \ge -1 \iff x \le 2
+			      \]
+
+			      Ainsi, $f'$ est positive sur $\intof{-\infty}{2}$ et négative sur $\intfo{2}{+\infty}$.
+
+			      La fonction $f$ est donc croissante sur $\intof{-\infty}{2}$ et décroissante sur $\intfo{2}{+\infty}$.
+
+			      \begin{center}
+				      \begin{tikzpicture}
+					      \tkzTabInit{$x$ / 0.75, $f'(x)$ / 0.75, $f(x)$ / 2}{$-\infty$, $2$, $+\infty$}
+					      \tkzTabLine{, +, z, -, }
+					      \tkzTabVar{-/ $-\infty$, +/ $\dfrac{2}{\e}$, -/ $0$}
+				      \end{tikzpicture}
+			      \end{center}
+
+			      \ms
+
+			      \begin{center}
+				      \begin{tikzpicture}[>=Stealth, thick, x=10mm, y=15mm]
+					      \def\xmin{-2.5} \def\xmax{8.5} \def\ymin{-4.75} \def\ymax{1.75}
+					      \draw[very thin, gray!30] (\xmin,\ymin) grid[xstep=1, ystep=0.5] (\xmax,\ymax);
+					      \draw[->] (\xmin,0) -- (\xmax,0) node[below] {$x$};
+					      \draw[->] (0,\ymin) -- (0,\ymax) node[left] {$y$};
+					      \foreach \n in {-2,-1,1,2,3,4,5,6,7,8} { \draw (\n,0.05) -- (\n,-0.05) node[below, font=\small] {$\n$}; }
+					      \foreach \n in {-4,-3,-2,-1,1} { \draw (0.08,\n) -- (-0.08,\n) node[left, font=\small] {$\n$}; }
+					      \begin{scope}
+						      \clip (\xmin,\ymin) rectangle (\xmax,\ymax);
+						      \draw[bleu, domain=\xmin:\xmax, samples=100] plot (\x, {\x * exp(-0.5*\x)});
+					      \end{scope}
+					      \draw[<->, rouge, semithick] (0.8,{2/exp(1)}) -- (3.2,{2/exp(1)});
+					      \draw[dashed, gray] (2,0) -- (2,{2/exp(1)});
+					      \fill[black] (2,{2/exp(1)}) circle (2pt);
+					      \node[above, font=\small] at (2,{2/exp(1)+0.1}) {$\pa{2\,;\,\dfrac{2}{\e}}$};
+					      \node[bleu, above, font=\small, fill=white, inner sep=1pt] at (7.0,0.25) {$\Cf$};
+				      \end{tikzpicture}
+			      \end{center}
+
+			      \begin{center}
+				      \begin{tikzpicture}[>=Stealth, thick, x=10mm, y=10mm]
+					      \draw[very thin, gray!30] (-2.5,-4.5) grid[xstep=1, ystep=1] (8.5,1.5);
+					      \draw[->] (-2.8,0) -- (8.8,0) node[right] {$x$};
+					      \draw[->] (0,-4.8) -- (0,1.9) node[above] {$y$};
+					      \foreach \n in {-2,-1,1,2,3,4,5,6,7,8} { \draw (\n,0.1) -- (\n,-0.1) node[below, font=\small] {$\n$}; }
+					      \foreach \n in {-4,-3,-2,-1,1} { \draw (0.08,\n) -- (-0.08,\n) node[left, font=\small] {$\n$}; }
+					      \node[below left, font=\small] at (0,0) {$0$};
+					      \begin{scope}
+						      \clip (-2.5,-4.5) rectangle (8.5,1.5);
+						      \draw[bleu, domain=-2.2:8.5, samples=100] plot (\x, {\x * exp(-0.5*\x)});
+					      \end{scope}
+					      \draw[<->, rouge, semithick] (0.8,{2/exp(1)}) -- (3.2,{2/exp(1)});
+					      \draw[dashed, gray] (2,0) -- (2,{2/exp(1)});
+					      \fill[black] (2,{2/exp(1)}) circle (2pt);
+					      \node[above, font=\small] at (2,{2/exp(1)+0.1}) {$\pa{2\,;\,\dfrac{2}{\e}}$};
+					      \node[bleu, above, font=\small] at (7.0,0.25) {$\Cf$};
+				      \end{tikzpicture}
+			      \end{center}
+		\end{enumerate}
+	\end{correction}
+\end{meth}
+
+\section{Récapitulatif}
+
+\begin{center}
+	\begin{tblr}{ width = \linewidth, colspec = {Q[l, m, font=\bfseries] X[l, m]}, hlines, vlines, row{1} = {bg=bleu!10, font=\bfseries}, rowsep = 6pt, colsep = 8pt }
+		Notion             & À retenir                                                                                                               \\
+		Nombre dérivé      & $f'(x) = \dlim_{h \to 0} \dfrac{f(x+h) - f(x)}{h}$                                                                      \\
+		Tangente en $a$    & $y = f'(a)(x - a) + f(a)$                                                                                               \\
+		Variations         & $f' \ge 0 \implies f$ croissante ; $f' \le 0 \implies f$ décroissante                                                   \\
+		Opérations         & $(uv)' = u'v + uv'$, \quad $\pa{\dfrac{1}{u}}' = \dfrac{-u'}{u^2}$, \quad $\pa{\dfrac{u}{v}}' = \dfrac{u'v - uv'}{v^2}$ \\
+		Composées usuelles & $\big(f(ax+b)\big)' = af'(ax+b)$, \quad $(u^2)' = 2u'u$, \quad $(\e^u)' = u'\e^u$                                       \\
+		Méthode d'étude    & Calculer $f'$, étudier le signe de $f'$ (utiliser $\e^u > 0$ si besoin), puis dresser le tableau de variations          \\
+	\end{tblr}
+\end{center}
+
